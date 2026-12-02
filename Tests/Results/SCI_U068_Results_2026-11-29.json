@@ -1,0 +1,808 @@
+{
+  "student": "Prem",
+  "unit": 68,
+  "paceVersion": "2.1",
+  "lockSeconds": 0,
+  "warmUp": {
+    "page": "warm-up",
+    "startedAt": "2026-11-29T01:12:23.244Z",
+    "picks": {
+      "w1a": {
+        "tries": [
+          {
+            "chosen": "the water",
+            "ok": true,
+            "at": "2026-11-29T01:12:24.926Z"
+          }
+        ],
+        "firstCorrect": true,
+        "solved": true
+      },
+      "w1b": {
+        "tries": [
+          {
+            "chosen": "Pot 2 and Pot 3",
+            "ok": false,
+            "at": "2026-11-29T01:12:27.514Z"
+          },
+          {
+            "chosen": "Pot 1 and Pot 3",
+            "ok": false,
+            "at": "2026-11-29T01:12:28.147Z"
+          },
+          {
+            "chosen": "Pot 1 and Pot 2",
+            "ok": true,
+            "at": "2026-11-29T01:12:28.493Z"
+          }
+        ],
+        "firstCorrect": false,
+        "solved": true
+      },
+      "w2b": {
+        "tries": [
+          {
+            "chosen": "A bryophyllum leaf grows tiny new plants",
+            "ok": true,
+            "at": "2026-11-29T01:12:31.410Z"
+          }
+        ],
+        "firstCorrect": true,
+        "solved": true
+      },
+      "w3a": {
+        "tries": [
+          {
+            "chosen": "disperse",
+            "ok": true,
+            "at": "2026-11-29T01:12:44.172Z"
+          }
+        ],
+        "firstCorrect": true,
+        "solved": true
+      },
+      "w3b": {
+        "tries": [
+          {
+            "chosen": "reproduce",
+            "ok": true,
+            "at": "2026-11-29T01:12:45.242Z"
+          }
+        ],
+        "firstCorrect": true,
+        "solved": true
+      }
+    },
+    "bryo": {
+      "tapped": [
+        {
+          "spot": 0,
+          "ok": true
+        }
+      ],
+      "wrongTaps": 0,
+      "done": true
+    },
+    "counts": {
+      "tries": 2,
+      "counted": 5
+    },
+    "screensSeen": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "savedAt": "2026-11-29T01:12:51.021Z"
+  },
+  "title": "Biology: Chapter 4: School Test Practice C",
+  "kind": "school-format mock",
+  "answerOrderNote": "item numbers in the order first touched",
+  "dateTaken": "2026-11-29",
+  "openedAt": "2026-11-29T01:12:53.176Z",
+  "submittedAt": "2026-11-29T01:19:59.280Z",
+  "minutesSpent": 7.1,
+  "lastTestMinutes": 21.9,
+  "provenance": {
+    "helped": "no",
+    "usedNotes": "no"
+  },
+  "marksEarned": 46,
+  "outOfMarks": 50,
+  "pct": 92,
+  "passMarks": 40,
+  "passed": true,
+  "answerOrder": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "firstPassScore": 46,
+  "firstPassMcqCorrect": 14,
+  "partAB": {
+    "marks": 46,
+    "outOf": 50,
+    "partA": 28,
+    "partB": 18
+  },
+  "fixList": [
+    {
+      "q": 14,
+      "book": "book pp.63-65",
+      "why": "Moss makes spores. Banana and stag's horn fern grow from plant parts or spores. The others grow from seeds. That is 3."
+    },
+    {
+      "q": 18,
+      "book": "book p.61",
+      "why": "A seed needs water, air and warmth. Dish A has all three. Dish B is dry, Dish C is too cold, and Dish D still grows because light is not needed."
+    },
+    {
+      "q": 22,
+      "book": "book p.56",
+      "why": "The wind blows most pollen to the wrong places. A lot of pollen means at least some lands on the stigma of another flower."
+    }
+  ],
+  "partA": {
+    "marks": 28,
+    "outOf": 30,
+    "correct": 14,
+    "outOfItems": 15
+  },
+  "partB": {
+    "marks": 18,
+    "outOf": 20
+  },
+  "changes": [],
+  "provisionalWrittenMarks": 3,
+  "firstPassMarks": 28,
+  "preReviewMarks": 28,
+  "reviewSecs": {
+    "AB": 15,
+    "C": 20,
+    "max": 6
+  },
+  "selfChanged": {
+    "changed": 0,
+    "wrongToRight": 0,
+    "rightToWrong": 0,
+    "wrongToWrong": 0
+  },
+  "checkingSwing": {
+    "changed": 0,
+    "wrongToRight": 0,
+    "rightToWrong": 0,
+    "wrongToWrong": 0
+  },
+  "predictions": {},
+  "reviewEligible": [
+    1,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    15
+  ],
+  "reviewedQs": [
+    1,
+    6,
+    7,
+    11,
+    12,
+    15
+  ],
+  "reviewSkippedSelfChanged": [],
+  "changedOnReview": [],
+  "reviewSwing": {
+    "eligible": 9,
+    "reviewed": 6,
+    "changed": 0,
+    "wrongToRight": 0,
+    "rightToWrong": 0,
+    "wrongToWrong": 0
+  },
+  "tiers": [
+    {
+      "name": "Basic",
+      "marks": 12,
+      "marksOutOf": 12
+    },
+    {
+      "name": "Intermediate",
+      "marks": 27,
+      "marksOutOf": 28
+    },
+    {
+      "name": "Applied",
+      "marks": 7,
+      "marksOutOf": 10
+    }
+  ],
+  "items": [
+    {
+      "q": 1,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Basic",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 9.8,
+      "firstTouchAt": "2026-11-29T01:13:02.988Z",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "firstChoice": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "firstClickAt": "2026-11-29T01:13:02.988Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 2,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Basic",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 27.7,
+      "firstTouchAt": "2026-11-29T01:13:30.726Z",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "firstChoice": 2,
+      "firstCorrect": true,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "firstClickAt": "2026-11-29T01:13:30.726Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 3,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Basic",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 21.3,
+      "firstTouchAt": "2026-11-29T01:13:52.019Z",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "firstChoice": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "firstClickAt": "2026-11-29T01:13:52.019Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 4,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Basic",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 12.8,
+      "firstTouchAt": "2026-11-29T01:14:04.782Z",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "firstChoice": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "firstClickAt": "2026-11-29T01:14:04.782Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 5,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 22,
+      "firstTouchAt": "2026-11-29T01:14:26.756Z",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "firstChoice": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "firstClickAt": "2026-11-29T01:14:26.756Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 6,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 4.8,
+      "firstTouchAt": "2026-11-29T01:14:31.605Z",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "firstChoice": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "firstClickAt": "2026-11-29T01:14:31.605Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 7,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 9.3,
+      "firstTouchAt": "2026-11-29T01:14:40.936Z",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "firstChoice": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "firstClickAt": "2026-11-29T01:14:40.936Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 8,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 13.7,
+      "firstTouchAt": "2026-11-29T01:14:54.589Z",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "firstChoice": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "firstClickAt": "2026-11-29T01:14:54.589Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 9,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 14.7,
+      "firstTouchAt": "2026-11-29T01:15:09.309Z",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "firstChoice": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "firstClickAt": "2026-11-29T01:15:09.309Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 10,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 28.1,
+      "firstTouchAt": "2026-11-29T01:15:37.382Z",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "firstChoice": 2,
+      "firstCorrect": true,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "firstClickAt": "2026-11-29T01:15:37.382Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 11,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 6.7,
+      "firstTouchAt": "2026-11-29T01:15:48.683Z",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "firstChoice": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "firstClickAt": "2026-11-29T01:15:48.683Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 12,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 6.4,
+      "firstTouchAt": "2026-11-29T01:15:55.081Z",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "firstChoice": 2,
+      "firstCorrect": true,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "firstClickAt": "2026-11-29T01:15:55.081Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 13,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Applied",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 22.8,
+      "firstTouchAt": "2026-11-29T01:16:17.887Z",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "firstChoice": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "firstClickAt": "2026-11-29T01:16:17.887Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 14,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Applied",
+      "marks": 0,
+      "maxMarks": 2,
+      "secsSincePrev": 33.1,
+      "firstTouchAt": "2026-11-29T01:16:50.943Z",
+      "chosen": 1,
+      "correct": 2,
+      "isCorrect": false,
+      "firstChoice": 1,
+      "firstCorrect": false,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "firstClickAt": "2026-11-29T01:16:50.943Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 15,
+      "type": "mcq",
+      "section": "A",
+      "tier": "Applied",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 13,
+      "firstTouchAt": "2026-11-29T01:17:03.939Z",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "firstChoice": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "firstClickAt": "2026-11-29T01:17:03.939Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 16,
+      "type": "label",
+      "section": "S",
+      "tier": "Basic",
+      "marks": 4,
+      "maxMarks": 4,
+      "secsSincePrev": 7.8,
+      "firstTouchAt": "2026-11-29T01:17:11.774Z",
+      "answers": [
+        "stigma",
+        "anther",
+        "ovule",
+        "ovary"
+      ],
+      "key": [
+        "stigma",
+        "anther",
+        "ovule",
+        "ovary"
+      ],
+      "perLabel": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "q": 17,
+      "type": "label",
+      "section": "S",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 25.6,
+      "firstTouchAt": "2026-11-29T01:17:45.074Z",
+      "answers": [
+        "Pollination",
+        "Fertilisation",
+        "Seed dispersal",
+        "Germination"
+      ],
+      "key": [
+        "Pollination",
+        "Fertilisation",
+        "Seed dispersal",
+        "Germination"
+      ],
+      "perLabel": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "q": 18,
+      "type": "table",
+      "section": "S",
+      "tier": "Intermediate",
+      "marks": 3,
+      "maxMarks": 4,
+      "secsSincePrev": 15.6,
+      "firstTouchAt": "2026-11-29T01:18:10.506Z",
+      "answers": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "key": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "perRow": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "cols": [
+        "Grows into a seedling",
+        "Does not grow"
+      ]
+    },
+    {
+      "q": 19,
+      "type": "select",
+      "section": "S",
+      "tier": "Applied",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 36.9,
+      "firstTouchAt": "2026-11-29T01:18:53.981Z",
+      "ticked": [
+        0,
+        2
+      ],
+      "keySel": [
+        0,
+        2
+      ],
+      "right": 2,
+      "wrong": 0
+    },
+    {
+      "q": 20,
+      "type": "table",
+      "section": "S",
+      "tier": "Intermediate",
+      "marks": 4,
+      "maxMarks": 4,
+      "secsSincePrev": 10.9,
+      "firstTouchAt": "2026-11-29T01:19:05.178Z",
+      "answers": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "key": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "perRow": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "cols": [
+        "From seeds",
+        "From spores",
+        "From underground stems",
+        "From leaves"
+      ]
+    },
+    {
+      "q": 21,
+      "type": "written",
+      "section": "S",
+      "tier": "Intermediate",
+      "marks": 2,
+      "maxMarks": 2,
+      "secsSincePrev": 5.9,
+      "firstTouchAt": "2026-11-29T01:19:18.248Z",
+      "typed": [
+        "Overcrowding",
+        "Germinate"
+      ],
+      "provisionalMarks": 2,
+      "ideas": [
+        {
+          "label": "overcrowding (the naming word)",
+          "autoFound": true,
+          "marks": 1
+        },
+        {
+          "label": "germinate (the doing word)",
+          "autoFound": true,
+          "marks": 1
+        }
+      ],
+      "selfMarked": {
+        "0": false,
+        "1": false
+      }
+    },
+    {
+      "q": 22,
+      "type": "written",
+      "section": "S",
+      "tier": "Applied",
+      "marks": 1,
+      "maxMarks": 2,
+      "secsSincePrev": 10.1,
+      "firstTouchAt": "2026-11-29T01:19:37.911Z",
+      "typed": [
+        "They make so much pollen because some of them will not grow and just land on the ground, more pollen have a higher percentage of growing."
+      ],
+      "provisionalMarks": 1,
+      "ideas": [
+        {
+          "label": "most of the pollen is blown away / lost / never reaches a stigma",
+          "autoFound": false,
+          "marks": 1
+        },
+        {
+          "label": "so that at least some lands on the stigma of another flower",
+          "autoFound": true,
+          "marks": 1
+        }
+      ],
+      "selfMarked": {
+        "0": true,
+        "1": true
+      }
+    }
+  ]
+}

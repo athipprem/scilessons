@@ -5,7 +5,7 @@
 */
 var PREM_DATA = {
   // Meta
-  updated:        '28 Nov 2026',
+  updated:        '2 Dec 2026',
   coachStartDate: '2026-06-28',
   asmopssDate:    '2026-08-09',
   coach:          'Luikishi',
@@ -13,15 +13,15 @@ var PREM_DATA = {
   goal:           'GOLD medal - ASMOPSS 2027 Science (2026 OFFICIAL result: BRONZE medal, 60/100, T-score 62.43, 87.85th percentile, national rank 404/3,722 - announced 16 Sep 2026)',
   goalShort:      'Gold',
 
-    currentUnit: { n:68, topic:'Biology: Chapter 4 &mdash; School-Test Practice C (the last paper before the school test)', status:'&#127381; Built and ready (28 Nov 2026), from `BUILD_PLAN_SCI_U68_Ch4MockC.md` v1.0 (gate 0 FAIL(s)): a 5-minute warm-up (the fair pair, the bryophyllum leaf, the order line, doing words, count twice), then Mock C, 22 questions in one sitting, /50, pass 40. Sit it Sun 29 or Mon 30 Nov. The page saves itself, then you press Save. Last-Look card Mon 30 evening, school Ch.4 test Tue 1 Dec. Deciding item: Q17, the order asked as a flowchart.' },
+    currentUnit: { n:'M7', topic:'Milestone Test 7: Chapters 2&ndash;4 retention and the Physics, Chemistry and Earth &amp; Space toolbox (end of semester 1)', status:'&#127381; Built and ready (2 Dec 2026), from `BUILD_PLAN_SCI_M7_Milestone7.md` v1.0 (gate 697 PASS / 0 FAIL): a 3-minute habits warm-up, then 40 multiple-choice questions worth 100 marks (pass 80; Milestone 6 scored 90) plus one written question scored on its own. Sit it in the week of Mon 7 Dec, in one sitting. The page saves itself, then you press Save. Deciding item: Q35, why a metal bench feels colder.' },
 
   lastUnit: {
-    n:67, score:32.5, outOf:40, pct:81, passBar:32, delta:null, prevScore:null, passed:true, minutesSpent:21.9, minutesUnit:'U67', minutesNote:'includes one 14.8-minute break between Q4 and Q5; about 7 minutes of answering; U66 was 3.6 (a re-sit)', firstPassScore:30.5,
-    patternLabel: 'Unit 67 result - Chapter 4 Memory Tricks check (32.5/40, above the bar)',
-    patternInsight: '<strong>32.5/40 (81%)</strong> - above the pass bar (32) by 0.5. Part A 26/28, Part B 6.5/12 (written marks provisional; hand marks 33.5/40). Sat Sat 28 Nov, alone, no notes (self-reported). First clicks 12/14 MCQ. Deciding item Q16 (the seed-needs table) 4/4.',
-    analysisLabel: 'Misses: Q4, Q17, Q18, Q19(b)',
-    analysisInsight: '<strong>Facts only:</strong> Q4 first click right, changed to "a sucker" for bryophyllum; Q17 ticked Dish B and Dish C (key A and B); Q18 0.5/2 (order table); Q19 (b) typed "Reproduce". Anther/stigma items, the overcrowding word and the seed-needs table were right. Full record: `Memory Backup\\TEST_RECORD_SCI_U067.md`.',
-    qSummary: '<strong>32.5 / 40 - above the bar.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_U067.md`.',
+    n:68, score:46, outOf:50, pct:92, passBar:40, delta:null, prevScore:null, passed:true, minutesSpent:7.1, minutesUnit:'U68', minutesNote:'one sitting; the warm-up took 28 seconds', firstPassScore:46,
+    patternLabel: 'Unit 68 result - Chapter 4 School-Test Practice C (46/50, above the bar)',
+    patternInsight: '<strong>46/50 (92%)</strong> - above the pass bar (40) by 6. Part A 28/30, Part B 18/20 (written marks provisional; hand marks give 47/50 if Q22 is credited both ideas). Sat Sun 29 Nov, alone, no notes (self-reported). First clicks 14/15 MCQ, no self-changes. Deciding item Q17 (the order as a four-box flowchart) 2/2.',
+    analysisLabel: 'Miss: Q14; Q21 and Q22 provisional',
+    analysisInsight: '<strong>Facts only:</strong> Q14 was the only MCQ miss; Q17 flowchart all four boxes right; Q21 and Q22 are keyword marks pending hand marking. Full record: `Memory Backup\\TEST_RECORD_SCI_U068.md`.',
+    qSummary: '<strong>46 / 50 - above the bar.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_U068.md`.',
     qBreakdown: []
   },
 
@@ -113,11 +113,24 @@ var PREM_DATA = {
     { unit:65, topic:'Biology: Chapter 4 school-format mock (Ready for the School Test)', score:34, outOf:50, pct:68, passBar:40, date:'2026-11-23', firstPassScore:34, minutesSpent:10.6, partC:'12/12', part2:'Q21 1/2, Q22 0/2 (marker, provisional; inside the 50)' },
     { unit:66, topic:'Biology: Chapter 4 school-format Mock B (re-sit: the first finish was not saved)', score:36.5, outOf:50, pct:73, passBar:40, date:'2026-11-25', firstPassScore:34.5, minutesSpent:3.6, part2:'Q21 0/2, Q22 2/2 (marker, provisional; inside the 50)' },
     { unit:67, topic:'Biology: Chapter 4 Memory Tricks check (the last fix before the school test)', score:32.5, outOf:40, pct:81, passBar:32, date:'2026-11-28', firstPassScore:30.5, minutesSpent:21.9, part2:'Q19 1/2, Q20 1/2 (marker, provisional; inside the 40; hand marks Q19 1/2, Q20 2/2 give 33.5/40)' },
+    { unit:68, topic:'Biology: Chapter 4 school-format Mock C (the last paper before the school test)', score:46, outOf:50, pct:92, passBar:40, date:'2026-11-29', firstPassScore:46, minutesSpent:7.1, part2:'Q21 and Q22 provisional keyword marks (inside the 50)' },
   ],
   baseline: { label:'2025 G4 paper', score:28, outOf:40, marks:72.5, marksOutOf:100, pct:72.5,
               g3:{ label:'2025 G3 (official)', marks:55.5, marksOutOf:100, pct:55.5, percentile:88.66 } },
 
   unitLog: [
+    {
+      n: 68, badge: 'linear-gradient(135deg,#14305c,#0f766e)',
+      title: 'Biology: Chapter 4 &mdash; School-Test Practice C (warm-up, then Mock C)',
+      tags: [
+        { t:'&#9989; 46/50 (92%) PASS', s:'background:#e6f4ea;color:#1b6e2e;font-weight:700' },
+        { t:'First click 14/15 MCQ', c:'tgreen' },
+        { t:'7.1 minutes', c:'torange' },
+        { t:'Self-reported: no help, no notes', c:'tblue' }
+      ],
+      note: 'Built from `BUILD_PLAN_SCI_U68_Ch4MockC.md` v1.0. <strong>Taken Sun 29 Nov 2026: 46/50 (92%), PASS</strong> (A 28/30, B 18/20; written marks provisional). Deciding Q17 (the order as a flowchart) 2/2. Only MCQ miss: Q14. Record: `Memory Backup\\TEST_RECORD_SCI_U068.md`.',
+      status: 'done'
+    },
     {
       n: 67, badge: 'linear-gradient(135deg,#14305c,#d9573a)',
       title: 'Biology: Chapter 4 &mdash; Memory Tricks for the Test (warm-up, lesson, then the check)',

@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+     Milestone_07_Test.html - Milestone Test 7 (Chapters 2-4 retention + the Physics / Chemistry / Earth & Space toolbox).
+     Built 2 Dec 2026 from BUILD_PLAN_SCI_M7_Milestone7.md (v1.0), the M6 milestone engine, the U67 auto-save and the U66/U68 written-item block.
+     40 MCQ, ASMOPSS-weighted: 16 x 1.25 + 16 x 2.5 + 8 x 5 = 100, pass 80/100. Baseline: Milestone Test 6 = 90.
+     Q41 is one written item, 2 marks, scored separately (not in the 100). Pace v2.1: review A/B under 15 s, C under 20 s, at most 6 shown.
+     Q29, Q33, Q36, Q39 are predict-first; the typed prediction stays visible above the options.
+     The results save themselves when he submits ("Saved ✓" after Save). Save sits alone; the hub is reached only by the small x top-left.
+     ============================================================ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milestone Test 7 — Chapters 2–4 and the toolbox</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  :root{
+    --green:#2e7d32; --green-d:#1b5e20; --a-fill:#c8e6c9; --a-text:#1b5e20;
+    --blue:#1565c0; --b-fill:#bbdefb; --b-text:#0d47a1;
+    --purple:#6a1b9a; --c-fill:#e1bee7; --c-text:#4a148c;
+    --amber:#ef6c00; --amber-l:#fff3e8;
+    --ink:#2d3748; --grey:#718096; --line:#e2e8f0;
+    --ok:#2e7d32; --ok-l:#e8f5e9; --bad:#c62828; --bad-l:#fdecea;
+    --gold:#DAA520; --gold-d:#8a6a00; --steel:#DAA520; --steel-d:#8a6a00;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:#f4f8f4;color:var(--ink);line-height:1.5;padding-bottom:40px}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
+
+  .hdr{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;padding:14px 20px;border-radius:14px;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+  .hdr b{font-size:1.15rem;display:block}
+  .hdr .sub{font-size:.8rem;opacity:.9}
+  .hdr .meta{font-size:.82rem;background:#ffffff26;padding:6px 12px;border-radius:10px;text-align:right}
+
+  #progress-bar{position:sticky;top:0;z-index:20;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 8px #0001}
+  #progress-track{flex:1;height:8px;background:#e2ece4;border-radius:6px;overflow:hidden}
+  #progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-d),var(--gold));transition:width .25s}
+  #progress-label{font-size:.82rem;font-weight:700;color:var(--gold-d);white-space:nowrap}
+
+  .readfirst{background:#f3e8ff;border:1.5px solid #9b59b6;color:#5c0f8b;border-radius:10px;padding:10px 16px;font-size:.85rem;margin-bottom:16px;text-align:center}
+  .milestone-note{background:#fff3e0;border:1.5px solid var(--gold);color:#6a4a00;border-radius:10px;padding:10px 16px;font-size:.85rem;margin-bottom:16px;text-align:center}
+
+  .band{border-radius:10px;padding:9px 16px;font-weight:800;font-size:.95rem;margin:18px 0 10px;text-align:center}
+  .band.A{background:var(--a-fill);color:var(--a-text)}
+  .band.B{background:var(--b-fill);color:var(--b-text)}
+  .band.C{background:var(--c-fill);color:var(--c-text)}
+
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;border-left:6px solid var(--line)}
+  .q.A{border-left-color:var(--green)}
+  .q.B{border-left-color:var(--blue)}
+  .q.C{border-left-color:var(--purple)}
+  .q p.body{font-weight:700;margin:0 0 4px;font-size:.98rem}
+  .q p.body .qnum{color:var(--gold-d)}
+  .q p.body .marks{color:var(--grey);font-size:.78rem;font-weight:700}
+  .tierlbl{display:inline-block;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:20px;margin-bottom:8px}
+  .tierlbl.Basic{background:var(--a-fill);color:var(--a-text)}
+  .tierlbl.Intermediate{background:var(--b-fill);color:var(--b-text)}
+  .tierlbl.Applied{background:var(--c-fill);color:var(--c-text)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:10px 13px;margin:6px 0;cursor:pointer;font-size:.93rem}
+  .opt:hover{border-color:var(--blue)}
+  .opt.selected{border-color:var(--green);background:#f1f8f2;font-weight:700}
+  .opt.correct{background:var(--ok-l);border-color:var(--ok);font-weight:700}
+  .opt.wrong{background:var(--bad-l);border-color:var(--bad);font-weight:700}
+  .opt:disabled{cursor:default}
+  .why{display:none;margin-top:10px;padding:10px 13px;border-radius:9px;font-size:.87rem;background:var(--amber-l);border-left:5px solid var(--amber);color:#7a4a00}
+  .why.show{display:block}
+  .result-tag{display:none;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:20px;margin-left:8px;vertical-align:middle}
+  .result-tag.show{display:inline-block}
+  .result-tag.ok{background:var(--ok-l);color:var(--ok)}
+  .result-tag.bad{background:var(--bad-l);color:var(--bad)}
+
+  #submit-bar{position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:14px 16px;margin-top:20px;border-radius:12px 12px 0 0;box-shadow:0 -2px 10px #0001;display:flex;justify-content:center}
+  .btn{border:none;border-radius:10px;padding:13px 28px;font-size:1rem;font-weight:800;cursor:pointer}
+  .btn.submit{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff}
+  .btn.submit:disabled{background:#cfd8d2;color:#8a9a90;cursor:not-allowed}
+  .btn.save{background:linear-gradient(135deg,var(--blue),#1e88e5);color:#fff;margin-top:10px}
+  .btn.save:disabled{background:#cfd8d2;color:#8a9a90;cursor:not-allowed}
+  .btn.hub{background:#546e7a;color:#fff;text-decoration:none;display:inline-block;margin-top:10px;margin-left:8px}
+
+  #score-banner{display:none;text-align:center;border-radius:16px;padding:22px;margin-bottom:16px}
+  #score-banner.show{display:block}
+  #score-banner.pass{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:2px solid var(--green)}
+  #score-banner.fail{background:linear-gradient(135deg,#fff3e8,#ffe0c2);border:2px solid var(--amber)}
+  #score-big{font-size:2.4rem;font-weight:900;color:var(--gold-d)}
+  #score-banner.fail #score-big{color:#a34700}
+  #score-msg{font-size:.95rem;margin-top:4px;color:var(--ink)}
+  #score-baseline{font-size:.85rem;margin-top:8px;color:var(--grey);font-style:italic}
+  #section-scores{display:flex;justify-content:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .sec-chip{background:#fff;border-radius:10px;padding:6px 12px;font-size:.78rem;font-weight:700;border:1.5px solid var(--line)}
+
+  #save-status{font-size:.82rem;text-align:center;margin-top:8px;color:var(--grey)}
+  #confirm-overlay{display:none;position:fixed;inset:0;background:rgba(10,30,18,.55);align-items:center;justify-content:center;z-index:99}
+  #confirm-overlay.show{display:flex}
+  .confirm-box{background:#fff;border-radius:16px;padding:26px 24px;max-width:340px;text-align:center;box-shadow:0 12px 40px #0004}
+  .confirm-box h3{color:var(--gold-d);margin:0 0 8px}
+  .confirm-box p{font-size:.88rem;color:var(--grey);margin-bottom:18px}
+  .confirm-actions{display:flex;gap:10px;justify-content:center}
+  .confirm-actions .btn{padding:10px 18px;font-size:.88rem}
+  .btn.cancel{background:#eceff1;color:#546e7a}
+  .fig{text-align:center;margin:4px 0 10px}.fig svg{width:100%;max-width:340px;height:auto;border:1.5px solid var(--line);border-radius:10px}
+  .prov{width:100%;max-width:520px;margin:0 auto 10px;text-align:left;font-size:.88rem;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+  .prov .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0}
+  .prov label{margin-left:10px;cursor:pointer;white-space:nowrap}
+
+  .fig svg.wide{max-width:680px}
+  .pacebar{background:#fff3e0;border:1.5px solid var(--gold);color:#6a4a00;border-radius:10px;padding:9px 16px;font-size:.88rem;margin:-6px 0 14px;text-align:center;font-weight:700}
+  .pbox{background:#fffaf0;border:1.5px dashed var(--gold);border-radius:10px;padding:10px 12px;margin:6px 0 4px}
+  .pbox label{display:block;font-size:.88rem;font-weight:700;color:var(--gold-d);margin-bottom:6px}
+  .pbox .pin{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit}
+  .pbox .pin[readonly]{background:#eef1f6;color:var(--grey)}
+  .btn.pshow{margin-top:8px;padding:9px 18px;font-size:.92rem;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff}
+  .btn.pshow:disabled{background:#cfd2d8;color:#8a8e9a;cursor:not-allowed}
+  .hid{display:none!important}
+  .sense{font-size:.82rem;color:var(--grey);margin:6px 2px 0;font-style:italic}
+  #review-overlay{display:none;position:fixed;inset:0;background:rgba(15,25,60,.6);align-items:flex-start;justify-content:center;z-index:98;overflow-y:auto;padding:24px 12px}
+  #review-overlay.show{display:flex}
+  .rv-box{background:#fff;border-radius:16px;padding:20px 20px 24px;max-width:680px;width:100%;box-shadow:0 12px 40px #0005}
+  .rv-box h3{color:var(--gold-d);margin:0 0 4px}
+  .rv-count{font-size:.8rem;color:var(--grey);margin-bottom:10px}
+  .rv-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .rv-actions .btn{padding:10px 20px;font-size:.95rem}
+  .btn.keep{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff}
+  .btn.change{background:#eceff1;color:#37474f}
+  #pace-lines{margin-top:10px;font-size:.92rem;line-height:1.6}
+  #pace-lines b{color:var(--gold-d)}
+
+  .tbl{border-collapse:collapse;margin:8px 0;font-weight:400;font-size:.9rem}.tbl th,.tbl td{border:1.5px solid var(--line);padding:4px 12px;text-align:left}.tbl th{background:#f4f0e2}
+  .x-close{width:34px;height:34px;border-radius:50%;background:#ffffff33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;text-decoration:none;flex:0 0 auto}
+  .x-close:hover{background:#ffffff59}
+  .pmine{font-size:.88rem;font-weight:800;color:var(--gold-d);background:#fffaf0;border:1.5px solid var(--gold);border-radius:8px;padding:6px 10px;margin:6px 0}
+  /* Button contrast rule (Lui, 5 Nov 2026): dark background + bright text, every state */
+  .btn.submit,.btn.save,.btn.pshow,.btn.keep{background:linear-gradient(135deg,#14305c,#1f3d6b);color:#fff}
+  .btn.cancel,.btn.change{background:#37474f;color:#fff}
+  .btn.submit:disabled,.btn.save:disabled,.btn.pshow:disabled{background:#4a4f57;color:#f2f2f2}
+  .band.W{background:#e8eaf6;color:#283593}
+  .wp{margin:8px 0}.wp label{display:block;font-weight:700;margin-bottom:6px}
+  .wp textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+  .wp textarea[readonly]{background:#eceff4;color:var(--grey)}
+  .model{display:none;background:var(--ok-l);border-radius:9px;padding:10px 13px;margin-top:8px;font-size:.9rem}.model.show{display:block}
+  .idea{display:block;margin:4px 0;font-size:.88rem}.idea .got{font-weight:800}
+  .ptag{font-weight:800;font-size:.85rem;margin-top:6px;color:var(--steel-d)}
+  #autosave-line{text-align:center;font-weight:900;border-radius:10px;padding:8px 12px;margin-bottom:10px;border:2px solid var(--steel)}
+  #autosave-line.ok{background:#e4f5e8;color:#1b5e20;border-color:#2e7d32}
+  #autosave-line.no{background:#fff0ec;color:#8a2f1a;border-color:#d9573a}
+  #rescue-bar{text-align:center;background:#fff0ec;border:2px solid #d9573a;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:700}
+  #rescue-bar .btn{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <a class="x-close" id="btn-close" href="../index.html" title="Close and go back to the hub" aria-label="Close and go back to the hub" onclick="return leaveGuard()">&#10005;</a>
+    <div style="flex:1">
+      <b id="hdr-title">Milestone Test 7 — Chapters 2–4 and the toolbox</b>
+      <span class="sub">Biology &bull; Physics &bull; Chemistry &bull; Earth &amp; Space — cumulative review</span>
+    </div>
+    <div class="meta">Name: Prem<br>Date: <span id="hdr-date"></span></div>
+  </div>
+
+  <div id="rescue-bar" style="display:none"><span>Your last finish was not saved to a file.</span> <button class="btn save" id="btn-rescue" onclick="rescueSave()">&#128190; Save your last finish</button></div>
+  <div id="autosave-line" style="display:none"></div>
+  <div class="readfirst">READ FIRST — Use all the time. Check every statement. Say NOT or WRONG in your head before you pick. Watch for ALWAYS, NEVER, ONLY and ALL in the answer choices. Do not rush the easy-looking ones.</div>
+  <div class="milestone-note">&#127942; This is your SEVENTH MILESTONE TEST — 40 multiple-choice questions plus 1 written question, covering Chapters 2 to 4 and the Physics, Chemistry and Earth &amp; Space toolbox, weighted like a real ASMOPSS paper (1.25 / 2.5 / 5 marks).</div>
+  <div class="pacebar">About 45–60 minutes. Section C is worth 5 marks a question, so give each one 2–3 minutes. Use all the time. Check every statement.</div>
+
+  <div id="progress-bar">
+    <span id="progress-label">0 / 41 answered</span>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="score-banner">
+    <div id="score-big"></div>
+    <div id="score-msg"></div>
+    <div id="score-baseline"></div>
+    <div id="pace-lines"></div>
+    <div id="section-scores"></div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div id="submit-bar">
+    <div style="width:100%;text-align:center">
+      <div class="prov" id="prov">
+        <div class="row"><span>Did anyone help you with this test?</span><span><label><input type="radio" name="helped" value="yes"> Yes</label><label><input type="radio" name="helped" value="no"> No</label></span></div>
+        <div class="row"><span>Did you look at notes or the lessons?</span><span><label><input type="radio" name="notes" value="yes"> Yes</label><label><input type="radio" name="notes" value="no"> No</label></span></div>
+      </div>
+      <button class="btn submit" id="btn-submit" disabled>Answer all 41 to submit</button>
+      <button class="btn save" id="btn-save" style="display:none" onclick="saveResults()">&#128190; Save Results for Luikishi</button>
+      <div id="save-status"></div>
+    </div>
+  </div>
+
+</div>
+
+<div id="confirm-overlay">
+  <div class="confirm-box">
+    <h3>Submit your test?</h3>
+    <p>Some answers may come back for one more look before your results. Make sure you're happy with all 41!</p>
+    <div class="confirm-actions">
+      <button class="btn cancel" onclick="closeConfirm()">Go back</button>
+      <button class="btn submit" onclick="startReview()">Yes, submit</button>
+    </div>
+  </div>
+</div>
+
+<div id="review-overlay">
+  <div class="rv-box">
+    <h3>Quick check: you answered this one fast. Read it once more.</h3>
+    <div class="rv-count" id="rv-count"></div>
+    <div id="rv-body"></div>
+    <div class="rv-actions" id="rv-actions"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- MILESTONE CONFIG ---------- */
+const MILESTONE_NUM = 7;
+const MILESTONE_TITLE = "Milestone Test 7 - Chapters 2-4 and the toolbox";
+const TOTAL_Q = 40;
+const MARKS = { A: 1.25, B: 2.5, C: 5 };      // the real ASMOPSS weighting
+const TOTAL_MARKS = 100;                      // 16*1.25 + 16*2.5 + 8*5
+const PASS_MARKS = 80;
+const BASELINE_MARKS = 90;                    // Milestone Test 6
+const LAST_TEST_MINUTES = 9.3;                // Milestone Test 6, for the results line
+const TOTAL_ITEMS = 41;                       // 40 multiple choice + 1 written
+const WRITTEN_MAX = 2;                        // Q41, scored separately from the 100
+const REVIEW_SECS_AB = 15;                    // Section A/B answers faster than this are eligible for one more look
+const REVIEW_SECS_C  = 20;                    // Section C answers faster than this are eligible
+const REVIEW_MAX     = 6;                     // at most this many are shown (Section C first, then the fastest)
+const STRANDS = ['Bio','Phys','Chem','E&S'];
+
+const Q = [
+ {
+  "n": 1,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "Which part of a cell is the jelly-like substance where most of the cell's work takes place?",
+  "options": [
+   "The nucleus",
+   "The cell membrane",
+   "The cell wall",
+   "The cytoplasm"
+  ],
+  "ans": 4,
+  "marks": 1.25,
+  "star": 0,
+  "why": "The cytoplasm is the jelly-like part where most of the cell's work happens. The nucleus is the control centre, the membrane is the skin, and the wall is the stiff outer layer in plant cells."
+ },
+ {
+  "n": 2,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "Which part is found in a plant cell but NOT in an animal cell?",
+  "options": [
+   "The cell wall",
+   "The nucleus",
+   "The cytoplasm",
+   "The cell membrane"
+  ],
+  "ans": 1,
+  "marks": 1.25,
+  "star": 0,
+  "why": "Plant cells have a cell wall. Animal cells do not have one."
+ },
+ {
+  "n": 3,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "The picture shows cells seen through a microscope. Some small cells are growing out of bigger ones, in little clusters. What are they most likely to be?",
+  "options": [
+   "Cheek cells",
+   "Onion skin cells",
+   "Red blood cells",
+   "Yeast cells"
+  ],
+  "ans": 4,
+  "marks": 1.25,
+  "fig": "<svg viewBox=\"0 0 420 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cells seen through a microscope\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"216\" rx=\"10\" fill=\"#f5f5f2\" stroke=\"#999\"/><circle cx=\"210\" cy=\"110\" r=\"102\" fill=\"#faf3d6\" stroke=\"#333\" stroke-width=\"3\"/><ellipse cx=\"182\" cy=\"66\" rx=\"10\" ry=\"8\" transform=\"rotate(-20 182 66)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"140\" cy=\"94\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 140 94)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"160\" cy=\"80\" rx=\"22\" ry=\"16\" transform=\"rotate(-20 160 80)\" fill=\"#eadba6\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><circle cx=\"160\" cy=\"80\" r=\"3\" fill=\"#b79f5a\"/><ellipse cx=\"275\" cy=\"85\" rx=\"9\" ry=\"7\" transform=\"rotate(25 275 85)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"238\" cy=\"56\" rx=\"8\" ry=\"6\" transform=\"rotate(25 238 56)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"255\" cy=\"70\" rx=\"20\" ry=\"15\" transform=\"rotate(25 255 70)\" fill=\"#eadba6\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><circle cx=\"255\" cy=\"70\" r=\"3\" fill=\"#b79f5a\"/><ellipse cx=\"226\" cy=\"152\" rx=\"10\" ry=\"8\" transform=\"rotate(10 226 152)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"178\" cy=\"154\" rx=\"9\" ry=\"7\" transform=\"rotate(10 178 154)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"205\" cy=\"119\" rx=\"8\" ry=\"6\" transform=\"rotate(10 205 119)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"200\" cy=\"140\" rx=\"24\" ry=\"17\" transform=\"rotate(10 200 140)\" fill=\"#eadba6\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><circle cx=\"200\" cy=\"140\" r=\"3\" fill=\"#b79f5a\"/><ellipse cx=\"292\" cy=\"134\" rx=\"8\" ry=\"6\" transform=\"rotate(-15 292 134)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"275\" cy=\"145\" rx=\"18\" ry=\"13\" transform=\"rotate(-15 275 145)\" fill=\"#eadba6\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><circle cx=\"275\" cy=\"145\" r=\"3\" fill=\"#b79f5a\"/><ellipse cx=\"139\" cy=\"159\" rx=\"7\" ry=\"5\" transform=\"rotate(0 139 159)\" fill=\"#f0e4b8\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><ellipse cx=\"150\" cy=\"150\" rx=\"14\" ry=\"10\" transform=\"rotate(0 150 150)\" fill=\"#eadba6\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><circle cx=\"150\" cy=\"150\" r=\"3\" fill=\"#b79f5a\"/></svg>",
+  "star": 0,
+  "why": "Yeast cells are tiny single cells. They make new cells by budding: a small bump grows out of a bigger cell. That is why you see little clusters."
+ },
+ {
+  "n": 4,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "Which of these can be passed on from parents to their children?",
+  "options": [
+   "Natural hair colour",
+   "A broken tooth",
+   "A short haircut",
+   "A cut on the finger"
+  ],
+  "ans": 1,
+  "marks": 1.25,
+  "star": 0,
+  "why": "Hair colour is passed on in the genes. A broken tooth, a haircut and a cut finger happen during life, so they are not passed on."
+ },
+ {
+  "n": 5,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "In the life cycle of a mosquito, which stage comes straight after the larva?",
+  "options": [
+   "The nymph",
+   "The egg",
+   "The adult",
+   "The pupa"
+  ],
+  "ans": 4,
+  "marks": 1.25,
+  "star": 0,
+  "why": "A mosquito goes egg, larva, pupa, adult. The pupa comes straight after the larva. A nymph belongs to other insects, such as a cockroach."
+ },
+ {
+  "n": 6,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "Which part of a flower makes the pollen?",
+  "options": [
+   "The stigma",
+   "The anther",
+   "The ovule",
+   "The ovary"
+  ],
+  "ans": 2,
+  "marks": 1.25,
+  "star": 0,
+  "why": "The anther makes the pollen. The stigma catches it, and the ovary holds the ovules."
+ },
+ {
+  "n": 7,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "How are the fruits of the shorea dispersed?",
+  "options": [
+   "By water",
+   "By the wind",
+   "By animals eating them",
+   "By splitting open with force"
+  ],
+  "ans": 2,
+  "marks": 1.25,
+  "star": 0,
+  "why": "Shorea fruits have wings that spin in the air, so the wind carries them away from the parent."
+ },
+ {
+  "n": 8,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "A bird's nest fern reproduces from…",
+  "options": [
+   "seeds",
+   "suckers",
+   "its leaves",
+   "spores"
+  ],
+  "ans": 4,
+  "marks": 1.25,
+  "star": 0,
+  "why": "A bird's nest fern has no flowers or seeds. It grows from spores."
+ },
+ {
+  "n": 9,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Bio",
+  "body": "What does a seed need in order to germinate?",
+  "options": [
+   "Water, light and warmth",
+   "Soil, light and air",
+   "Water, air and warmth",
+   "Light only"
+  ],
+  "ans": 3,
+  "marks": 1.25,
+  "star": 0,
+  "why": "A seed needs water, air and warmth to germinate. It does not need light until the green leaves grow."
+ },
+ {
+  "n": 10,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Phys",
+  "body": "Which part of an electric circuit is used to open and close it?",
+  "options": [
+   "The bulb holder",
+   "The cell",
+   "The switch",
+   "The wires"
+  ],
+  "ans": 3,
+  "marks": 1.25,
+  "star": 0,
+  "why": "A switch opens and closes a circuit. Open, the loop is broken and the current stops."
+ },
+ {
+  "n": 11,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Phys",
+  "body": "A heavy box is pushed across a floor and slows down when the push stops. Which force slows it down?",
+  "options": [
+   "Gravity",
+   "Friction",
+   "Magnetism",
+   "Upthrust"
+  ],
+  "ans": 2,
+  "marks": 1.25,
+  "star": 0,
+  "why": "Friction between the box and the floor slows the box down."
+ },
+ {
+  "n": 12,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Phys",
+  "body": "Which of these materials is transparent?",
+  "options": [
+   "Wood",
+   "Thick cardboard",
+   "Steel",
+   "Clear glass"
+  ],
+  "ans": 4,
+  "marks": 1.25,
+  "star": 0,
+  "why": "A transparent material lets light pass straight through. Clear glass does."
+ },
+ {
+  "n": 13,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Chem",
+  "body": "Water changing into water vapour is called…",
+  "options": [
+   "condensation",
+   "melting",
+   "evaporation",
+   "freezing"
+  ],
+  "ans": 3,
+  "marks": 1.25,
+  "star": 0,
+  "why": "Liquid water changing into water vapour is evaporation."
+ },
+ {
+  "n": 14,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Chem",
+  "body": "Which of these changes CAN be reversed?",
+  "options": [
+   "Burning a sheet of paper",
+   "Melting chocolate",
+   "Cooking an egg",
+   "A nail rusting"
+  ],
+  "ans": 2,
+  "marks": 1.25,
+  "star": 0,
+  "why": "Melting chocolate can be reversed: cool it and it sets again. Burning paper, cooking an egg and rusting make new materials and cannot be reversed."
+ },
+ {
+  "n": 15,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "E&S",
+  "body": "Why does the Sun seem to rise in the morning and set in the evening?",
+  "options": [
+   "The Sun moves around the Earth",
+   "The Earth spins on its axis",
+   "The Moon blocks the Sun at night",
+   "The Earth moves away from the Sun"
+  ],
+  "ans": 2,
+  "marks": 1.25,
+  "star": 0,
+  "why": "The Earth spins once a day. The Sun only seems to move across the sky."
+ },
+ {
+  "n": 16,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "E&S",
+  "body": "Which of these is a star?",
+  "options": [
+   "The Moon",
+   "Mars",
+   "The Sun",
+   "The Earth"
+  ],
+  "ans": 3,
+  "marks": 1.25,
+  "star": 0,
+  "why": "The Sun is a star. The Moon is a moon, and Mars and the Earth are planets."
+ },
+ {
+  "n": 17,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "Which statements are correct?\nI. The cell membrane controls what goes in and out of a cell.\nII. A cell can divide to make new cells.\nIII. Every cell in a plant has chloroplasts.",
+  "options": [
+   "I only",
+   "I and II only",
+   "II and III only",
+   "I, II and III"
+  ],
+  "ans": 2,
+  "marks": 2.5,
+  "star": 1,
+  "why": "I is true. II is true. III is false: only the green parts of a plant that get light have chloroplasts, not root cells. So the answer is I and II only."
+ },
+ {
+  "n": 18,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "Just before a cell divides into two, what happens to its chromosomes?",
+  "options": [
+   "They are destroyed, and new ones are made after the cell splits",
+   "They leave the cell through the membrane",
+   "They turn into cytoplasm",
+   "They are copied, so each new cell gets a full set"
+  ],
+  "ans": 4,
+  "marks": 2.5,
+  "star": 1,
+  "why": "Before a cell divides, its chromosomes are copied. Each new cell then gets a full set."
+ },
+ {
+  "n": 19,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "The family tree shows Mr and Mrs Lee, their children and their grandchildren. How many grandchildren do Mr and Mrs Lee have?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "ans": 3,
+  "marks": 2.5,
+  "fig": "<svg viewBox=\"0 0 420 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A family tree\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11\" text-anchor=\"middle\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"226\" rx=\"10\" fill=\"#fbfbf8\" stroke=\"#999\"/><line x1=\"188.0\" y1=\"32\" x2=\"232.0\" y2=\"32\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"188.0\" y1=\"36\" x2=\"232.0\" y2=\"36\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"68.0\" y1=\"104\" x2=\"102.0\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"68.0\" y1=\"108\" x2=\"102.0\" y2=\"108\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"193.0\" y1=\"104\" x2=\"227.0\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"193.0\" y1=\"108\" x2=\"227.0\" y2=\"108\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"318.0\" y1=\"104\" x2=\"352.0\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"318.0\" y1=\"108\" x2=\"352.0\" y2=\"108\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"210\" y1=\"34\" x2=\"210\" y2=\"72\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"55\" y1=\"72\" x2=\"305\" y2=\"72\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"55\" y1=\"72\" x2=\"55\" y2=\"93.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"180\" y1=\"72\" x2=\"180\" y2=\"93.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"305\" y1=\"72\" x2=\"305\" y2=\"93.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"85\" y1=\"106\" x2=\"85\" y2=\"148\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"148\" x2=\"110\" y2=\"148\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"148\" x2=\"60\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"110\" y1=\"148\" x2=\"110\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"335\" y1=\"106\" x2=\"335\" y2=\"148\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"290\" y1=\"148\" x2=\"380\" y2=\"148\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"290\" y1=\"148\" x2=\"290\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"335\" y1=\"148\" x2=\"335\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"380\" y1=\"148\" x2=\"380\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"162.0\" y=\"21.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"175\" y=\"60.0\" fill=\"#222\">Mr Lee</text><circle cx=\"245\" cy=\"34\" r=\"13.0\" fill=\"#f7dbe7\" stroke=\"#8a1c4e\" stroke-width=\"2\" class=\"person\"/><text x=\"245\" y=\"60.0\" fill=\"#222\">Mrs Lee</text><circle cx=\"55\" cy=\"106\" r=\"13.0\" fill=\"#f7dbe7\" stroke=\"#8a1c4e\" stroke-width=\"2\" class=\"person\"/><text x=\"55\" y=\"132.0\" fill=\"#222\">Amy</text><rect x=\"102.0\" y=\"93.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"115\" y=\"132.0\" fill=\"#222\">Dan</text><rect x=\"167.0\" y=\"93.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"180\" y=\"132.0\" fill=\"#222\">Ron</text><circle cx=\"240\" cy=\"106\" r=\"13.0\" fill=\"#f7dbe7\" stroke=\"#8a1c4e\" stroke-width=\"2\" class=\"person\"/><text x=\"240\" y=\"132.0\" fill=\"#222\">Eva</text><rect x=\"292.0\" y=\"93.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"305\" y=\"132.0\" fill=\"#222\">Cai</text><circle cx=\"365\" cy=\"106\" r=\"13.0\" fill=\"#f7dbe7\" stroke=\"#8a1c4e\" stroke-width=\"2\" class=\"person\"/><text x=\"365\" y=\"132.0\" fill=\"#222\">Fon</text><circle cx=\"60\" cy=\"186\" r=\"13.0\" fill=\"#f7dbe7\" stroke=\"#8a1c4e\" stroke-width=\"2\" class=\"person\"/><text x=\"60\" y=\"212.0\" fill=\"#222\">Pia</text><rect x=\"97.0\" y=\"173.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"110\" y=\"212.0\" fill=\"#222\">Rob</text><rect x=\"277.0\" y=\"173.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"290\" y=\"212.0\" fill=\"#222\">Gil</text><circle cx=\"335\" cy=\"186\" r=\"13.0\" fill=\"#f7dbe7\" stroke=\"#8a1c4e\" stroke-width=\"2\" class=\"person\"/><text x=\"335\" y=\"212.0\" fill=\"#222\">Ivy</text><rect x=\"367.0\" y=\"173.0\" width=\"26\" height=\"26\" fill=\"#dbe7f7\" stroke=\"#1c3d6e\" stroke-width=\"2\" class=\"person\"/><text x=\"380\" y=\"212.0\" fill=\"#222\">Max</text></svg>",
+  "star": 1,
+  "why": "Count only the children of Amy, Ron and Cai: Amy 2, Ron 0, Cai 3. That is 5 grandchildren. Do not count the husbands and wives."
+ },
+ {
+  "n": 20,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "A parrot learns to say \"hello\". Will its chicks be able to say \"hello\" when they hatch?",
+  "options": [
+   "Yes, because chicks ALWAYS copy everything their parents know",
+   "Yes, but only the male chicks",
+   "No, because things learnt during life are not passed on through genes",
+   "No, because parrots cannot inherit any traits at all"
+  ],
+  "ans": 3,
+  "marks": 2.5,
+  "star": 1,
+  "why": "The parrot learnt \"hello\" during its life. Things learnt in life are not passed on through genes, so the chicks will not say it."
+ },
+ {
+  "n": 21,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "A seed has just landed in damp soil far from its parent plant. Which process comes next?",
+  "options": [
+   "Germination",
+   "Pollination",
+   "Fertilisation",
+   "Seed dispersal"
+  ],
+  "ans": 1,
+  "marks": 2.5,
+  "star": 1,
+  "why": "After a seed lands in good soil, germination comes next. Pollination, fertilisation and seed dispersal come before it."
+ },
+ {
+  "n": 22,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "Here are six plants: begonia, maize, bird's nest fern, ginger, rose and pineapple. How many of them reproduce from plant parts, and NOT from seeds or spores?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "ans": 2,
+  "marks": 2.5,
+  "star": 1,
+  "why": "Begonia (leaf), ginger (underground stem) and pineapple (sucker) grow from plant parts. Maize and rose grow from seeds, and the bird's nest fern grows from spores. So the count is 3."
+ },
+ {
+  "n": 23,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "A plant drops all its seeds right next to itself. Why is this bad for the young plants?",
+  "options": [
+   "They ALWAYS grow too fast and fall over",
+   "They compete with each other and the parent for water, light and nutrients",
+   "They are too far from the parent to get food from it",
+   "They cannot be pollinated by the wind"
+  ],
+  "ans": 2,
+  "marks": 2.5,
+  "star": 1,
+  "why": "Seeds dropped under the parent compete with each other and the parent for water, light and nutrients."
+ },
+ {
+  "n": 24,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Bio",
+  "body": "After fertilisation, which part of a flower becomes the seed?",
+  "options": [
+   "The ovule",
+   "The ovary",
+   "The anther",
+   "The stigma"
+  ],
+  "ans": 1,
+  "marks": 2.5,
+  "star": 1,
+  "why": "After fertilisation the ovule becomes the seed, and the ovary becomes the fruit."
+ },
+ {
+  "n": 25,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "Which statements are correct?\nI. Light travels in straight lines.\nII. A shadow forms where light is blocked.\nIII. A shadow gets smaller when the object moves closer to the light.",
+  "options": [
+   "I and II only",
+   "I only",
+   "II and III only",
+   "I, II and III"
+  ],
+  "ans": 1,
+  "marks": 2.5,
+  "star": 1,
+  "why": "I is true. II is true. III is false: when an object moves closer to the light, its shadow gets bigger. So the answer is I and II only."
+ },
+ {
+  "n": 26,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "Two bar magnets are placed with their north poles facing each other. What happens?",
+  "options": [
+   "They pull towards each other",
+   "Nothing happens at all",
+   "They ALWAYS cling together",
+   "They push each other away"
+  ],
+  "ans": 4,
+  "marks": 2.5,
+  "star": 1,
+  "why": "Like poles push apart. Two north poles facing each other repel."
+ },
+ {
+  "n": 27,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Chem",
+  "body": "Which method gives pure water from a salt solution?",
+  "options": [
+   "Pour it through a filter paper",
+   "Stir it until the salt disappears",
+   "Heat it, then cool and collect the steam",
+   "Leave it standing in a sunny place for a whole week"
+  ],
+  "ans": 3,
+  "marks": 2.5,
+  "star": 1,
+  "why": "Heat the salt solution until it makes steam. Cool the steam to collect pure water. The salt stays behind."
+ },
+ {
+  "n": 28,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Chem",
+  "body": "Blue litmus paper is dipped into a liquid and turns red. The liquid is…",
+  "options": [
+   "alkaline",
+   "neutral",
+   "pure water",
+   "acidic"
+  ],
+  "ans": 4,
+  "marks": 2.5,
+  "star": 1,
+  "why": "Blue litmus paper turns red in an acid."
+ },
+ {
+  "n": 29,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "A ball of paper and a ball of modelling clay are the same size and shape. They are dropped together from a low table. What happens?",
+  "options": [
+   "They land at about the same time",
+   "The clay ball ALWAYS lands far ahead",
+   "The paper ball lands far ahead",
+   "The clay ball floats down slowly"
+  ],
+  "ans": 1,
+  "marks": 2.5,
+  "predict": true,
+  "star": 1,
+  "why": "The two balls have the same size and shape, so the air pushes on them in the same way. They land at about the same time."
+ },
+ {
+  "n": 30,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "Sam uses a long lever to lift a heavy rock. Where should he push to need the LEAST effort?",
+  "options": [
+   "Right next to the pivot",
+   "In the middle of the lever",
+   "At the end of the lever, far from the pivot",
+   "On top of the rock itself"
+  ],
+  "ans": 3,
+  "marks": 2.5,
+  "star": 1,
+  "why": "The further from the pivot you push, the less effort you need."
+ },
+ {
+  "n": 31,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "E&S",
+  "body": "Why can we see the Moon at night?",
+  "options": [
+   "It reflects light from the Sun",
+   "It makes its own light",
+   "It reflects light from the Earth's cities",
+   "It is covered in glowing rocks"
+  ],
+  "ans": 1,
+  "marks": 2.5,
+  "star": 1,
+  "why": "The Moon makes no light of its own. We see it because it reflects light from the Sun."
+ },
+ {
+  "n": 32,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Chem",
+  "body": "Iron nails are mixed with sawdust. What is the easiest way to separate them?",
+  "options": [
+   "Pour the mixture into water and stir",
+   "Heat the mixture until the sawdust melts",
+   "Shake the mixture in a closed jar",
+   "Use a magnet to pick out the nails"
+  ],
+  "ans": 4,
+  "marks": 2.5,
+  "star": 1,
+  "why": "A magnet picks up iron nails and leaves the sawdust behind."
+ },
+ {
+  "n": 33,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Four rubber bands of the same length are stretched the same amount and plucked. Band W is the thinnest; band Z is the thickest. Which makes the highest sound, and why?",
+  "options": [
+   "Band Z, because a thick band vibrates fastest",
+   "Band Z, because thick bands are ALWAYS louder",
+   "Band W, because a thin band vibrates fastest",
+   "They all make the same sound, because they are the same length"
+  ],
+  "ans": 3,
+  "marks": 5,
+  "predict": true,
+  "star": 2,
+  "why": "A thinner band vibrates faster. A faster vibration gives a higher pitch. Band W is the thinnest, so it is the highest."
+ },
+ {
+  "n": 34,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Chem",
+  "body": "Kai timed how long the same amount of sugar took to dissolve: 60 s in water at 20 °C, 35 s at 40 °C and 20 s at 60 °C. What do the results show?",
+  "options": [
+   "The colder the water, the faster the sugar dissolves",
+   "Sugar dissolves only in water hotter than 50 °C",
+   "Temperature has no effect on how fast sugar dissolves",
+   "The warmer the water, the faster the sugar dissolves"
+  ],
+  "ans": 4,
+  "marks": 5,
+  "star": 2,
+  "why": "The times get shorter as the water gets warmer (60, 35, 20 seconds). So warmer water dissolves sugar faster."
+ },
+ {
+  "n": 35,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "On a cool morning, a metal bench and a wooden bench in the same park are at the same temperature. Why does the metal bench feel colder to touch?",
+  "options": [
+   "The metal bench is really much colder than the wooden one",
+   "Wood makes its own heat, but metal does not",
+   "Metal conducts heat away from your hand faster than wood does",
+   "Metal ALWAYS stays below freezing point"
+  ],
+  "ans": 3,
+  "marks": 5,
+  "star": 2,
+  "why": "The two benches are at the same temperature. Metal conducts heat away from your hand faster than wood, so your hand loses heat quickly and the metal feels colder."
+ },
+ {
+  "n": 36,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Bio",
+  "body": "A photo taken through a microscope at ×300 shows a pollen grain 15 mm wide. What is the real width of the pollen grain?",
+  "options": [
+   "0.05 mm",
+   "0.5 mm",
+   "5 mm",
+   "4,500 mm"
+  ],
+  "ans": 1,
+  "marks": 5,
+  "predict": true,
+  "star": 2,
+  "why": "The photo is 300 times bigger than real life. 15 mm ÷ 300 = 0.05 mm. A real pollen grain is tiny."
+ },
+ {
+  "n": 37,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Bio",
+  "body": "A grower wants every new orchid plant to be exactly like her best orchid. What should she use, and why?",
+  "options": [
+   "Seeds, because seeds ALWAYS give young identical to the parent",
+   "Parts of her best orchid, because young from one parent are identical to it",
+   "Seeds, because two parents give the same mix every time",
+   "Parts of any orchid, because all orchids are identical"
+  ],
+  "ans": 2,
+  "marks": 5,
+  "star": 2,
+  "why": "Young grown from parts of one plant have one parent, so they are identical to it. Seeds come from two parents, so the young are different."
+ },
+ {
+  "n": 38,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Bio",
+  "body": "Two pea plants with purple flowers are crossed. A few of their young plants have white flowers. What is the best explanation?",
+  "options": [
+   "The parents carried the white trait, which skipped a generation",
+   "The white flowers were caused by too much sunlight",
+   "Purple can never give white, so a mistake was made",
+   "The young plants chose to be different from their parents"
+  ],
+  "ans": 1,
+  "marks": 5,
+  "star": 2,
+  "why": "Both parents carried the white trait but showed purple. The white trait was hidden and then showed up in a few young plants."
+ },
+ {
+  "n": 39,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "E&S",
+  "body": "At 8 am the Sun is low in the east. In which direction does a flagpole's shadow point?",
+  "options": [
+   "Towards the east",
+   "Towards the west",
+   "Straight up into the sky",
+   "There is no shadow in the morning"
+  ],
+  "ans": 2,
+  "marks": 5,
+  "predict": true,
+  "star": 2,
+  "why": "The Sun is in the east, so the shadow falls on the opposite side: towards the west."
+ },
+ {
+  "n": 40,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Chem",
+  "body": "Which of these is an irreversible change that uses up oxygen from the air?",
+  "options": [
+   "A matchstick burning",
+   "Ice melting in a glass",
+   "Water boiling in a kettle",
+   "Salt dissolving in water"
+  ],
+  "ans": 1,
+  "marks": 5,
+  "star": 2,
+  "why": "A burning matchstick cannot be changed back, and burning uses up oxygen. Both clues must fit."
+ },
+ {
+  "n": 41,
+  "type": "written",
+  "section": "W",
+  "tier": "Applied",
+  "strand": "Bio",
+  "starter": "They do not need bright petals because ",
+  "body": "Flowers that are pollinated by the wind usually have small, dull petals. Explain why they do not need bright petals. Give TWO ideas.",
+  "parts": [
+   {
+    "prompt": "Start with: \"They do not need bright petals because …\"",
+    "kind": "area"
+   }
+  ],
+  "rubric": [
+   {
+    "part": 0,
+    "label": "they do not need to attract insects / animals",
+    "pat": "(attract|bring|call|get).{0,40}(insect|bee|animal|butterfl)|(insect|bee|animal|butterfl).{0,40}(not need|don.t need|no need|not come|not needed)|no insects?",
+    "marks": 1
+   },
+   {
+    "part": 0,
+    "label": "the wind carries the pollen instead",
+    "pat": "wind.{0,50}(carr|blow|take|move|bring)|(carr|blow|take|move).{0,40}by the wind|the wind does",
+    "marks": 1
+   }
+  ],
+  "maxMarks": 2,
+  "model": "They do not need bright petals because they do not have to attract insects; the wind carries their pollen from flower to flower instead.",
+  "star": 0,
+  "why": "Wind carries the pollen, so the flower does not need to attract insects with bright petals. Idea 1: no insects are needed. Idea 2: the wind carries the pollen."
+ }
+];
+
+const SECTION_LABEL = {
+  A: "SECTION A — Basic Recall (warm-up, 1.25 marks each)",
+  B: "SECTION B — Applying What You Know (&#9733; Intermediate, 2.5 marks each)",
+  C: "SECTION C — Think Like a Scientist (&#9733;&#9733; Applied, 5 marks each)",
+  W: "WRITTEN QUESTION — 2 marks, scored on its own (not part of the 100)"
+};
+
+document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+const nowMs = () => Date.now();
+const QM = Q.filter(q => q.type !== 'written'), QW = Q.find(q => q.type === 'written');
+const txtAns = {}; let wTouched = null, wSecs = null;
+const chosen = {};            // current choice per question (1-based option)
+const firstChoice = {};       // very first click per question
+const firstAt = {};           // ISO time of that first click
+const secsPrev = {};          // seconds since his previous answer click (or since opening), at the first click
+const predictions = {};       // { qn: text he typed }
+const openedAt = new Date(nowMs());
+let lastClick = nowMs();
+function prov(){ const g=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}; return {helped:g('helped'), usedNotes:g('notes')}; }
+document.querySelectorAll('#prov input').forEach(e=>e.addEventListener('change',()=>updateProgress()));
+let submitted = false, reviewing = false;
+let resultsSaved = false;
+function leaveGuard(){ return !(lastResults && !resultsSaved) || confirm('You have not saved your results yet. Leave without saving?'); }
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  let html = '';
+  let lastSection = null;
+  Q.forEach(q => {
+    if (q.section !== lastSection){
+      html += `<div class="band ${q.section}">${SECTION_LABEL[q.section]}</div>`;
+      lastSection = q.section;
+    }
+    if (q.type === 'written'){ html += writtenHTML(q); return; }
+    const stars = q.star === 2 ? '&#9733;&#9733; ' : (q.star === 1 ? '&#9733; ' : '');
+    let opts = '';
+    q.options.forEach((opt, idx) => {
+      opts += `<button class="opt" id="opt-${q.n}-${idx+1}" onclick="choose(${q.n}, ${idx+1})">${idx+1}. ${opt}</button>`;
+    });
+    if (q.sense) opts += `<div class="sense">Does that number make sense?</div>`;
+    let optBlock;
+    if (q.predict){
+      optBlock = `<div class="pbox" id="pbox-${q.n}"><label for="pin-${q.n}">What do you think? Write a few words or a number, then press Show options.</label>
+        <input class="pin" id="pin-${q.n}" type="text" maxlength="80" autocomplete="off" oninput="predTyped(${q.n})">
+        <button class="btn pshow" id="pshow-${q.n}" disabled onclick="predShow(${q.n})">Show options</button></div>
+        <div class="pbody hid" id="pbody-${q.n}">${opts}</div>`;
+    } else optBlock = opts;
+    html += `<div class="q ${q.section}" id="q-${q.n}">
+      <span class="tierlbl ${q.tier}">${q.tier}</span>
+      ${q.fig ? `<div class="fig">${q.fig}</div>` : ''}
+      <p class="body"><span class="qnum">Q${q.n}.</span> <span class="marks">[${MARKS[q.section]} marks]</span> ${stars}${q.body.replace(/\n/g,"<br>")}
+        <span class="result-tag ok" id="tag-ok-${q.n}">&#10003; correct</span>
+        <span class="result-tag bad" id="tag-bad-${q.n}">&#10007; try again next time</span>
+      </p>
+      ${optBlock}
+      <div class="why" id="why-${q.n}">&#128161; <b>Why:</b> ${q.why}</div></div>`;
+  });
+  quiz.innerHTML = html;
+}
+
+function predTyped(qn){
+  const v = document.getElementById('pin-'+qn).value.trim();
+  document.getElementById('pshow-'+qn).disabled = v.length < 2;
+}
+function predShow(qn){
+  const inp = document.getElementById('pin-'+qn);
+  const v = inp.value.trim();
+  if (v.length < 2 || qn in predictions) return;
+  predictions[qn] = v;                         // saved, never scored, cannot be edited after this
+  inp.readOnly = true;
+  document.getElementById('pshow-'+qn).style.display = 'none';
+  const pb = document.getElementById('pbody-'+qn); pb.insertAdjacentHTML('afterbegin', '<div class="pmine">My prediction: ' + v.replace(/[<>&]/g, ' ') + '. Does my answer match my prediction?</div>');
+  pb.classList.remove('hid');
+}
+
+function choose(qn, idx){
+  if (submitted || reviewing) return;
+  const t = nowMs();
+  if (!(qn in firstChoice)){
+    firstChoice[qn] = idx;
+    firstAt[qn] = new Date(t).toISOString();
+    secsPrev[qn] = Math.round((t - lastClick)/100)/10;
+  }
+  lastClick = t;
+  chosen[qn] = idx;
+  const q = Q.find(x => x.n === qn);
+  q.options.forEach((_, i) => document.getElementById(`opt-${qn}-${i+1}`).classList.remove('selected'));
+  document.getElementById(`opt-${qn}-${idx}`).classList.add('selected');
+  updateProgress();
+}
+
+function writtenDone(){ const q = QW; return !!txtAns[q.n] && txtAns[q.n].every(v => stripStart(q, v).trim().length > 2); }
+function allAnswered(){ return Object.keys(chosen).length === TOTAL_Q && writtenDone(); }
+function updateProgress(){
+  const n = Object.keys(chosen).length + (writtenDone() ? 1 : 0);
+  document.getElementById('progress-label').textContent = `${n} / ${TOTAL_ITEMS} answered`;
+  document.getElementById('progress-fill').style.width = (n/TOTAL_ITEMS*100) + '%';
+  const btn = document.getElementById('btn-submit');
+  const pv = prov(), pvDone = pv.helped && pv.usedNotes;
+  if (n === TOTAL_ITEMS && pvDone){
+    btn.disabled = false;
+    btn.textContent = 'Submit, ' + Math.round((nowMs()-openedAt.getTime())/6000)/10 + ' min so far';
+    btn.onclick = askConfirmSubmit;
+  } else {
+    btn.disabled = true;
+    btn.textContent = n < TOTAL_ITEMS ? `Answer all ${TOTAL_ITEMS} to submit (${TOTAL_ITEMS-n} left)` : 'Answer the two questions above to submit';
+  }
+}
+
+function askConfirmSubmit(){
+  if (!allAnswered() || !(prov().helped && prov().usedNotes)) return;
+  document.getElementById('confirm-overlay').classList.add('show');
+}
+function closeConfirm(){ document.getElementById('confirm-overlay').classList.remove('show'); }
+
+/* ---------- fast-answer review ----------
+   eligible: A/B answers < REVIEW_SECS_AB, C answers < REVIEW_SECS_C after the previous answer.
+   shown: at most REVIEW_MAX, Section C first, then the fastest (smallest secsSincePrev). */
+let preReview = {}, reviewEligible = [], reviewList = [], reviewPos = 0, reviewLog = {};
+function pickReview(){
+  const elig = Q.filter(q => (q.n in secsPrev) && secsPrev[q.n] < (q.section === 'C' ? REVIEW_SECS_C : REVIEW_SECS_AB));
+  const ranked = elig.slice().sort((a,b) => ((a.section==='C'?0:1) - (b.section==='C'?0:1)) || (secsPrev[a.n]-secsPrev[b.n]) || (a.n-b.n));
+  return { eligible: elig.map(q => q.n), shown: ranked.slice(0, REVIEW_MAX).map(q => q.n).sort((a,b)=>a-b) };
+}
+function startReview(){
+  closeConfirm();
+  preReview = Object.assign({}, chosen);
+  const r = pickReview();
+  reviewEligible = r.eligible; reviewList = r.shown;
+  reviewPos = 0; reviewLog = {};
+  if (!reviewList.length){ doSubmit(); return; }
+  reviewing = true;
+  document.getElementById('review-overlay').classList.add('show');
+  showReviewItem();
+}
+function showReviewItem(){
+  const qn = reviewList[reviewPos];
+  const q = Q.find(x => x.n === qn);
+  document.getElementById('rv-count').textContent = `Question ${reviewPos+1} of ${reviewList.length} to look at again`;
+  let h = `${q.fig ? `<div class="fig">${q.fig}</div>` : ''}<p class="body" style="font-weight:700"><span class="qnum">Q${q.n}.</span> ${q.body.replace(/\n/g,"<br>")}</p>`;
+  q.options.forEach((opt, i) => {
+    h += `<button class="opt${chosen[qn]===i+1?' selected':''}" id="rv-opt-${i+1}" disabled onclick="rvPick(${i+1})">${i+1}. ${opt}</button>`;
+  });
+  document.getElementById('rv-body').innerHTML = h;
+  document.getElementById('rv-actions').innerHTML =
+    `<button class="btn keep" id="rv-keep" onclick="rvKeep()">Keep my answer</button><button class="btn change" id="rv-change" onclick="rvChange()">Change it</button>`;
+  document.getElementById('review-overlay').scrollTo(0,0);
+}
+function rvKeep(){ reviewLog[reviewList[reviewPos]] = {kept:true}; rvNext(); }
+function rvChange(){
+  document.querySelectorAll('#rv-body .opt').forEach(b => b.disabled = false);
+  document.getElementById('rv-actions').innerHTML = `<button class="btn keep" id="rv-use" onclick="rvUse()">Use this answer</button>`;
+}
+function rvPick(i){
+  document.querySelectorAll('#rv-body .opt').forEach(b => b.classList.remove('selected'));
+  document.getElementById('rv-opt-'+i).classList.add('selected');
+  chosen[reviewList[reviewPos]] = i;
+}
+function rvUse(){
+  const qn = reviewList[reviewPos];
+  reviewLog[qn] = {kept:false, changed: chosen[qn] !== preReview[qn]};
+  rvNext();
+}
+function rvNext(){
+  reviewPos++;
+  if (reviewPos >= reviewList.length){
+    reviewing = false;
+    document.getElementById('review-overlay').classList.remove('show');
+    doSubmit();
+  } else showReviewItem();
+}
+
+/* ---------- the written item (Q41) ---------- */
+function writtenHTML(q){
+  const p = q.parts[0];
+  return `<div class="q W" id="q-${q.n}">
+      <span class="tierlbl ${q.tier}">${q.tier}</span>
+      <p class="body"><span class="qnum">Q${q.n}.</span> <span class="marks">[${q.maxMarks} marks, scored on its own]</span> ${q.body}
+        <span class="result-tag ok" id="tag-ok-${q.n}">&#10003; full marks</span>
+        <span class="result-tag bad" id="tag-bad-${q.n}">&#10007; look at the model answer</span></p>
+      <div class="wp"><label for="wi-${q.n}-0">${p.prompt}</label>
+        <textarea id="wi-${q.n}-0" oninput="txtChange(${q.n})" onfocus="this.setSelectionRange(this.value.length,this.value.length)">${q.starter}</textarea></div>
+      <div class="model" id="model-${q.n}"><b>Model answer:</b> ${q.model}<div id="ideas-${q.n}"></div></div>
+      <div class="ptag" id="ptag-${q.n}"></div>
+      <div class="why" id="why-${q.n}">&#128161; <b>Why:</b> ${q.why}</div></div>`;
+}
+const stripStart = (q, v) => (q.starter && v.indexOf(q.starter.trim()) === 0) ? v.slice(q.starter.trim().length) : v;
+function txtChange(n){
+  if (submitted) return;
+  const t = nowMs();
+  if (wTouched === null){ wTouched = new Date(t).toISOString(); wSecs = Math.round((t - lastClick)/100)/10; }
+  lastClick = t;
+  txtAns[n] = QW.parts.map((_, i) => document.getElementById(`wi-${n}-${i}`).value);
+  updateProgress();
+}
+function markWritten(q){
+  const a = (txtAns[q.n] || []).map(v => stripStart(q, v));
+  const ideas = q.rubric.map(r => ({ label: r.label, got: new RegExp(r.pat, 'i').test(a[r.part] || ''), marks: r.marks }));
+  return { ideas, marks: ideas.reduce((s, x) => s + (x.got ? x.marks : 0), 0) };
+}
+function selfMarkChanged(){
+  if (!lastResults || !lastResults.written) return;
+  if (!lastResults.written.selfMarked) lastResults.written.selfMarked = {};
+  document.querySelectorAll('.selfmark').forEach(c => { lastResults.written.selfMarked[c.dataset.i] = c.checked; });
+  lastResults.written.answeredWhyTick = Object.keys(lastResults.written.selfMarked).some(k => lastResults.written.selfMarked[k]);
+  autoSave();
+}
+/* ---------- auto-save (from U67) ---------- */
+const LAST_KEY = 'sciM07LastFinish', SAVED_KEY = 'sciM07LastFinishSaved';
+let browserCopy = false;
+function setSaveLine(){
+  const el = document.getElementById('autosave-line'); if (!el) return; el.style.display = 'block';
+  if (resultsSaved){ el.className = 'ok'; el.textContent = 'Saved \u2713'; }
+  else { el.className = 'no'; el.textContent = 'Not saved yet: press Save' + (browserCopy ? ' (a copy is kept in this browser)' : ''); }
+}
+function autoSave(){
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(lastResults)); localStorage.setItem(SAVED_KEY, '0'); browserCopy = true; } catch(e){ browserCopy = false; }
+  setSaveLine();
+}
+function markSaved(){
+  try { localStorage.setItem(SAVED_KEY, '1'); } catch(e){}
+  const rb = document.getElementById('rescue-bar'); if (rb) rb.style.display = 'none';
+  setSaveLine();
+}
+function offerRescue(){
+  try {
+    const raw = localStorage.getItem(LAST_KEY), sv = localStorage.getItem(SAVED_KEY);
+    if (raw && sv === '0'){ JSON.parse(raw); document.getElementById('rescue-bar').style.display = 'block'; }
+  } catch(e){}
+}
+function rescueSave(){
+  try { lastResults = JSON.parse(localStorage.getItem(LAST_KEY)); } catch(e){ return; }
+  resultsSaved = false; saveResults();
+}
+
+var lastResults = null;
+const r2 = x => Math.round(x*100)/100;
+
+function doSubmit(){
+  submitted = true;
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  document.querySelectorAll('.pin').forEach(b => b.readOnly = true);
+  document.querySelectorAll('.wp textarea').forEach(b => b.readOnly = true);
+
+  let marksEarned = 0, firstPassMarks = 0, preReviewMarks = 0, numCorrect = 0, firstPassCorrect = 0, preReviewCorrect = 0;
+  const sectionTally = { A:{c:0,t:0,marks:0,marksTotal:0}, B:{c:0,t:0,marks:0,marksTotal:0}, C:{c:0,t:0,marks:0,marksTotal:0} };
+  const tierTally = { Basic:{c:0,t:0,marks:0,marksTotal:0}, Intermediate:{c:0,t:0,marks:0,marksTotal:0}, Applied:{c:0,t:0,marks:0,marksTotal:0} };
+  const strandTally = {}; STRANDS.forEach(s => strandTally[s] = {c:0,t:0,marks:0,marksTotal:0});
+  const swing = { wrongToRight:0, rightToWrong:0, wrongToWrong:0 };
+  const selfSwing = { changed:0, wrongToRight:0, rightToWrong:0, wrongToWrong:0 };   // changes made before the review
+  const allSwing  = { changed:0, wrongToRight:0, rightToWrong:0, wrongToWrong:0 };   // every change since the first click
+  const changes = [];
+  const answers = QM.map(q => {
+    const given = chosen[q.n];
+    const isCorrect = given === q.ans;
+    const qMarks = MARKS[q.section];
+    sectionTally[q.section].t++; sectionTally[q.section].marksTotal += qMarks;
+    tierTally[q.tier].t++; tierTally[q.tier].marksTotal += qMarks;
+    strandTally[q.strand].t++; strandTally[q.strand].marksTotal += qMarks;
+    if (isCorrect){
+      numCorrect++; marksEarned += qMarks;
+      sectionTally[q.section].c++; sectionTally[q.section].marks += qMarks;
+      tierTally[q.tier].c++; tierTally[q.tier].marks += qMarks;
+      strandTally[q.strand].c++; strandTally[q.strand].marks += qMarks;
+    }
+    if (firstChoice[q.n] === q.ans){ firstPassCorrect++; firstPassMarks += qMarks; }
+    if (preReview[q.n] === q.ans){ preReviewCorrect++; preReviewMarks += qMarks; }
+
+    const fc = firstChoice[q.n], pr = preReview[q.n];
+    if (pr !== fc){ selfSwing.changed++; if (fc === q.ans) selfSwing.rightToWrong++; else if (pr === q.ans) selfSwing.wrongToRight++; else selfSwing.wrongToWrong++; }
+    if (given !== fc){ allSwing.changed++; if (fc === q.ans) allSwing.rightToWrong++; else if (given === q.ans) allSwing.wrongToRight++; else allSwing.wrongToWrong++; }
+    let dir = null;
+    const rv = reviewLog[q.n];
+    if (rv && rv.changed){
+      const was = preReview[q.n] === q.ans;
+      dir = was ? 'right->wrong' : (isCorrect ? 'wrong->right' : 'wrong->wrong');
+      if (dir === 'wrong->right') swing.wrongToRight++; else if (dir === 'right->wrong') swing.rightToWrong++; else swing.wrongToWrong++;
+      changes.push({ q:q.n, from:preReview[q.n], to:given, direction:dir });
+    }
+    document.getElementById(`opt-${q.n}-${given}`).classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) document.getElementById(`opt-${q.n}-${q.ans}`).classList.add('correct');
+    document.getElementById(`why-${q.n}`).classList.add('show');
+    document.getElementById(isCorrect ? `tag-ok-${q.n}` : `tag-bad-${q.n}`).classList.add('show');
+
+    return { q: q.n, section: q.section, tier: q.tier, strand: q.strand, chosen: given, correct: q.ans, isCorrect, marks: qMarks,
+             firstChoice: fc, firstCorrect: fc === q.ans,
+             preReviewChoice: pr, finalChoice: given,
+             secsSincePrev: secsPrev[q.n], firstClickAt: firstAt[q.n],
+             prediction: (q.n in predictions) ? predictions[q.n] : null,
+             reviewEligible: reviewEligible.indexOf(q.n) >= 0,
+             reviewed: q.n in reviewLog, changedBeforeReview: pr !== fc, changedOnReview: rv ? !!rv.changed : false, reviewDirection: dir };
+  });
+
+  const wr = markWritten(QW);
+  document.getElementById('model-'+QW.n).classList.add('show');
+  document.getElementById('ideas-'+QW.n).innerHTML = '<div style="margin-top:6px"><b>Marking ideas</b> (computer guess; tick the ones YOU had):</div>' + wr.ideas.map((x,i) => `<label class="idea"><input type="checkbox" class="selfmark" data-q="${QW.n}" data-i="${i}" onchange="selfMarkChanged()"> ${x.label} <span class="got">${x.got ? '(auto: found, '+x.marks+')' : '(auto: not found)'}</span></label>`).join('');
+  document.getElementById('ptag-'+QW.n).textContent = `Written marks: ${wr.marks} / ${WRITTEN_MAX} (a computer guess for now; Luikishi will re-mark your writing)`;
+  document.getElementById('why-'+QW.n).classList.add('show');
+  document.getElementById(wr.marks >= WRITTEN_MAX ? `tag-ok-${QW.n}` : `tag-bad-${QW.n}`).classList.add('show');
+  const typedFull = (txtAns[QW.n] || [''])[0] || '';
+  const written = { q: QW.n, section: 'W', tier: QW.tier, strand: QW.strand, maxMarks: WRITTEN_MAX, typed: typedFull,
+    typedStarter: typedFull.indexOf(QW.starter.trim()) === 0, provisionalMarks: wr.marks,
+    ideas: wr.ideas.map(x => ({ label: x.label, autoFound: x.got, marks: x.marks })),
+    answeredWhyTick: false, selfMarked: null, secsSincePrev: wSecs, firstTouchAt: wTouched };
+
+  marksEarned = r2(marksEarned); firstPassMarks = r2(firstPassMarks); preReviewMarks = r2(preReviewMarks);
+  const pct = Math.round(marksEarned/TOTAL_MARKS*100);
+  const pass = marksEarned >= PASS_MARKS;
+  const minutes = Math.round((nowMs()-openedAt.getTime())/6000)/10;
+  const banner = document.getElementById('score-banner');
+  banner.classList.add('show', pass ? 'pass' : 'fail');
+  document.getElementById('score-big').textContent = `${marksEarned} / ${TOTAL_MARKS} marks  (${pct}%)`;
+  document.getElementById('score-msg').textContent = pass
+    ? `\u{1F3C6} Great job, Prem! That's a PASS (bar is ${PASS_MARKS}/${TOTAL_MARKS} marks). You got ${numCorrect}/${TOTAL_Q} questions right. Look through the highlighted answers below to see why.`
+    : `Good effort! Bar is ${PASS_MARKS}/${TOTAL_MARKS} marks — you got ${numCorrect}/${TOTAL_Q} questions right. Look through the highlighted answers below, then talk it through with Luikishi.`;
+  const delta = Math.round((marksEarned - BASELINE_MARKS) * 100) / 100;
+  document.getElementById('score-baseline').textContent =
+    `Compared to your Milestone Test 6 result (${BASELINE_MARKS}/100): ${delta >= 0 ? '+' : ''}${delta} marks. Your written question is scored on its own (out of ${WRITTEN_MAX}).`;
+  const nChanged = changes.length;
+  document.getElementById('pace-lines').innerHTML =
+    `<div><b>First clicks:</b> ${firstPassMarks}/${TOTAL_MARKS} marks &rarr; <b>final:</b> ${marksEarned}/${TOTAL_MARKS} marks. Your checking changed ${allSwing.changed} answer${allSwing.changed===1?'':'s'}: ${allSwing.wrongToRight} wrong&rarr;right, ${allSwing.rightToWrong} right&rarr;wrong.</div>` +
+    `<div><b>Time:</b> ${minutes} min (Milestone 6: ${LAST_TEST_MINUTES} min)</div>` +
+    (reviewList.length
+      ? `<div><b>Your quick check</b> looked again at ${reviewList.length} answer${reviewList.length===1?'':'s'} and changed ${nChanged}: ${swing.wrongToRight} wrong→right, ${swing.rightToWrong} right→wrong.</div>`
+      : `<div><b>Your quick check:</b> no answers needed a second look.</div>`);
+  document.getElementById('section-scores').innerHTML =
+    ['A','B','C'].map(s => `<div class="sec-chip">Section ${s}: ${sectionTally[s].c}/${sectionTally[s].t} correct (${r2(sectionTally[s].marks)}/${sectionTally[s].marksTotal} marks)</div>`).join('') +
+    ['Basic','Intermediate','Applied'].map(t => `<div class="sec-chip">${t}: ${tierTally[t].c}/${tierTally[t].t}</div>`).join('') +
+    STRANDS.map(s => `<div class="sec-chip">${s}: ${strandTally[s].c}/${strandTally[s].t}</div>`).join('');
+
+  banner.scrollIntoView({behavior:'smooth'});
+
+  document.getElementById('btn-submit').style.display = 'none';
+  document.getElementById('btn-save').style.display = 'inline-block';
+  document.getElementById('prov').style.display = 'none';
+
+  lastResults = {
+    student: "Prem",
+    milestone: MILESTONE_NUM,
+    paceVersion: '2.1',
+    warmUp: (() => { try { return JSON.parse(localStorage.getItem('sciM07Warm') || 'null'); } catch(e){ return null; } })(),
+    kind: 'milestone 7 (Ch.2-4 retention + toolbox)',
+    title: MILESTONE_TITLE,
+    dateTaken: new Date().toISOString().slice(0,10),
+    openedAt: openedAt.toISOString(),
+    submittedAt: new Date(nowMs()).toISOString(),
+    minutesSpent: minutes,
+    lastTestMinutes: LAST_TEST_MINUTES,
+    provenance: prov(),
+    numCorrect, outOfQuestions: TOTAL_Q,
+    marksEarned, outOfMarks: TOTAL_MARKS, pct, passMarks: PASS_MARKS, passed: pass,
+    baselineMarks: BASELINE_MARKS, deltaVsBaseline: delta,
+    firstPassMarks, firstPassCorrect, preReviewMarks, preReviewCorrect,
+    reviewSecs: { AB: REVIEW_SECS_AB, C: REVIEW_SECS_C, max: REVIEW_MAX },
+    selfChanged: { changed: selfSwing.changed, wrongToRight: selfSwing.wrongToRight, rightToWrong: selfSwing.rightToWrong, wrongToWrong: selfSwing.wrongToWrong },
+    checkingSwing: { changed: allSwing.changed, wrongToRight: allSwing.wrongToRight, rightToWrong: allSwing.rightToWrong, wrongToWrong: allSwing.wrongToWrong },
+    predictions: Object.assign({}, predictions),
+    predictShown: Object.keys(predictions).map(Number),
+    reviewEligible: reviewEligible.slice(),
+    reviewedQs: reviewList.slice(),
+    changes: changes.slice(),
+    changedOnReview: changes,
+    provisionalWrittenMarks: wr.marks, written,
+    reviewSwing: { eligible: reviewEligible.length, reviewed: reviewList.length, changed: nChanged, wrongToRight: swing.wrongToRight, rightToWrong: swing.rightToWrong, wrongToWrong: swing.wrongToWrong },
+    sections: ['A','B','C'].map(s => ({ name:s, correct:sectionTally[s].c, outOf:sectionTally[s].t, marks:r2(sectionTally[s].marks), marksOutOf:sectionTally[s].marksTotal })),
+    tiers: ['Basic','Intermediate','Applied'].map(t => ({ name:t, correct:tierTally[t].c, outOf:tierTally[t].t, marks:r2(tierTally[t].marks), marksOutOf:tierTally[t].marksTotal })),
+    strands: STRANDS.map(s => ({ name:s, correct:strandTally[s].c, outOf:strandTally[s].t, marks:r2(strandTally[s].marks), marksOutOf:strandTally[s].marksTotal })),
+    answers
+  };
+  autoSave();
+}
+
+async function saveResults(){
+  const filename = `SCI_M${String(MILESTONE_NUM).padStart(2,'0')}_Results_${lastResults.dateTaken}.json`;
+  const json = JSON.stringify(lastResults, null, 2);
+  const statusEl = document.getElementById('save-status');
+
+  if (window.showSaveFilePicker){
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: [{ description:'Test results JSON', accept:{'application/json':['.json']} }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(json);
+      await writable.close();
+      resultsSaved = true; markSaved();
+      statusEl.textContent = `Saved as ${filename}. (First time, remember to pick the Lessons\\Tests\\Results folder — your browser will suggest it again next time.)`;
+      return;
+    } catch(e){
+      if (e.name === 'AbortError'){ statusEl.textContent = 'Save cancelled — click the button again when ready.'; return; }
+    }
+  }
+  const blob = new Blob([json], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); resultsSaved = true; markSaved();
+  statusEl.textContent = `Downloaded ${filename} — please move it into Lessons\\Tests\\Results.`;
+}
+
+render();
+offerRescue();
+setInterval(function(){ if(!submitted) updateProgress(); }, 20000);
+</script>
+</body>
+</html>
