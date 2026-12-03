@@ -5,7 +5,7 @@
 */
 var PREM_DATA = {
   // Meta
-  updated:        '2 Dec 2026',
+  updated:        '3 Dec 2026',
   coachStartDate: '2026-06-28',
   asmopssDate:    '2026-08-09',
   coach:          'Luikishi',
@@ -13,15 +13,15 @@ var PREM_DATA = {
   goal:           'GOLD medal - ASMOPSS 2027 Science (2026 OFFICIAL result: BRONZE medal, 60/100, T-score 62.43, 87.85th percentile, national rank 404/3,722 - announced 16 Sep 2026)',
   goalShort:      'Gold',
 
-    currentUnit: { n:'M7', topic:'Milestone Test 7: Chapters 2&ndash;4 retention and the Physics, Chemistry and Earth &amp; Space toolbox (end of semester 1)', status:'&#127381; Built and ready (2 Dec 2026), from `BUILD_PLAN_SCI_M7_Milestone7.md` v1.0 (gate 697 PASS / 0 FAIL): a 3-minute habits warm-up, then 40 multiple-choice questions worth 100 marks (pass 80; Milestone 6 scored 90) plus one written question scored on its own. Sit it in the week of Mon 7 Dec, in one sitting. The page saves itself, then you press Save. Deciding item: Q35, why a metal bench feels colder.' },
+    currentUnit: { n:'AD1', topic:'ASMOPSS Diagnostic 1: a practice paper in the real ASMOPSS format (40 multiple choice, 100 marks, no pass mark)', status:'&#127381; Built and ready (3 Dec 2026), from `BUILD_PLAN_SCI_AD1_ASMOPSSDiagnostic.md` v1.0 (gate 734 PASS / 0 FAIL): a 3-minute habits warm-up, then 40 multiple-choice questions worth 100 marks with no pass mark. Sit it in one sitting (about 60 minutes). The page saves itself, then you press Save. Deciding item: Q33 (the fabric claim). The result picks the first ASMOPSS units.' },
 
   lastUnit: {
-    n:68, score:46, outOf:50, pct:92, passBar:40, delta:null, prevScore:null, passed:true, minutesSpent:7.1, minutesUnit:'U68', minutesNote:'one sitting; the warm-up took 28 seconds', firstPassScore:46,
-    patternLabel: 'Unit 68 result - Chapter 4 School-Test Practice C (46/50, above the bar)',
-    patternInsight: '<strong>46/50 (92%)</strong> - above the pass bar (40) by 6. Part A 28/30, Part B 18/20 (written marks provisional; hand marks give 47/50 if Q22 is credited both ideas). Sat Sun 29 Nov, alone, no notes (self-reported). First clicks 14/15 MCQ, no self-changes. Deciding item Q17 (the order as a four-box flowchart) 2/2.',
-    analysisLabel: 'Miss: Q14; Q21 and Q22 provisional',
-    analysisInsight: '<strong>Facts only:</strong> Q14 was the only MCQ miss; Q17 flowchart all four boxes right; Q21 and Q22 are keyword marks pending hand marking. Full record: `Memory Backup\\TEST_RECORD_SCI_U068.md`.',
-    qSummary: '<strong>46 / 50 - above the bar.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_U068.md`.',
+    n:'M7', score:35, outOf:40, pct:90, passBar:32, delta:0, prevScore:36, passed:true, minutesSpent:10.0, minutesUnit:'M7', minutesNote:'one sitting; the warm-up took 42 seconds', firstPassScore:26,
+    patternLabel: 'Milestone 7 result - Chapters 2-4 and the toolbox (90/100, above the bar)',
+    patternInsight: '<strong>90/100 (35/40)</strong> - above the pass bar (80) by 10, level with Milestone 6. Section A 14/16, B 13/16, C 8/8. Physics 9/9, Earth &amp; Space 4/4, Chemistry 6/7, Biology 16/20. Sat Thu 3 Dec, alone, no notes (self-reported). First clicks 72.5 marks, then 90 after 10 self-changes (9 wrong&rarr;right).',
+    analysisLabel: 'Misses: Q1, Q9, Q17, Q22, Q28',
+    analysisInsight: '<strong>Facts only:</strong> five misses, four of them Biology (cytoplasm, germination, a cell statements item, a plant-parts count) and one Chemistry (litmus). Q41 written 1/2 provisional. Full record: `Memory Backup\\TEST_RECORD_SCI_M07.md`.',
+    qSummary: '<strong>90 / 100 - above the bar.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_M07.md`.',
     qBreakdown: []
   },
 
@@ -114,11 +114,24 @@ var PREM_DATA = {
     { unit:66, topic:'Biology: Chapter 4 school-format Mock B (re-sit: the first finish was not saved)', score:36.5, outOf:50, pct:73, passBar:40, date:'2026-11-25', firstPassScore:34.5, minutesSpent:3.6, part2:'Q21 0/2, Q22 2/2 (marker, provisional; inside the 50)' },
     { unit:67, topic:'Biology: Chapter 4 Memory Tricks check (the last fix before the school test)', score:32.5, outOf:40, pct:81, passBar:32, date:'2026-11-28', firstPassScore:30.5, minutesSpent:21.9, part2:'Q19 1/2, Q20 1/2 (marker, provisional; inside the 40; hand marks Q19 1/2, Q20 2/2 give 33.5/40)' },
     { unit:68, topic:'Biology: Chapter 4 school-format Mock C (the last paper before the school test)', score:46, outOf:50, pct:92, passBar:40, date:'2026-11-29', firstPassScore:46, minutesSpent:7.1, part2:'Q21 and Q22 provisional keyword marks (inside the 50)' },
+    { unit:'M7', topic:'Milestone Test 7 - Chapters 2-4 and the toolbox', score:35, outOf:40, marks:90, marksOutOf:100, pct:90, passBar:32, firstPassMarks:72.5, minutes:10.0, date:'2026-12-03' },
   ],
   baseline: { label:'2025 G4 paper', score:28, outOf:40, marks:72.5, marksOutOf:100, pct:72.5,
               g3:{ label:'2025 G3 (official)', marks:55.5, marksOutOf:100, pct:55.5, percentile:88.66 } },
 
   unitLog: [
+    {
+      n: 'M7', badge: 'linear-gradient(135deg,#DAA520,#8a1c1c)',
+      title: 'Milestone Test 7 &mdash; Chapters 2&ndash;4 and the toolbox',
+      tags: [
+        { t:'&#9989; 90/100 PASS', s:'background:#e6f4ea;color:#1b6e2e;font-weight:700' },
+        { t:'First click 72.5 &rarr; final 90', c:'tgreen' },
+        { t:'10.0 minutes', c:'torange' },
+        { t:'Self-reported: no help, no notes', c:'tblue' }
+      ],
+      note: 'Built from `BUILD_PLAN_SCI_M7_Milestone7.md` v1.0. <strong>Taken Thu 3 Dec 2026: 90/100 (35/40), PASS</strong>, level with M6. Physics 9/9, Earth &amp; Space 4/4. Missed Q1, Q9, Q17, Q22, Q28. Q41 written 1/2 (provisional). Record: `Memory Backup\\TEST_RECORD_SCI_M07.md`.',
+      status: 'done'
+    },
     {
       n: 68, badge: 'linear-gradient(135deg,#14305c,#0f766e)',
       title: 'Biology: Chapter 4 &mdash; School-Test Practice C (warm-up, then Mock C)',
