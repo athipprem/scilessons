@@ -5,7 +5,7 @@
 */
 var PREM_DATA = {
   // Meta
-  updated:        '3 Dec 2026',
+  updated:        '9 Dec 2026',
   coachStartDate: '2026-06-28',
   asmopssDate:    '2026-08-09',
   coach:          'Luikishi',
@@ -13,15 +13,15 @@ var PREM_DATA = {
   goal:           'GOLD medal - ASMOPSS 2027 Science (2026 OFFICIAL result: BRONZE medal, 60/100, T-score 62.43, 87.85th percentile, national rank 404/3,722 - announced 16 Sep 2026)',
   goalShort:      'Gold',
 
-    currentUnit: { n:'AD1', topic:'ASMOPSS Diagnostic 1: a practice paper in the real ASMOPSS format (40 multiple choice, 100 marks, no pass mark)', status:'&#127381; Built and ready (3 Dec 2026), from `BUILD_PLAN_SCI_AD1_ASMOPSSDiagnostic.md` v1.0 (gate 734 PASS / 0 FAIL): a 3-minute habits warm-up, then 40 multiple-choice questions worth 100 marks with no pass mark. Sit it in one sitting (about 60 minutes). The page saves itself, then you press Save. Deciding item: Q33 (the fabric claim). The result picks the first ASMOPSS units.' },
+    currentUnit: { n:69, topic:'Physics: ASMOPSS unit 1: Magnets and compasses', status:'&#127381; Built and ready (9 Dec 2026), from `BUILD_PLAN_SCI_U69_Magnets.md` v1.0 (gate 781 PASS / 0 FAIL): a 3-card warm-up, two lessons (magnet rules; compasses and the Earth), then a 20-question test (pass 16) plus one written question scored on its own. Deciding item: Q14 (a compass beside the middle of a magnet). Prem: warm-up and lessons first, then the test.' },
 
   lastUnit: {
-    n:'M7', score:35, outOf:40, pct:90, passBar:32, delta:0, prevScore:36, passed:true, minutesSpent:10.0, minutesUnit:'M7', minutesNote:'one sitting; the warm-up took 42 seconds', firstPassScore:26,
-    patternLabel: 'Milestone 7 result - Chapters 2-4 and the toolbox (90/100, above the bar)',
-    patternInsight: '<strong>90/100 (35/40)</strong> - above the pass bar (80) by 10, level with Milestone 6. Section A 14/16, B 13/16, C 8/8. Physics 9/9, Earth &amp; Space 4/4, Chemistry 6/7, Biology 16/20. Sat Thu 3 Dec, alone, no notes (self-reported). First clicks 72.5 marks, then 90 after 10 self-changes (9 wrong&rarr;right).',
-    analysisLabel: 'Misses: Q1, Q9, Q17, Q22, Q28',
-    analysisInsight: '<strong>Facts only:</strong> five misses, four of them Biology (cytoplasm, germination, a cell statements item, a plant-parts count) and one Chemistry (litmus). Q41 written 1/2 provisional. Full record: `Memory Backup\\TEST_RECORD_SCI_M07.md`.',
-    qSummary: '<strong>90 / 100 - above the bar.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_M07.md`.',
+    n:'AD1', score:33, outOf:40, pct:79, passBar:0, delta:-2, prevScore:35, passed:null, minutesSpent:13.6, minutesUnit:'AD1', minutesNote:'one sitting; the warm-up took 39 seconds', firstPassScore:22,
+    patternLabel: 'ASMOPSS Diagnostic 1 result - a practice paper with no pass mark (78.75/100)',
+    patternInsight: '<strong>78.75/100 (33/40)</strong>, no pass mark. Section A 15/16, B 12/16, C 6/8. Biology 9/9, Earth &amp; Space 5/5, Chemistry 3/4, Physics 16/22. Sat Sun 6 Dec, alone, no notes (self-reported). First clicks 53.75 marks (22 right), then 78.75 after 15 self-changes (12 wrong&rarr;right, 1 right&rarr;wrong, 2 wrong&rarr;wrong). Deciding Q33 right on the first click.',
+    analysisLabel: 'Misses: Q7, Q19, Q24, Q31, Q32, Q36, Q40',
+    analysisInsight: '<strong>Facts only:</strong> seven misses, five in Physics content (safest thing, graph axis, translucent, lowest string, second cell), plus Q36 (compass beside a north pole: chose towards) and Q40 (warmer water and sugar). Option 1 was the first click on 17 of 40 items. Full record: `Memory Backup\\TEST_RECORD_SCI_AD1.md`.',
+    qSummary: '<strong>78.75 / 100 - no pass mark.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_AD1.md`.',
     qBreakdown: []
   },
 
@@ -115,11 +115,24 @@ var PREM_DATA = {
     { unit:67, topic:'Biology: Chapter 4 Memory Tricks check (the last fix before the school test)', score:32.5, outOf:40, pct:81, passBar:32, date:'2026-11-28', firstPassScore:30.5, minutesSpent:21.9, part2:'Q19 1/2, Q20 1/2 (marker, provisional; inside the 40; hand marks Q19 1/2, Q20 2/2 give 33.5/40)' },
     { unit:68, topic:'Biology: Chapter 4 school-format Mock C (the last paper before the school test)', score:46, outOf:50, pct:92, passBar:40, date:'2026-11-29', firstPassScore:46, minutesSpent:7.1, part2:'Q21 and Q22 provisional keyword marks (inside the 50)' },
     { unit:'M7', topic:'Milestone Test 7 - Chapters 2-4 and the toolbox', score:35, outOf:40, marks:90, marksOutOf:100, pct:90, passBar:32, firstPassMarks:72.5, minutes:10.0, date:'2026-12-03' },
+    { unit:'AD1', topic:'ASMOPSS Diagnostic 1 - practice paper, no pass mark', score:33, outOf:40, marks:78.75, marksOutOf:100, pct:79, passBar:0, firstPassMarks:53.75, minutes:13.6, date:'2026-12-06' },
   ],
   baseline: { label:'2025 G4 paper', score:28, outOf:40, marks:72.5, marksOutOf:100, pct:72.5,
               g3:{ label:'2025 G3 (official)', marks:55.5, marksOutOf:100, pct:55.5, percentile:88.66 } },
 
   unitLog: [
+    {
+      n: 'AD1', badge: 'linear-gradient(135deg,#8a1c1c,#14305c)',
+      title: 'ASMOPSS Diagnostic 1 &mdash; a practice paper in the real ASMOPSS format',
+      tags: [
+        { t:'78.75/100 (33/40), no pass mark', s:'background:#e8eef9;color:#14305c;font-weight:700' },
+        { t:'First click 53.75 &rarr; final 78.75', c:'tgreen' },
+        { t:'13.6 minutes', c:'torange' },
+        { t:'Self-reported: no help, no notes', c:'tblue' }
+      ],
+      note: 'Built from `BUILD_PLAN_SCI_AD1_ASMOPSSDiagnostic.md` v1.0. <strong>Taken Sun 6 Dec 2026: 78.75/100 (33/40), no pass mark.</strong> A 15/16, B 12/16, C 6/8. Missed Q7, Q19, Q24, Q31, Q32, Q36, Q40. Deciding Q33 right. Record: `Memory Backup\\TEST_RECORD_SCI_AD1.md`.',
+      status: 'done'
+    },
     {
       n: 'M7', badge: 'linear-gradient(135deg,#DAA520,#8a1c1c)',
       title: 'Milestone Test 7 &mdash; Chapters 2&ndash;4 and the toolbox',
