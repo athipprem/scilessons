@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+     Unit_70_Test_Sound.html - Unit 70 Test, ASMOPSS unit 2: Sound and pitch.
+     Built from BUILD_PLAN_SCI_U70_Sound.md (v1.0) on the U69 engine.
+     Part 1 = 20 MCQ {A:2, B:6, C:12}, pass 16/20. Part 2 = Q21 written, 2 marks, scored separately.
+     Q9, Q14, Q19 are predict-first (with "Not sure yet"); Q9, Q11, Q12, Q19 carry figures. Pace v2.1.
+     Results include the warm-up and lesson progress records.
+     ============================================================ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 70 Test — Sound and Pitch</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  :root{
+    --green:#2e7d32; --green-d:#1b5e20; --a-fill:#c8e6c9; --a-text:#1b5e20;
+    --blue:#1565c0; --b-fill:#bbdefb; --b-text:#0d47a1;
+    --purple:#6a1b9a; --c-fill:#e1bee7; --c-text:#4a148c;
+    --amber:#ef6c00; --amber-l:#fff3e8;
+    --ink:#2d3748; --grey:#718096; --line:#e2e8f0;
+    --ok:#2e7d32; --ok-l:#e8f5e9; --bad:#c62828; --bad-l:#fdecea;
+    --gold:#6b2f80; --gold-d:#3f1650; --steel:#6b2f80; --steel-d:#3f1650; --aqua:#35c6c0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:#f4f8f4;color:var(--ink);line-height:1.5;padding-bottom:40px}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
+
+  .hdr{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;padding:14px 20px;border-radius:14px;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+  .hdr b{font-size:1.15rem;display:block}
+  .hdr .sub{font-size:.8rem;opacity:.9}
+  .hdr .meta{font-size:.82rem;background:#ffffff26;padding:6px 12px;border-radius:10px;text-align:right}
+
+  #progress-bar{position:sticky;top:0;z-index:20;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 8px #0001}
+  #progress-track{flex:1;height:8px;background:#e2ece4;border-radius:6px;overflow:hidden}
+  #progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-d),var(--gold));transition:width .25s}
+  #progress-label{font-size:.82rem;font-weight:700;color:var(--gold-d);white-space:nowrap}
+
+  .readfirst{background:#f3e8ff;border:1.5px solid #9b59b6;color:#5c0f8b;border-radius:10px;padding:10px 16px;font-size:.85rem;margin-bottom:16px;text-align:center}
+  .milestone-note{background:#fff3e0;border:1.5px solid var(--gold);color:#6a4a00;border-radius:10px;padding:10px 16px;font-size:.85rem;margin-bottom:16px;text-align:center}
+
+  .band{border-radius:10px;padding:9px 16px;font-weight:800;font-size:.95rem;margin:18px 0 10px;text-align:center}
+  .band.A{background:var(--a-fill);color:var(--a-text)}
+  .band.B{background:var(--b-fill);color:var(--b-text)}
+  .band.C{background:var(--c-fill);color:var(--c-text)}
+
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;border-left:6px solid var(--line)}
+  .q.A{border-left-color:var(--green)}
+  .q.B{border-left-color:var(--blue)}
+  .q.C{border-left-color:var(--purple)}
+  .q p.body{font-weight:700;margin:0 0 4px;font-size:.98rem}
+  .q p.body .qnum{color:var(--gold-d)}
+  .q p.body .marks{color:var(--grey);font-size:.78rem;font-weight:700}
+  .tierlbl{display:inline-block;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:20px;margin-bottom:8px}
+  .tierlbl.Basic{background:var(--a-fill);color:var(--a-text)}
+  .tierlbl.Intermediate{background:var(--b-fill);color:var(--b-text)}
+  .tierlbl.Applied{background:var(--c-fill);color:var(--c-text)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:10px 13px;margin:6px 0;cursor:pointer;font-size:.93rem}
+  .opt:hover{border-color:var(--blue)}
+  .opt.selected{border-color:var(--green);background:#f1f8f2;font-weight:700}
+  .opt.correct{background:var(--ok-l);border-color:var(--ok);font-weight:700}
+  .opt.wrong{background:var(--bad-l);border-color:var(--bad);font-weight:700}
+  .opt:disabled{cursor:default;color:var(--ink);opacity:1}
+  .why{display:none;margin-top:10px;padding:10px 13px;border-radius:9px;font-size:.87rem;background:var(--amber-l);border-left:5px solid var(--amber);color:#7a4a00}
+  .why.show{display:block}
+  .result-tag{display:none;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:20px;margin-left:8px;vertical-align:middle}
+  .result-tag.show{display:inline-block}
+  .result-tag.ok{background:var(--ok-l);color:var(--ok)}
+  .result-tag.bad{background:var(--bad-l);color:var(--bad)}
+
+  #submit-bar{position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:14px 16px;margin-top:20px;border-radius:12px 12px 0 0;box-shadow:0 -2px 10px #0001;display:flex;justify-content:center}
+  .btn{border:none;border-radius:10px;padding:13px 28px;font-size:1rem;font-weight:800;cursor:pointer}
+  .btn.submit{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff}
+  .btn.submit:disabled{background:#cfd8d2;color:#8a9a90;cursor:not-allowed}
+  .btn.save{background:linear-gradient(135deg,var(--blue),#1e88e5);color:#fff;margin-top:10px}
+  .btn.save:disabled{background:#cfd8d2;color:#8a9a90;cursor:not-allowed}
+  .btn.hub{background:#546e7a;color:#fff;text-decoration:none;display:inline-block;margin-top:10px;margin-left:8px}
+
+  #score-banner{display:none;text-align:center;border-radius:16px;padding:22px;margin-bottom:16px}
+  #score-banner.show{display:block}
+  #score-banner.pass{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:2px solid var(--green)}
+  #score-banner.fail{background:linear-gradient(135deg,#fff3e8,#ffe0c2);border:2px solid var(--amber)}
+  #score-big{font-size:2.4rem;font-weight:900;color:var(--gold-d)}
+  #score-banner.fail #score-big{color:#a34700}
+  #score-msg{font-size:.95rem;margin-top:4px;color:var(--ink)}
+  #score-baseline{font-size:.85rem;margin-top:8px;color:var(--grey);font-style:italic}
+  #section-scores{display:flex;justify-content:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .sec-chip{background:#fff;border-radius:10px;padding:6px 12px;font-size:.78rem;font-weight:700;border:1.5px solid var(--line)}
+
+  #save-status{font-size:.82rem;text-align:center;margin-top:8px;color:var(--grey)}
+  #confirm-overlay{display:none;position:fixed;inset:0;background:rgba(10,30,18,.55);align-items:center;justify-content:center;z-index:99}
+  #confirm-overlay.show{display:flex}
+  .confirm-box{background:#fff;border-radius:16px;padding:26px 24px;max-width:340px;text-align:center;box-shadow:0 12px 40px #0004}
+  .confirm-box h3{color:var(--gold-d);margin:0 0 8px}
+  .confirm-box p{font-size:.88rem;color:var(--grey);margin-bottom:18px}
+  .confirm-actions{display:flex;gap:10px;justify-content:center}
+  .confirm-actions .btn{padding:10px 18px;font-size:.88rem}
+  .btn.cancel{background:#eceff1;color:#546e7a}
+  .fig{text-align:center;margin:4px 0 10px}.fig svg{width:100%;max-width:340px;height:auto;border:1.5px solid var(--line);border-radius:10px}
+  .prov{width:100%;max-width:520px;margin:0 auto 10px;text-align:left;font-size:.88rem;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+  .prov .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0}
+  .prov label{margin-left:10px;cursor:pointer;white-space:nowrap}
+
+  .fig svg.wide{max-width:680px}
+  .pacebar{background:#fff3e0;border:1.5px solid var(--gold);color:#6a4a00;border-radius:10px;padding:9px 16px;font-size:.88rem;margin:-6px 0 14px;text-align:center;font-weight:700}
+  .pbox{background:#fffaf0;border:1.5px dashed var(--gold);border-radius:10px;padding:10px 12px;margin:6px 0 4px}
+  .pbox label{display:block;font-size:.88rem;font-weight:700;color:var(--gold-d);margin-bottom:6px}
+  .pbox .pin{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit}
+  .pbox .pin[readonly]{background:#eef1f6;color:var(--grey)}
+  .btn.pshow{margin-top:8px;padding:9px 18px;font-size:.92rem;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff}
+  .btn.pshow:disabled{background:#cfd2d8;color:#8a8e9a;cursor:not-allowed}
+  .hid{display:none!important}
+  .sense{font-size:.82rem;color:var(--grey);margin:6px 2px 0;font-style:italic}
+  #review-overlay{display:none;position:fixed;inset:0;background:rgba(15,25,60,.6);align-items:flex-start;justify-content:center;z-index:98;overflow-y:auto;padding:24px 12px}
+  #review-overlay.show{display:flex}
+  .rv-box{background:#fff;border-radius:16px;padding:20px 20px 24px;max-width:680px;width:100%;box-shadow:0 12px 40px #0005}
+  .rv-box h3{color:var(--gold-d);margin:0 0 4px}
+  .rv-count{font-size:.8rem;color:var(--grey);margin-bottom:10px}
+  .rv-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .rv-actions .btn{padding:10px 20px;font-size:.95rem}
+  .btn.keep{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff}
+  .btn.change{background:#eceff1;color:#37474f}
+  #pace-lines{margin-top:10px;font-size:.92rem;line-height:1.6}
+  #pace-lines b{color:var(--gold-d)}
+
+  .tbl{border-collapse:collapse;margin:8px 0;font-weight:400;font-size:.9rem}.tbl th,.tbl td{border:1.5px solid var(--line);padding:4px 12px;text-align:left}.tbl th{background:#f4f0e2}
+  .x-close{width:34px;height:34px;border-radius:50%;background:#ffffff33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;text-decoration:none;flex:0 0 auto}
+  .x-close:hover{background:#ffffff59}
+  .pmine{font-size:.88rem;font-weight:800;color:var(--gold-d);background:#fffaf0;border:1.5px solid var(--gold);border-radius:8px;padding:6px 10px;margin:6px 0}
+  /* Button contrast rule (Lui, 5 Nov 2026): dark background + bright text, every state */
+  .btn.submit,.btn.save,.btn.pshow,.btn.keep{background:linear-gradient(135deg,#14305c,#1f3d6b);color:#fff}
+  .btn.cancel,.btn.change{background:#37474f;color:#fff}
+  .btn.submit:disabled,.btn.save:disabled,.btn.pshow:disabled{background:#4a4f57;color:#f2f2f2}
+  .band.W{background:#e8eaf6;color:#283593}
+  .wp{margin:8px 0}.wp label{display:block;font-weight:700;margin-bottom:6px}
+  .wp textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+  .wp textarea[readonly]{background:#eceff4;color:var(--grey)}
+  .model{display:none;background:var(--ok-l);border-radius:9px;padding:10px 13px;margin-top:8px;font-size:.9rem}.model.show{display:block}
+  .idea{display:block;margin:4px 0;font-size:.88rem}.idea .got{font-weight:800}
+  .ptag{font-weight:800;font-size:.85rem;margin-top:6px;color:var(--steel-d)}
+  #autosave-line{text-align:center;font-weight:900;border-radius:10px;padding:8px 12px;margin-bottom:10px;border:2px solid var(--steel)}
+  #autosave-line.ok{background:#e4f5e8;color:#1b5e20;border-color:#2e7d32}
+  #autosave-line.no{background:#fff0ec;color:#8a2f1a;border-color:#d9573a}
+  #rescue-bar{text-align:center;background:#fff0ec;border:2px solid #d9573a;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:700}
+  #rescue-bar .btn{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <a class="x-close" id="btn-close" href="../index.html" title="Close and go back to the hub" aria-label="Close and go back to the hub" onclick="return leaveGuard()">&#10005;</a>
+    <div style="flex:1">
+      <b id="hdr-title">Unit 70 Test — Sound and Pitch</b>
+      <span class="sub">Physics: ASMOPSS Unit 2: Sound and Pitch</span>
+    </div>
+    <div class="meta">Name: Prem<br>Date: <span id="hdr-date"></span></div>
+  </div>
+
+  <div id="rescue-bar" style="display:none"><span>Your last finish was not saved to a file.</span> <button class="btn save" id="btn-rescue" onclick="rescueSave()">&#128190; Save your last finish</button></div>
+  <div id="autosave-line" style="display:none"></div>
+  <div class="readfirst">READ FIRST — Use all the time. Check every statement. Say NOT or WRONG in your head before you pick. Watch for ALWAYS, NEVER, ONLY and ALL in the answer choices. Do not rush the easy-looking ones.</div>
+  <div class="milestone-note">&#128276; This is the UNIT 70 TEST: 20 multiple-choice questions (1 mark each, pass 16) plus 1 written question that is scored on its own.</div>
+  <div class="pacebar">About 25–30 minutes. Section C questions need two steps, so give each one time. Use all the time. Check every statement.</div>
+
+  <div id="progress-bar">
+    <span id="progress-label">0 / 21 answered</span>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="score-banner">
+    <div id="score-big"></div>
+    <div id="score-msg"></div>
+    <div id="score-baseline"></div>
+    <div id="pace-lines"></div>
+    <div id="section-scores"></div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div id="submit-bar">
+    <div style="width:100%;text-align:center">
+      <div class="prov" id="prov">
+        <div class="row"><span>Did anyone help you with this test?</span><span><label><input type="radio" name="helped" value="yes"> Yes</label><label><input type="radio" name="helped" value="no"> No</label></span></div>
+        <div class="row"><span>Did you look at notes or the lessons?</span><span><label><input type="radio" name="notes" value="yes"> Yes</label><label><input type="radio" name="notes" value="no"> No</label></span></div>
+      </div>
+      <button class="btn submit" id="btn-submit" disabled>Answer all 21 to submit</button>
+      <button class="btn save" id="btn-save" style="display:none" onclick="saveResults()">&#128190; Save Results for Luikishi</button>
+      <div id="save-status"></div>
+    </div>
+  </div>
+
+</div>
+
+<div id="confirm-overlay">
+  <div class="confirm-box">
+    <h3>Submit your test?</h3>
+    <p>Some answers may come back for one more look before your results. Make sure you're happy with all 21!</p>
+    <div class="confirm-actions">
+      <button class="btn cancel" onclick="closeConfirm()">Go back</button>
+      <button class="btn submit" onclick="startReview()">Yes, submit</button>
+    </div>
+  </div>
+</div>
+
+<div id="review-overlay">
+  <div class="rv-box">
+    <h3>Quick check: you answered this one fast. Read it once more.</h3>
+    <div class="rv-count" id="rv-count"></div>
+    <div id="rv-body"></div>
+    <div class="rv-actions" id="rv-actions"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- MILESTONE CONFIG ---------- */
+const UNIT_NUM = 70;
+const MILESTONE_TITLE = "Unit 70 - ASMOPSS unit 2: Sound and pitch";
+const TOTAL_Q = 20;
+const MARKS = { A: 1, B: 1, C: 1 };          // unit format: 1 mark each
+const TOTAL_MARKS = 20;
+const PASS_MARKS = 16;
+const LAST_TEST_MINUTES = 10.6;               // Unit 69, for the results line
+const TOTAL_ITEMS = 21;                       // 20 multiple choice + 1 written
+const WRITTEN_MAX = 2;                        // Q21, scored separately from the 20
+const REVIEW_SECS_AB = 15;                    // Section A/B answers faster than this are eligible for one more look
+const REVIEW_SECS_C  = 20;                    // Section C answers faster than this are eligible
+const REVIEW_MAX     = 6;                     // at most this many are shown (Section C first, then the fastest)
+const STRANDS = ['Bio','Phys','Chem','E&S'];
+
+const Q = [
+ {
+  "n": 1,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Phys",
+  "body": "Put your fingers on your throat and hum. You feel a buzz. What are you feeling?",
+  "options": [
+   "Air turning into sound",
+   "Your blood slowing down",
+   "A part inside your throat moving quickly back and forth",
+   "Your skin getting warmer because of the sound around you"
+  ],
+  "ans": 3,
+  "marks": 1,
+  "why": "Every sound starts with something vibrating. The buzz is that quick back-and-forth movement.",
+  "star": 0
+ },
+ {
+  "n": 2,
+  "type": "mcq",
+  "section": "A",
+  "tier": "Basic",
+  "strand": "Phys",
+  "body": "A singer starts on a deep note and slides up to a very high note. What has changed about the sound?",
+  "options": [
+   "Its pitch",
+   "Its loudness",
+   "Its echo",
+   "Its speed through the air"
+  ],
+  "ans": 1,
+  "marks": 1,
+  "why": "Pitch tells you how high or low a sound is. Deep to high is a change of pitch.",
+  "star": 0
+ },
+ {
+  "n": 3,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Chem",
+  "body": "Toothpaste mixed with water is alkaline. Red litmus paper is dipped into it. What happens to the paper?",
+  "options": [
+   "It stays red",
+   "It turns green",
+   "It loses its colour",
+   "It turns blue"
+  ],
+  "ans": 4,
+  "marks": 1,
+  "why": "An alkaline liquid turns red litmus blue.",
+  "star": 1
+ },
+ {
+  "n": 4,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "A harp has many strings. They are made of the same cord and are equally tight, but their lengths are different. Which string plays the highest note?",
+  "options": [
+   "The shortest string",
+   "The string in the middle",
+   "They all play the same note",
+   "The longest string"
+  ],
+  "ans": 1,
+  "marks": 1,
+  "why": "The shortest string vibrates fastest, so its note is the highest.",
+  "star": 1
+ },
+ {
+  "n": 5,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "Panpipes are a row of tubes of different lengths. You blow across the top of each tube. Which tube gives the lowest note?",
+  "options": [
+   "Every tube gives the same note",
+   "The longest tube",
+   "The shortest tube",
+   "The tube in the middle"
+  ],
+  "ans": 2,
+  "marks": 1,
+  "why": "The longest tube holds the longest column of air. It vibrates slowest, so the note is lowest.",
+  "star": 1
+ },
+ {
+  "n": 6,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "Anan is listening to a flute tune on the radio. He turns the volume knob down. What happens to the notes?",
+  "options": [
+   "They get higher and quieter",
+   "They get quieter and lower",
+   "They get lower but stay just as loud",
+   "They get quieter but stay just as high"
+  ],
+  "ans": 4,
+  "marks": 1,
+  "why": "The volume knob makes the vibrations smaller, not slower. Smaller means quieter; the pitch does not change.",
+  "star": 1
+ },
+ {
+  "n": 7,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "What is an echo?",
+  "options": [
+   "A second, softer sound that a person makes",
+   "A sound that gets higher as it moves further away",
+   "A sound that hits something hard and returns to you",
+   "A sound that is too quiet for people to hear"
+  ],
+  "ans": 3,
+  "marks": 1,
+  "why": "An echo is the same sound coming back after it bounces off a hard surface.",
+  "star": 1
+ },
+ {
+  "n": 8,
+  "type": "mcq",
+  "section": "B",
+  "tier": "Intermediate",
+  "strand": "Phys",
+  "body": "Fireworks burst high above a park. You see the flash first and hear the bang a little later. Why?",
+  "options": [
+   "The bang is made after the flash has finished",
+   "Light travels much faster than sound",
+   "Sound has to wait until the light has gone",
+   "Ears work more slowly than eyes at night"
+  ],
+  "ans": 2,
+  "marks": 1,
+  "why": "The flash and the bang start together, but light covers the distance far faster.",
+  "star": 1
+ },
+ {
+  "n": 9,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Mek plays one string on his ukulele. Then he presses the same string down halfway along and plays it again just as hard. What happens to the note?",
+  "options": [
+   "It gets lower",
+   "It gets quieter but stays the same note",
+   "It gets louder but stays the same note",
+   "It gets higher"
+  ],
+  "ans": 4,
+  "marks": 1,
+  "why": "Pressing halfway leaves only half the string free to vibrate. A shorter string vibrates faster, so the note is higher. He played just as hard, so it is not louder.",
+  "fig": "<svg viewBox=\"0 0 380 230\" role=\"img\" aria-label=\"Two views of a ukulele neck: the string free, then a fingertip pressing it down\" style=\"width:100%;max-width:420px;height:auto;display:block;margin:0 auto\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"20\" y=\"24\" font-size=\"18\" font-weight=\"700\" text-anchor=\"start\" fill=\"#1f1033\">First</text><rect x=\"20\" y=\"36\" width=\"340\" height=\"46\" rx=\"6\" fill=\"#d9a066\" stroke=\"#1f1033\" stroke-width=\"2.5\"/><path d=\"M90 36 V82\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M155 36 V82\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M215 36 V82\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M270 36 V82\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M320 36 V82\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><rect x=\"20\" y=\"36\" width=\"10\" height=\"46\" fill=\"#f4ead2\" stroke=\"#1f1033\" stroke-width=\"2\"/><rect x=\"348\" y=\"33\" width=\"12\" height=\"52\" rx=\"3\" fill=\"#5a3a22\" stroke=\"#1f1033\" stroke-width=\"2\"/><path d=\"M25 50 H354\" stroke=\"#1f1033\" stroke-width=\"3\" fill=\"none\"/><text x=\"20\" y=\"122\" font-size=\"18\" font-weight=\"700\" text-anchor=\"start\" fill=\"#1f1033\">Then</text><rect x=\"20\" y=\"160\" width=\"340\" height=\"46\" rx=\"6\" fill=\"#d9a066\" stroke=\"#1f1033\" stroke-width=\"2.5\"/><path d=\"M90 160 V206\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M155 160 V206\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M215 160 V206\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M270 160 V206\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><path d=\"M320 160 V206\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><rect x=\"20\" y=\"160\" width=\"10\" height=\"46\" fill=\"#f4ead2\" stroke=\"#1f1033\" stroke-width=\"2\"/><rect x=\"348\" y=\"157\" width=\"12\" height=\"52\" rx=\"3\" fill=\"#5a3a22\" stroke=\"#1f1033\" stroke-width=\"2\"/><path d=\"M25 174 L190 186 L354 174\" stroke=\"#1f1033\" stroke-width=\"3\" fill=\"none\"/><path d=\"M178 126 C178 116 202 116 202 126 L202 174 C202 188 178 188 178 174 Z\" fill=\"#f2c7a0\" stroke=\"#1f1033\" stroke-width=\"2.5\"/><path d=\"M183 166 C183 158 197 158 197 166 L197 174 C197 182 183 182 183 174 Z\" fill=\"#fbe3cd\" stroke=\"#1f1033\" stroke-width=\"1.5\"/></svg>",
+  "predict": true,
+  "predictPrompt": "What will happen to the note? Type a few words.",
+  "star": 2
+ },
+ {
+  "n": 10,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Mek's thickest ukulele string sounds too low for the tune. He cannot change its length and has no other string. What should he do?",
+  "options": [
+   "Play the string more gently",
+   "Tighten the string",
+   "Play the string harder",
+   "Loosen the string"
+  ],
+  "ans": 2,
+  "marks": 1,
+  "why": "To raise the note the string must vibrate faster. Tightening does that. Playing harder only makes it louder.",
+  "star": 2
+ },
+ {
+  "n": 11,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Kan measured four sounds. Look at his table. Which sound is high and quiet?",
+  "options": [
+   "Sound P",
+   "Sound Q",
+   "Sound R",
+   "Sound S"
+  ],
+  "ans": 2,
+  "marks": 1,
+  "why": "High means many vibrations in one second (Q or R). Quiet means small vibrations (Q or S). Only Q is both.",
+  "fig": "<svg viewBox=\"0 0 368 220\" role=\"img\" aria-label=\"Table of four sounds with vibrations in one second and size of the vibrations\" style=\"width:100%;max-width:420px;height:auto;display:block;margin:0 auto\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"80\" height=\"52\" fill=\"#eee0f5\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"44.0\" y=\"36.0\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">Sound</text><rect x=\"84\" y=\"4\" width=\"150\" height=\"52\" fill=\"#eee0f5\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"159.0\" y=\"26.5\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">Vibrations in</text><text x=\"159.0\" y=\"45.5\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">one second</text><rect x=\"234\" y=\"4\" width=\"130\" height=\"52\" fill=\"#eee0f5\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"299.0\" y=\"26.5\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">Size of the</text><text x=\"299.0\" y=\"45.5\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">vibrations</text><rect x=\"4\" y=\"56\" width=\"80\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"44.0\" y=\"82.0\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">P</text><rect x=\"84\" y=\"56\" width=\"150\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"159.0\" y=\"82.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">200</text><rect x=\"234\" y=\"56\" width=\"130\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"299.0\" y=\"82.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">big</text><rect x=\"4\" y=\"96\" width=\"80\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"44.0\" y=\"122.0\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">Q</text><rect x=\"84\" y=\"96\" width=\"150\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"159.0\" y=\"122.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">800</text><rect x=\"234\" y=\"96\" width=\"130\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"299.0\" y=\"122.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">small</text><rect x=\"4\" y=\"136\" width=\"80\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"44.0\" y=\"162.0\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">R</text><rect x=\"84\" y=\"136\" width=\"150\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"159.0\" y=\"162.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">800</text><rect x=\"234\" y=\"136\" width=\"130\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"299.0\" y=\"162.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">big</text><rect x=\"4\" y=\"176\" width=\"80\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"44.0\" y=\"202.0\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">S</text><rect x=\"84\" y=\"176\" width=\"150\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"159.0\" y=\"202.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">200</text><rect x=\"234\" y=\"176\" width=\"130\" height=\"40\" fill=\"#ffffff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"299.0\" y=\"202.0\" font-size=\"19\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1033\">small</text></svg>",
+  "star": 2
+ },
+ {
+  "n": 12,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Three test tubes hold different amounts of water: tube A is nearly full, tube B is half full and tube C is nearly empty. Fah blows across the top of each one. Which tube gives the lowest note, and why?",
+  "options": [
+   "C, because the air inside it is the longest",
+   "A, because the air inside it is the shortest",
+   "A, because the water inside it is the deepest",
+   "They are all the same, because the tubes are ALWAYS the same size"
+  ],
+  "ans": 1,
+  "marks": 1,
+  "why": "When you blow across the top, the air inside vibrates, not the water. Tube C has the longest air column, so it vibrates slowest and gives the lowest note.",
+  "fig": "<svg viewBox=\"0 0 380 228\" role=\"img\" aria-label=\"Three test tubes in a rack: A nearly full of water, B half full, C nearly empty\" style=\"width:100%;max-width:420px;height:auto;display:block;margin:0 auto\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"150\" width=\"340\" height=\"16\" rx=\"5\" fill=\"#b9804e\" stroke=\"#1f1033\" stroke-width=\"2.5\"/><rect x=\"40\" y=\"166\" width=\"14\" height=\"30\" fill=\"#8a5a2b\" stroke=\"#1f1033\" stroke-width=\"2\"/><rect x=\"326\" y=\"166\" width=\"14\" height=\"30\" fill=\"#8a5a2b\" stroke=\"#1f1033\" stroke-width=\"2\"/><path d=\"M82 56.599999999999994 V168 A18 18 0 0 0 118 168 V56.599999999999994 Z\" fill=\"#8fc8f0\" stroke=\"#2a6f9e\" stroke-width=\"1.5\"/><path d=\"M80 36 V168 A20 20 0 0 0 120 168 V36\" fill=\"none\" stroke=\"#1f1033\" stroke-width=\"3\"/><rect x=\"76\" y=\"29\" width=\"48\" height=\"8\" rx=\"3\" fill=\"#fff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"100\" y=\"218\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">A</text><path d=\"M172 115.0 V168 A18 18 0 0 0 208 168 V115.0 Z\" fill=\"#8fc8f0\" stroke=\"#2a6f9e\" stroke-width=\"1.5\"/><path d=\"M170 36 V168 A20 20 0 0 0 210 168 V36\" fill=\"none\" stroke=\"#1f1033\" stroke-width=\"3\"/><rect x=\"166\" y=\"29\" width=\"48\" height=\"8\" rx=\"3\" fill=\"#fff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"190\" y=\"218\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">B</text><path d=\"M262.2 170.5 A18 18 0 0 0 297.8 170.5 Z\" fill=\"#8fc8f0\" stroke=\"#2a6f9e\" stroke-width=\"1.5\"/><path d=\"M260 36 V168 A20 20 0 0 0 300 168 V36\" fill=\"none\" stroke=\"#1f1033\" stroke-width=\"3\"/><rect x=\"256\" y=\"29\" width=\"48\" height=\"8\" rx=\"3\" fill=\"#fff\" stroke=\"#1f1033\" stroke-width=\"2\"/><text x=\"280\" y=\"218\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1f1033\">C</text></svg>",
+  "star": 2
+ },
+ {
+  "n": 13,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Kan claps his hands and hears the echo from a rock wall 2 seconds later. Sound travels about 340 metres in 1 second. How far away is the rock wall?",
+  "options": [
+   "340 metres",
+   "1,360 metres",
+   "170 metres",
+   "680 metres"
+  ],
+  "ans": 1,
+  "marks": 1,
+  "why": "In 2 seconds the sound travels 680 metres, but that is there and back. The wall is half of that: 340 metres.",
+  "star": 2
+ },
+ {
+  "n": 14,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "A race starts with a puff of smoke and a loud horn at the same moment. Pun stands 50 metres away and Fah stands 300 metres away. Which is correct?",
+  "options": [
+   "Both hear the horn together, but Fah sees the smoke later",
+   "Everyone ALWAYS sees and hears a race start at the same moment",
+   "Fah sees the smoke later and hears the horn later than Pun",
+   "Both see the smoke together, but Fah hears the horn later"
+  ],
+  "ans": 4,
+  "marks": 1,
+  "why": "Light crosses 300 metres almost at once, so both see the smoke together. Sound is much slower, so it reaches Fah later.",
+  "predict": true,
+  "predictPrompt": "Who sees the smoke first? Who hears the horn first? Type a few words.",
+  "star": 2
+ },
+ {
+  "n": 15,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Mek's band plays in an empty room with bare walls, and every note echoes. Which change will cut down the echoes most?",
+  "options": [
+   "Take the door mat out of the room",
+   "Cover the walls with metal sheets",
+   "Hang thick curtains on the walls",
+   "Play every note at a higher pitch"
+  ],
+  "ans": 3,
+  "marks": 1,
+  "why": "Soft, thick things soak up sound. Hard metal sheets would bounce it back, and changing the pitch does not stop the bouncing.",
+  "star": 2
+ },
+ {
+  "n": 16,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Fah wants to find out if the tightness of a string changes its pitch. Which two strings should she compare?",
+  "options": [
+   "Same length, same thickness, different tightness",
+   "Different length, same thickness, different tightness",
+   "Same length, different thickness, same tightness",
+   "Different length, different thickness, different tightness"
+  ],
+  "ans": 1,
+  "marks": 1,
+  "why": "Change only the thing you are testing (tightness) and keep the length and thickness the same.",
+  "star": 2
+ },
+ {
+  "n": 17,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Which statements are correct?\nI. A loud sound can have a low pitch.\nII. Faster vibrations make a sound louder.\nIII. Sound cannot travel through empty space.",
+  "options": [
+   "I and II only",
+   "I and III only",
+   "I, II and III",
+   "II only"
+  ],
+  "ans": 2,
+  "marks": 1,
+  "why": "II is wrong: faster vibrations make the pitch higher, not the sound louder. Loudness comes from the size of the vibrations.",
+  "star": 2
+ },
+ {
+  "n": 18,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Pun says, \"Sound ALWAYS needs air to travel.\" Which observation shows that he is wrong?",
+  "options": [
+   "Fah found that a harder tap was ALWAYS easier to hear",
+   "Fah heard her friend calling from the other side of a field",
+   "With an ear on a long wooden shelf, Fah heard a tap at the far end",
+   "Fah heard nothing at all when she covered both of her ears"
+  ],
+  "ans": 3,
+  "marks": 1,
+  "why": "The tap reached her ear through solid wood. One example that breaks the rule is enough to show an ALWAYS claim is wrong.",
+  "star": 2
+ },
+ {
+  "n": 19,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "A bar magnet lies on a desk with its south pole on the left and its north pole on the right. A small compass sits just above the middle of the magnet. Which way does the north end of the needle point?",
+  "options": [
+   "Down, at the magnet",
+   "Up, away from the magnet",
+   "To the left",
+   "To the right"
+  ],
+  "ans": 3,
+  "marks": 1,
+  "why": "The south pole on the left pulls the north end of the needle, and the north pole on the right pushes it away. Both send it to the left.",
+  "fig": "<svg viewBox=\"0 0 380 200\" role=\"img\" aria-label=\"A bar magnet, S on the left and N on the right, with a compass above its middle\" style=\"width:100%;max-width:420px;height:auto;display:block;margin:0 auto\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"190\" cy=\"56\" r=\"40\" fill=\"#f4f7fb\" stroke=\"#1f1033\" stroke-width=\"3\"/><text x=\"190\" y=\"70\" font-size=\"38\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#4a3a5e\">?</text><rect x=\"60\" y=\"126\" width=\"130\" height=\"46\" fill=\"#3b6fd4\" stroke=\"#1f1033\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"126\" width=\"130\" height=\"46\" fill=\"#d63a3a\" stroke=\"#1f1033\" stroke-width=\"2.5\"/><text x=\"90\" y=\"157\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">S</text><text x=\"290\" y=\"157\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">N</text></svg>",
+  "predict": true,
+  "predictPrompt": "Which end of the magnet pulls the north end of the needle? Which end pushes it? Type a few words.",
+  "star": 2
+ },
+ {
+  "n": 20,
+  "type": "mcq",
+  "section": "C",
+  "tier": "Applied",
+  "strand": "Phys",
+  "body": "Imagine a giant bar magnet hidden inside the Earth. Which way round must it be, so that compass needles point the way they really do?",
+  "options": [
+   "Either way round, because a needle ALWAYS points north",
+   "It lies flat, with both ends on the equator",
+   "Its north pole end is near the Arctic",
+   "Its south pole end is near the Arctic"
+  ],
+  "ans": 4,
+  "marks": 1,
+  "why": "The north end of a needle is pulled north, towards the Arctic. Only a south pole pulls a north end, so the south pole end must be there.",
+  "star": 2
+ },
+ {
+  "n": 21,
+  "type": "written",
+  "section": "W",
+  "tier": "Intermediate",
+  "starter": "The short bars make higher notes because ",
+  "body": "A xylophone has short bars and long bars. When you hit them, the short bars make higher notes. Explain why. Give TWO ideas.",
+  "parts": [
+   {
+    "prompt": "Start with: \"The short bars make higher notes because …\"",
+    "kind": "text"
+   }
+  ],
+  "rubric": [
+   {
+    "part": 0,
+    "label": "the short bars vibrate faster (or the long bars vibrate more slowly)",
+    "pat": "(vibrat|shak|mov|wobbl)\\w*.{0,40}(fast|quick|rapid|slow)|(fast|quick|rapid|slow)\\w*.{0,20}(vibrat|shak|mov|wobbl)",
+    "marks": 1
+   },
+   {
+    "part": 0,
+    "label": "faster vibrations give a higher pitch (or slower vibrations give a lower pitch)",
+    "pat": "(fast|quick|rapid)\\w*.{0,60}(high|pitch)|slow\\w*.{0,60}(low|deep)",
+    "marks": 1
+   }
+  ],
+  "maxMarks": 2,
+  "model": "The short bars make higher notes because short bars vibrate faster than long bars, and faster vibrations make a higher pitch.",
+  "strand": "Phys"
+ }
+];
+
+
+const SECTION_LABEL = {
+  A: "SECTION A — Basic Recall (warm-up, 1 mark each)",
+  B: "SECTION B — Applying What You Know (&#9733; Intermediate, 1 mark each)",
+  C: "SECTION C — Think Like a Scientist (&#9733;&#9733; Applied, 1 mark each)",
+  W: "PART 2 — WRITTEN QUESTION — 2 marks, scored on its own (not part of the 20)"
+};
+
+document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+const nowMs = () => Date.now();
+const QM = Q.filter(q => q.type !== 'written'), QW = Q.find(q => q.type === 'written');
+const txtAns = {}; let wTouched = null, wSecs = null;
+const chosen = {};            // current choice per question (1-based option)
+const firstChoice = {};       // very first click per question
+const firstAt = {};           // ISO time of that first click
+const secsPrev = {};          // seconds since his previous answer click (or since opening), at the first click
+const predictions = {};       // { qn: text he typed }
+const openedAt = new Date(nowMs());
+let lastClick = nowMs();
+function prov(){ const g=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}; return {helped:g('helped'), usedNotes:g('notes')}; }
+document.querySelectorAll('#prov input').forEach(e=>e.addEventListener('change',()=>updateProgress()));
+let submitted = false, reviewing = false;
+let resultsSaved = false;
+function leaveGuard(){ return !(lastResults && !resultsSaved) || confirm('You have not saved your results yet. Leave without saving?'); }
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  let html = '';
+  let lastSection = null;
+  Q.forEach(q => {
+    if (q.section !== lastSection){
+      html += `<div class="band ${q.section}">${SECTION_LABEL[q.section]}</div>`;
+      lastSection = q.section;
+    }
+    if (q.type === 'written'){ html += writtenHTML(q); return; }
+    const stars = q.star === 2 ? '&#9733;&#9733; ' : (q.star === 1 ? '&#9733; ' : '');
+    let opts = '';
+    q.options.forEach((opt, idx) => {
+      opts += `<button class="opt" id="opt-${q.n}-${idx+1}" onclick="choose(${q.n}, ${idx+1})">${idx+1}. ${opt}</button>`;
+    });
+    if (q.sense) opts += `<div class="sense">Does that number make sense?</div>`;
+    let optBlock;
+    if (q.predict){
+      optBlock = `<div class="pbox" id="pbox-${q.n}"><label for="pin-${q.n}">${q.predictPrompt}</label>
+        <input class="pin" id="pin-${q.n}" type="text" maxlength="80" autocomplete="off" oninput="predTyped(${q.n})">
+        <button class="btn pshow" id="pshow-${q.n}" disabled onclick="predShow(${q.n})">Show options</button> <button class="btn pshow" id="pns-${q.n}" onclick="predShow(${q.n},true)">Not sure yet</button></div>
+        <div class="pbody hid" id="pbody-${q.n}">${opts}</div>`;
+    } else optBlock = opts;
+    html += `<div class="q ${q.section}" id="q-${q.n}">
+      <span class="tierlbl ${q.tier}">${q.tier}</span>
+      ${q.fig ? `<div class="fig">${q.fig}</div>` : ''}
+      <p class="body"><span class="qnum">Q${q.n}.</span> <span class="marks">[1 mark]</span> ${stars}${q.body.replace(/\n/g,"<br>")}
+        <span class="result-tag ok" id="tag-ok-${q.n}">&#10003; correct</span>
+        <span class="result-tag bad" id="tag-bad-${q.n}">&#10007; try again next time</span>
+      </p>
+      ${optBlock}
+      <div class="why" id="why-${q.n}">&#128161; <b>Why:</b> ${q.why}</div></div>`;
+  });
+  quiz.innerHTML = html;
+}
+
+function predTyped(qn){
+  const v = document.getElementById('pin-'+qn).value.trim();
+  document.getElementById('pshow-'+qn).disabled = v.length < 2;
+}
+function predShow(qn, notSure){
+  const inp = document.getElementById('pin-'+qn);
+  const v = notSure ? 'NOT SURE' : inp.value.trim();
+  if (v.length < 2 || qn in predictions || submitted) return;
+  predictions[qn] = v;                         // saved, never scored, cannot be edited after this
+  if (notSure) inp.value = 'Not sure yet';
+  inp.readOnly = true;
+  document.getElementById('pshow-'+qn).style.display = 'none';
+  document.getElementById('pns-'+qn).style.display = 'none';
+  const pb = document.getElementById('pbody-'+qn);
+  pb.insertAdjacentHTML('afterbegin', '<div class="pmine">' + (notSure ? 'Not sure yet is fine. Read each choice carefully.' : 'My prediction: ' + v.replace(/[<>&]/g, ' ') + '. Does my answer match my prediction?') + '</div>');
+  pb.classList.remove('hid');
+}
+
+function choose(qn, idx){
+  if (submitted || reviewing) return;
+  const t = nowMs();
+  if (!(qn in firstChoice)){
+    firstChoice[qn] = idx;
+    firstAt[qn] = new Date(t).toISOString();
+    secsPrev[qn] = Math.round((t - lastClick)/100)/10;
+  }
+  lastClick = t;
+  chosen[qn] = idx;
+  const q = Q.find(x => x.n === qn);
+  q.options.forEach((_, i) => document.getElementById(`opt-${qn}-${i+1}`).classList.remove('selected'));
+  document.getElementById(`opt-${qn}-${idx}`).classList.add('selected');
+  updateProgress();
+}
+
+function writtenDone(){ const q = QW; return !!txtAns[q.n] && txtAns[q.n].every(v => stripStart(q, v).trim().length > 2); }
+function allAnswered(){ return Object.keys(chosen).length === TOTAL_Q && writtenDone(); }
+function updateProgress(){
+  const n = Object.keys(chosen).length + (writtenDone() ? 1 : 0);
+  document.getElementById('progress-label').textContent = `${n} / ${TOTAL_ITEMS} answered`;
+  document.getElementById('progress-fill').style.width = (n/TOTAL_ITEMS*100) + '%';
+  const btn = document.getElementById('btn-submit');
+  const pv = prov(), pvDone = pv.helped && pv.usedNotes;
+  if (n === TOTAL_ITEMS && pvDone){
+    btn.disabled = false;
+    btn.textContent = 'Submit, ' + Math.round((nowMs()-openedAt.getTime())/6000)/10 + ' min so far';
+    btn.onclick = askConfirmSubmit;
+  } else {
+    btn.disabled = true;
+    btn.textContent = n < TOTAL_ITEMS ? `Answer all ${TOTAL_ITEMS} to submit (${TOTAL_ITEMS-n} left)` : 'Answer the two questions above to submit';
+  }
+}
+
+function askConfirmSubmit(){
+  if (!allAnswered() || !(prov().helped && prov().usedNotes)) return;
+  document.getElementById('confirm-overlay').classList.add('show');
+}
+function closeConfirm(){ document.getElementById('confirm-overlay').classList.remove('show'); }
+
+/* ---------- fast-answer review ----------
+   eligible: A/B answers < REVIEW_SECS_AB, C answers < REVIEW_SECS_C after the previous answer.
+   shown: at most REVIEW_MAX, Section C first, then the fastest (smallest secsSincePrev). */
+let preReview = {}, reviewEligible = [], reviewList = [], reviewPos = 0, reviewLog = {};
+function pickReview(){
+  const elig = Q.filter(q => (q.n in secsPrev) && secsPrev[q.n] < (q.section === 'C' ? REVIEW_SECS_C : REVIEW_SECS_AB));
+  const ranked = elig.slice().sort((a,b) => ((a.section==='C'?0:1) - (b.section==='C'?0:1)) || (secsPrev[a.n]-secsPrev[b.n]) || (a.n-b.n));
+  return { eligible: elig.map(q => q.n), shown: ranked.slice(0, REVIEW_MAX).map(q => q.n).sort((a,b)=>a-b) };
+}
+function startReview(){
+  closeConfirm();
+  preReview = Object.assign({}, chosen);
+  const r = pickReview();
+  reviewEligible = r.eligible; reviewList = r.shown;
+  reviewPos = 0; reviewLog = {};
+  if (!reviewList.length){ doSubmit(); return; }
+  reviewing = true;
+  document.getElementById('review-overlay').classList.add('show');
+  showReviewItem();
+}
+function showReviewItem(){
+  const qn = reviewList[reviewPos];
+  const q = Q.find(x => x.n === qn);
+  document.getElementById('rv-count').textContent = `Question ${reviewPos+1} of ${reviewList.length} to look at again`;
+  let h = `${q.fig ? `<div class="fig">${q.fig}</div>` : ''}<p class="body" style="font-weight:700"><span class="qnum">Q${q.n}.</span> ${q.body.replace(/\n/g,"<br>")}</p>`;
+  q.options.forEach((opt, i) => {
+    h += `<button class="opt${chosen[qn]===i+1?' selected':''}" id="rv-opt-${i+1}" disabled onclick="rvPick(${i+1})">${i+1}. ${opt}</button>`;
+  });
+  document.getElementById('rv-body').innerHTML = h;
+  document.getElementById('rv-actions').innerHTML =
+    `<button class="btn keep" id="rv-keep" onclick="rvKeep()">Keep my answer</button><button class="btn change" id="rv-change" onclick="rvChange()">Change it</button>`;
+  document.getElementById('review-overlay').scrollTo(0,0);
+}
+function rvKeep(){ reviewLog[reviewList[reviewPos]] = {kept:true}; rvNext(); }
+function rvChange(){
+  document.querySelectorAll('#rv-body .opt').forEach(b => b.disabled = false);
+  document.getElementById('rv-actions').innerHTML = `<button class="btn keep" id="rv-use" onclick="rvUse()">Use this answer</button>`;
+}
+function rvPick(i){
+  document.querySelectorAll('#rv-body .opt').forEach(b => b.classList.remove('selected'));
+  document.getElementById('rv-opt-'+i).classList.add('selected');
+  chosen[reviewList[reviewPos]] = i;
+}
+function rvUse(){
+  const qn = reviewList[reviewPos];
+  reviewLog[qn] = {kept:false, changed: chosen[qn] !== preReview[qn]};
+  rvNext();
+}
+function rvNext(){
+  reviewPos++;
+  if (reviewPos >= reviewList.length){
+    reviewing = false;
+    document.getElementById('review-overlay').classList.remove('show');
+    doSubmit();
+  } else showReviewItem();
+}
+
+/* ---------- the written item (Q21) ---------- */
+function writtenHTML(q){
+  const p = q.parts[0];
+  return `<div class="q W" id="q-${q.n}">
+      <span class="tierlbl ${q.tier}">${q.tier}</span>
+      <p class="body"><span class="qnum">Q${q.n}.</span> <span class="marks">[${q.maxMarks} marks, scored on its own]</span> ${q.body}
+        <span class="result-tag ok" id="tag-ok-${q.n}">&#10003; full marks</span>
+        <span class="result-tag bad" id="tag-bad-${q.n}">&#10007; look at the model answer</span></p>
+      <div class="wp"><label for="wi-${q.n}-0">${p.prompt}</label>
+        <textarea id="wi-${q.n}-0" oninput="txtChange(${q.n})" onfocus="this.setSelectionRange(this.value.length,this.value.length)">${q.starter}</textarea></div>
+      <div class="model" id="model-${q.n}"><b>Model answer:</b> ${q.model}<div id="ideas-${q.n}"></div></div>
+      <div class="ptag" id="ptag-${q.n}"></div>
+      <div class="why" id="why-${q.n}" ${q.why ? '' : 'hidden'}>&#128161; <b>Why:</b> ${q.why || ''}</div></div>`;
+}
+const stripStart = (q, v) => (q.starter && v.indexOf(q.starter.trim()) === 0) ? v.slice(q.starter.trim().length) : v;
+function txtChange(n){
+  if (submitted) return;
+  const t = nowMs();
+  if (wTouched === null){ wTouched = new Date(t).toISOString(); wSecs = Math.round((t - lastClick)/100)/10; }
+  lastClick = t;
+  txtAns[n] = QW.parts.map((_, i) => document.getElementById(`wi-${n}-${i}`).value);
+  updateProgress();
+}
+function markWritten(q){
+  const a = (txtAns[q.n] || []).map(v => stripStart(q, v));
+  const ideas = q.rubric.map(r => ({ label: r.label, got: new RegExp(r.pat, 'i').test(a[r.part] || ''), marks: r.marks }));
+  return { ideas, marks: ideas.reduce((s, x) => s + (x.got ? x.marks : 0), 0) };
+}
+function selfMarkChanged(){
+  if (!lastResults || !lastResults.written) return;
+  if (!lastResults.written.selfMarked) lastResults.written.selfMarked = {};
+  document.querySelectorAll('.selfmark').forEach(c => { lastResults.written.selfMarked[c.dataset.i] = c.checked; });
+  lastResults.written.answeredWhyTick = Object.keys(lastResults.written.selfMarked).some(k => lastResults.written.selfMarked[k]);
+  autoSave();
+}
+/* ---------- auto-save (from U67) ---------- */
+const LAST_KEY = 'sciU070LastFinish', SAVED_KEY = 'sciU070LastFinishSaved';
+let browserCopy = false;
+function setSaveLine(){
+  const el = document.getElementById('autosave-line'); if (!el) return; el.style.display = 'block';
+  if (resultsSaved){ el.className = 'ok'; el.textContent = 'Saved \u2713'; }
+  else { el.className = 'no'; el.textContent = 'Not saved yet: press Save' + (browserCopy ? ' (a copy is kept in this browser)' : ''); }
+}
+function autoSave(){
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(lastResults)); localStorage.setItem(SAVED_KEY, '0'); browserCopy = true; } catch(e){ browserCopy = false; }
+  setSaveLine();
+}
+function markSaved(){
+  try { localStorage.setItem(SAVED_KEY, '1'); } catch(e){}
+  const rb = document.getElementById('rescue-bar'); if (rb) rb.style.display = 'none';
+  setSaveLine();
+}
+function offerRescue(){
+  try {
+    const raw = localStorage.getItem(LAST_KEY), sv = localStorage.getItem(SAVED_KEY);
+    if (raw && sv === '0'){ JSON.parse(raw); document.getElementById('rescue-bar').style.display = 'block'; }
+  } catch(e){}
+}
+function rescueSave(){
+  try { lastResults = JSON.parse(localStorage.getItem(LAST_KEY)); } catch(e){ return; }
+  resultsSaved = false; saveResults();
+}
+
+const readRec = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } };
+var lastResults = null;
+const r2 = x => Math.round(x*100)/100;
+
+function doSubmit(){
+  submitted = true;
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  document.querySelectorAll('.pin').forEach(b => b.readOnly = true);
+  document.querySelectorAll('.wp textarea').forEach(b => b.readOnly = true);
+
+  let marksEarned = 0, firstPassMarks = 0, preReviewMarks = 0, numCorrect = 0, firstPassCorrect = 0, preReviewCorrect = 0;
+  const sectionTally = { A:{c:0,t:0,marks:0,marksTotal:0}, B:{c:0,t:0,marks:0,marksTotal:0}, C:{c:0,t:0,marks:0,marksTotal:0} };
+  const tierTally = { Basic:{c:0,t:0,marks:0,marksTotal:0}, Intermediate:{c:0,t:0,marks:0,marksTotal:0}, Applied:{c:0,t:0,marks:0,marksTotal:0} };
+  const strandTally = {}; STRANDS.forEach(s => strandTally[s] = {c:0,t:0,marks:0,marksTotal:0});
+  const swing = { wrongToRight:0, rightToWrong:0, wrongToWrong:0 };
+  const selfSwing = { changed:0, wrongToRight:0, rightToWrong:0, wrongToWrong:0 };   // changes made before the review
+  const allSwing  = { changed:0, wrongToRight:0, rightToWrong:0, wrongToWrong:0 };   // every change since the first click
+  const changes = [];
+  const answers = QM.map(q => {
+    const given = chosen[q.n];
+    const isCorrect = given === q.ans;
+    const qMarks = MARKS[q.section];
+    sectionTally[q.section].t++; sectionTally[q.section].marksTotal += qMarks;
+    tierTally[q.tier].t++; tierTally[q.tier].marksTotal += qMarks;
+    strandTally[q.strand].t++; strandTally[q.strand].marksTotal += qMarks;
+    if (isCorrect){
+      numCorrect++; marksEarned += qMarks;
+      sectionTally[q.section].c++; sectionTally[q.section].marks += qMarks;
+      tierTally[q.tier].c++; tierTally[q.tier].marks += qMarks;
+      strandTally[q.strand].c++; strandTally[q.strand].marks += qMarks;
+    }
+    if (firstChoice[q.n] === q.ans){ firstPassCorrect++; firstPassMarks += qMarks; }
+    if (preReview[q.n] === q.ans){ preReviewCorrect++; preReviewMarks += qMarks; }
+
+    const fc = firstChoice[q.n], pr = preReview[q.n];
+    if (pr !== fc){ selfSwing.changed++; if (fc === q.ans) selfSwing.rightToWrong++; else if (pr === q.ans) selfSwing.wrongToRight++; else selfSwing.wrongToWrong++; }
+    if (given !== fc){ allSwing.changed++; if (fc === q.ans) allSwing.rightToWrong++; else if (given === q.ans) allSwing.wrongToRight++; else allSwing.wrongToWrong++; }
+    let dir = null;
+    const rv = reviewLog[q.n];
+    if (rv && rv.changed){
+      const was = preReview[q.n] === q.ans;
+      dir = was ? 'right->wrong' : (isCorrect ? 'wrong->right' : 'wrong->wrong');
+      if (dir === 'wrong->right') swing.wrongToRight++; else if (dir === 'right->wrong') swing.rightToWrong++; else swing.wrongToWrong++;
+      changes.push({ q:q.n, from:preReview[q.n], to:given, direction:dir });
+    }
+    document.getElementById(`opt-${q.n}-${given}`).classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) document.getElementById(`opt-${q.n}-${q.ans}`).classList.add('correct');
+    document.getElementById(`why-${q.n}`).classList.add('show');
+    document.getElementById(isCorrect ? `tag-ok-${q.n}` : `tag-bad-${q.n}`).classList.add('show');
+
+    return { q: q.n, section: q.section, tier: q.tier, strand: q.strand, chosen: given, correct: q.ans, isCorrect, marks: qMarks,
+             firstChoice: fc, firstOption: fc, firstCorrect: fc === q.ans,
+             preReviewChoice: pr, finalChoice: given,
+             secsSincePrev: secsPrev[q.n], firstClickAt: firstAt[q.n],
+             prediction: (q.n in predictions) ? predictions[q.n] : null,
+             reviewEligible: reviewEligible.indexOf(q.n) >= 0,
+             reviewed: q.n in reviewLog, changedBeforeReview: pr !== fc, changedOnReview: rv ? !!rv.changed : false, reviewDirection: dir };
+  });
+
+  const wr = markWritten(QW);
+  document.getElementById('model-'+QW.n).classList.add('show');
+  document.getElementById('ideas-'+QW.n).innerHTML = '<div style="margin-top:6px"><b>Marking ideas</b> (computer guess; tick the ones YOU had):</div>' + wr.ideas.map((x,i) => `<label class="idea"><input type="checkbox" class="selfmark" data-q="${QW.n}" data-i="${i}" onchange="selfMarkChanged()"> ${x.label} <span class="got">${x.got ? '(auto: found, '+x.marks+')' : '(auto: not found)'}</span></label>`).join('');
+  document.getElementById('ptag-'+QW.n).textContent = `Written marks: ${wr.marks} / ${WRITTEN_MAX} (a computer guess for now; Luikishi will re-mark your writing)`;
+  document.getElementById('why-'+QW.n).classList.add('show');
+  document.getElementById(wr.marks >= WRITTEN_MAX ? `tag-ok-${QW.n}` : `tag-bad-${QW.n}`).classList.add('show');
+  const typedFull = (txtAns[QW.n] || [''])[0] || '';
+  const written = { q: QW.n, section: 'W', tier: QW.tier, strand: QW.strand, maxMarks: WRITTEN_MAX, typed: typedFull,
+    typedStarter: typedFull.indexOf(QW.starter.trim()) === 0, provisionalMarks: wr.marks,
+    ideas: wr.ideas.map(x => ({ label: x.label, autoFound: x.got, marks: x.marks })),
+    answeredWhyTick: false, selfMarked: null, secsSincePrev: wSecs, firstTouchAt: wTouched };
+
+  marksEarned = r2(marksEarned); firstPassMarks = r2(firstPassMarks); preReviewMarks = r2(preReviewMarks);
+  const firstOptionCounts = [1,2,3,4].map(o => QM.filter(q => firstChoice[q.n] === o).length);
+  const pct = Math.round(marksEarned/TOTAL_MARKS*100);
+  const pass = marksEarned >= PASS_MARKS;
+  const minutes = Math.round((nowMs()-openedAt.getTime())/6000)/10;
+  const banner = document.getElementById('score-banner');
+  banner.classList.add('show', pass ? 'pass' : 'fail');
+  document.getElementById('score-big').textContent = `${marksEarned} / ${TOTAL_MARKS} marks  (${pct}%)`;
+  document.getElementById('score-msg').textContent = pass
+    ? `\u{1F3C6} Great job, Prem! That's a PASS (bar is ${PASS_MARKS}/${TOTAL_MARKS} marks). You got ${numCorrect}/${TOTAL_Q} questions right. Look through the highlighted answers below to see why.`
+    : `Good effort! Bar is ${PASS_MARKS}/${TOTAL_MARKS} marks — you got ${numCorrect}/${TOTAL_Q} questions right. Look through the highlighted answers below, then talk it through with Luikishi.`;
+  document.getElementById('score-baseline').textContent =
+    `Your written question is scored on its own (out of ${WRITTEN_MAX}). It does not count towards the ${PASS_MARKS}/${TOTAL_MARKS}.`;
+  const nChanged = changes.length;
+  document.getElementById('pace-lines').innerHTML =
+    `<div><b>First clicks:</b> ${firstPassMarks}/${TOTAL_MARKS} marks &rarr; <b>final:</b> ${marksEarned}/${TOTAL_MARKS} marks. Your checking changed ${allSwing.changed} answer${allSwing.changed===1?'':'s'}: ${allSwing.wrongToRight} wrong&rarr;right, ${allSwing.rightToWrong} right&rarr;wrong.</div>` +
+    `<div><b>Time:</b> ${minutes} min (Unit 69: ${LAST_TEST_MINUTES} min)</div>` +
+    (reviewList.length
+      ? `<div><b>Your quick check</b> looked again at ${reviewList.length} answer${reviewList.length===1?'':'s'} and changed ${nChanged}: ${swing.wrongToRight} wrong→right, ${swing.rightToWrong} right→wrong.</div>`
+      : `<div><b>Your quick check:</b> no answers needed a second look.</div>`);
+  document.getElementById('section-scores').innerHTML =
+    ['A','B','C'].map(s => `<div class="sec-chip">Section ${s}: ${sectionTally[s].c}/${sectionTally[s].t} correct (${r2(sectionTally[s].marks)}/${sectionTally[s].marksTotal} marks)</div>`).join('') +
+    ['Basic','Intermediate','Applied'].map(t => `<div class="sec-chip">${t}: ${tierTally[t].c}/${tierTally[t].t}</div>`).join('') +
+    STRANDS.map(s => `<div class="sec-chip">${s}: ${strandTally[s].c}/${strandTally[s].t}</div>`).join('');
+
+  banner.scrollIntoView({behavior:'smooth'});
+
+  document.getElementById('btn-submit').style.display = 'none';
+  document.getElementById('btn-save').style.display = 'inline-block';
+  document.getElementById('prov').style.display = 'none';
+
+  lastResults = {
+    student: "Prem",
+    unit: UNIT_NUM,
+    paceVersion: '2.1',
+    warmUp: (() => { try { return JSON.parse(localStorage.getItem('sciU070Warm') || 'null'); } catch(e){ return null; } })(),
+    kind: 'unit 70 (ASMOPSS unit 2: sound and pitch)',
+    lessons: { L1: readRec('sciU070L1'), L2: readRec('sciU070L2') },
+    title: MILESTONE_TITLE,
+    dateTaken: new Date().toISOString().slice(0,10),
+    openedAt: openedAt.toISOString(),
+    submittedAt: new Date(nowMs()).toISOString(),
+    minutesSpent: minutes,
+    lastTestMinutes: LAST_TEST_MINUTES,
+    provenance: prov(),
+    numCorrect, outOfQuestions: TOTAL_Q,
+    marksEarned, outOfMarks: TOTAL_MARKS, pct, passMarks: PASS_MARKS, passed: pass,
+    firstPassMarks, firstPassCorrect, preReviewMarks, preReviewCorrect,
+    reviewSecs: { AB: REVIEW_SECS_AB, C: REVIEW_SECS_C, max: REVIEW_MAX },
+    selfChanged: { changed: selfSwing.changed, wrongToRight: selfSwing.wrongToRight, rightToWrong: selfSwing.rightToWrong, wrongToWrong: selfSwing.wrongToWrong },
+    checkingSwing: { changed: allSwing.changed, wrongToRight: allSwing.wrongToRight, rightToWrong: allSwing.rightToWrong, wrongToWrong: allSwing.wrongToWrong },
+    firstOptionCounts: { opt1: firstOptionCounts[0], opt2: firstOptionCounts[1], opt3: firstOptionCounts[2], opt4: firstOptionCounts[3] }, firstOptionIs1: firstOptionCounts[0],
+    predictions: Object.assign({}, predictions),
+    predictShown: Object.keys(predictions).map(Number),
+    reviewEligible: reviewEligible.slice(),
+    reviewedQs: reviewList.slice(),
+    changes: changes.slice(),
+    changedOnReview: changes,
+    provisionalWrittenMarks: wr.marks, written,
+    reviewSwing: { eligible: reviewEligible.length, reviewed: reviewList.length, changed: nChanged, wrongToRight: swing.wrongToRight, rightToWrong: swing.rightToWrong, wrongToWrong: swing.wrongToWrong },
+    sections: ['A','B','C'].map(s => ({ name:s, correct:sectionTally[s].c, outOf:sectionTally[s].t, marks:r2(sectionTally[s].marks), marksOutOf:sectionTally[s].marksTotal })),
+    tiers: ['Basic','Intermediate','Applied'].map(t => ({ name:t, correct:tierTally[t].c, outOf:tierTally[t].t, marks:r2(tierTally[t].marks), marksOutOf:tierTally[t].marksTotal })),
+    strands: STRANDS.map(s => ({ name:s, correct:strandTally[s].c, outOf:strandTally[s].t, marks:r2(strandTally[s].marks), marksOutOf:strandTally[s].marksTotal })),
+    answers
+  };
+  autoSave();
+}
+
+async function saveResults(){
+  const filename = `SCI_U${String(UNIT_NUM).padStart(3,'0')}_Results_${lastResults.dateTaken}.json`;
+  const json = JSON.stringify(lastResults, null, 2);
+  const statusEl = document.getElementById('save-status');
+
+  if (window.showSaveFilePicker){
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: [{ description:'Test results JSON', accept:{'application/json':['.json']} }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(json);
+      await writable.close();
+      resultsSaved = true; markSaved();
+      statusEl.textContent = `Saved as ${filename}. (First time, remember to pick the Lessons\\Tests\\Results folder — your browser will suggest it again next time.)`;
+      return;
+    } catch(e){
+      if (e.name === 'AbortError'){ statusEl.textContent = 'Save cancelled — click the button again when ready.'; return; }
+    }
+  }
+  const blob = new Blob([json], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); resultsSaved = true; markSaved();
+  statusEl.textContent = `Downloaded ${filename} — please move it into Lessons\\Tests\\Results.`;
+}
+
+render();
+offerRescue();
+setInterval(function(){ if(!submitted) updateProgress(); }, 20000);
+</script>
+</body>
+</html>
