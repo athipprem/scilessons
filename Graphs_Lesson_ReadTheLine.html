@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 2 — Read the Line (Unit 71)</title>
+<title>Lesson 2 — Bo Walks to School (Unit 71)</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 
@@ -390,37 +390,125 @@
   table.rt .colb,table.rt .rowb{margin:0;padding:6px 4px;width:100%;font-size:.86rem}
   table.rt tr.on td{background:#ffe3c2}table.rt td.cov{background:#2a3650;color:#e8790a}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:800;text-align:center}
+
+  /* v2: one story per lesson */
+  .pic svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;touch-action:manipulation}
+  .pic{border:1.5px solid #cfd6e4;border-radius:12px;background:#fff;padding:4px;margin:4px 0 10px}
+  .thoughts p{margin:6px 0;padding:8px 11px;border-radius:12px;background:#e9edf5;font-size:1.02rem;line-height:1.45}
+  .thoughts p.now{background:#fff1e2;box-shadow:inset 4px 0 0 #e8790a}
+  .thoughts p.hid,.hid{display:none!important}
+  .trow2{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+  .lnk,.tbtn,.awbtn,.kb{border:2px solid #2b3f66;background:#2b3f66;color:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}
+  .lnk{background:#17243f;border-color:#17243f;font-size:.85rem;text-decoration:underline}
+  .tbtn:disabled{background:#5b6680;border-color:#5b6680;color:#fff}
+  .turn{border:2.5px solid #e8790a;border-radius:12px;padding:10px;margin:12px 0}
+  .turn>p.yt{margin:0 0 8px;font-weight:800}
+  .finger{margin:6px 0;font-size:.9rem;color:#2a3650;text-align:center}
+  .say{margin:8px 0 0;padding:9px 11px;border-radius:10px;font-weight:700}
+  .say.right{background:#e6f4ea;color:#14532d}.say.notyet{background:#fff1e2;color:#7a3300}
+  .aw{margin:8px 0;padding:10px 12px;border-radius:12px;background:#eef1f7;border:1.5px dashed #2b3f66}
+  .awbtn{display:block;margin:8px auto 0}
+  .kbs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+  .kb.sel{outline:4px solid #e8790a;outline-offset:1px}
+  .kb.good{background:#1d5c14;border-color:#1d5c14}.kb.bad{background:#8e1f1f;border-color:#8e1f1f}
+  .kb.used{opacity:.45}
+  .dz{display:inline-block;min-width:96px;min-height:40px;border:2px dashed #2b3f66;background:#fff;color:#17243f;border-radius:10px;padding:8px;font:inherit;font-weight:800;cursor:pointer;margin:3px;vertical-align:middle}
+  .dz.glow{box-shadow:0 0 0 4px #ffcf99;border-color:#e8790a}
+  .dz.done{border-style:solid;background:#e6f4ea;border-color:#1d5c14}
+  .pairline{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:4px 0;font-weight:700;flex-wrap:wrap}
+  .lit{animation:none}
+  .drag-ghost{position:fixed;pointer-events:none;z-index:99;opacity:.9}
+  .sq{border:1.5px dashed #2b3f66;border-radius:12px;padding:10px;margin:10px 0}
+  .best{text-align:center;font-weight:800;margin-top:14px}
 </style>
 </head>
 <body data-page="l2" data-next-href="Tests/Unit_71_Test_Graphs.html" data-last-label="Go to Test &rarr;">
 <div class="wrap">
-  <div class="topbar"><b>&#128200; Lesson 2 &middot; Read the Line</b><span class="pill">Unit 71</span></div>
-<section class="screen active" id="s1" data-lock="game" data-label="up, then across">
-<h2>Up, Then Across</h2><div class="job">Doctors, pilots and weather reporters read graphs with one finger. Drag the orange dot along the line.</div><div class="fingerw gw"><div class="box" data-draw="finger"></div><div class="gbtns"><button type="button" class="gwbtn left">&larr; Dot</button><button type="button" class="gwbtn right">Dot &rarr;</button></div><p class="at need"></p><p class="ask" style="font-weight:800"></p><div class="ans"></div><div class="msg"></div><div class="after hid"><div class="gold">go up to the line, then across</div><p>This works even between two dots.</p></div></div>
+  <div class="topbar"><b>&#127979; Lesson 2 &middot; Bo Walks to School</b><span class="pill">Unit 71</span></div>
+<section class="screen active" id="s1" data-pg="L2-1">
+<h2>Bo Walks to School</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">This is Bo's walk to school. The street is on top. The graph is below. They show the same walk.</p><p class="hid">The bottom of the graph is the clock. The side shows how far Bo is from home.</p><p class="hid">Watch the first 2 minutes. Bo walks 100 metres. The dot moves right, because time passes. It also moves up, because he gets further from home.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Press play and watch the whole walk. Then drag Bo along the street yourself, and see what the dot does.</p><div class="w"></div>
+<p class="say notyet hid">Drag Bo slowly from home to school. Keep looking at the dot too.</p><p class="say right hid">Bo walked, he stopped to tie his shoe, and then he ran. The line shows all three. Next we'll read it bit by bit.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of the graph as a diary. Every moment, Bo writes one dot: what time is it, and how far am I from home?</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s2" data-lock="game" data-label="walk the line">
-<h2>Walk the Line</h2><div class="job">Drive the toy train. Each tap is one second. Try fast, slow and stop.</div><div class="trainw gw"><div data-draw="rail"></div><div class="box" data-draw="train"></div><div class="gbtns"><button type="button" class="gwbtn fast">Fast</button><button type="button" class="gwbtn slow">Slow</button><button type="button" class="gwbtn halt">Stop</button></div><div class="msg"></div><div class="after hid"><div class="gold">steeper means faster</div><div class="fact">a flat line means no change</div></div></div>
+<section class="screen" id="s2" data-pg="L2-2">
+<h2>What One Dot Says</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Let's read just one dot. Every dot has two numbers.</p><p class="hid">Go straight down from the dot. You reach 2 on the clock.</p><p class="hid">Go straight across from the dot. You reach 100 metres.</p><p class="hid">So the dot says: at 2 minutes, Bo is 100 metres from home.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Read the dot at the end of the walk. Fill in the sentence.</p><div class="w"></div>
+<p class="say notyet hid">Go straight down first. What does the clock say? Then go across.</p><p class="say right hid">At 6 minutes, Bo is 400 metres from home. He is at school!</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a cinema seat. Your ticket has a row and a number, and together they point to one seat. A dot has a time and a distance, and together they point to one moment.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s3" data-lock="game" data-label="two trains">
-<h2>Two Trains</h2><div class="job">Train A starts ahead. Which train is faster? Guess first.</div><div class="twow gw"><div class="box" data-draw="two"></div><div class="guess gbtns"></div><div class="gbtns"><button type="button" class="gwbtn play">&#9654; Play</button></div><div class="after2 hid"><p><b>How can you tell from the graph?</b></p><div class="why gbtns"></div></div><div class="msg"></div><div class="after hid"><p class="rulebar">steeper means faster</p><p>Higher only means further along. A line tells you things only as far as the graph goes.</p></div></div>
+<section class="screen" id="s3" data-pg="L2-3">
+<h2>In Between the Dots</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Nobody wrote down where Bo was at 5 minutes. Can we still find out?</p><p class="hid">Yes. He didn't jump from one dot to the next. He was somewhere in between the whole time. The line shows where.</p><p class="hid">Start at 5 on the clock. Go up until you touch the line. Then go across to the side.</p><p class="hid">You land halfway between 200 and 300. That is 250 metres.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Now find where Bo was at 1 minute. Up to the line, then across.</p><div class="w"></div>
+<p class="say notyet hid">Put the dot on 1 on the clock. Go up until you touch the line. Then look across to the side.</p><p class="say right hid">50 metres. That makes sense: 1 minute is halfway through the first 2 minutes, and 50 is halfway to 100.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a film. You paused it at 4 minutes and at 6 minutes. At 5 minutes the film was still playing. The line is the part between your pauses.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s4" data-lock="game" data-label="the dissolving lab">
-<h2>The Dissolving Lab</h2><div class="job">Choose the water temperature. Add sugar until no more will dissolve. Do all three temperatures.</div><div class="sugarw gw"><div data-draw="jug"></div><div class="temps gbtns"></div><div class="gbtns"><button type="button" class="gwbtn scoop">Add a scoop</button></div><div class="msg"></div><div class="box" data-draw="sug"></div><div class="after hid"><div class="gold">warm water can hold more dissolved sugar</div><p>Each jug held 100 g of water.</p></div></div>
+<section class="screen" id="s4" data-pg="L2-4">
+<h2>When the Line Is Flat</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">From 2 to 4 minutes the line is flat. What was Bo doing?</p><p class="hid">Look at the numbers. At 2 minutes he is at 100 metres. At 3 minutes, still 100. At 4 minutes, still 100.</p><p class="hid">The clock kept going, so the line kept moving to the right.</p><p class="hid">But Bo didn't get any further from home, so the line didn't go up.</p><p class="hid">Right but not up: that makes a flat line. Bo was standing still.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">On Friday Bo forgot his lunch and went back for it. Drag him home and watch the line.</p><div class="w"></div>
+<p class="say notyet hid">Drag Bo back towards his house. Watch if the dot goes up or down.</p><p class="say right hid">The line comes down, because he gets nearer to home. Up means further away, flat means standing still, and down means coming back.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a lift with a clock inside. If the lift waits at floor 3 for a minute, the clock moves but the floor number stays the same.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s5" data-lock="game" data-label="cooling the jug">
-<h2>Cool It Down</h2><div class="job">At 40 °C this jug holds 240 g of sugar. At 20 °C it can hold only 200 g. Cool it and see.</div><div class="coolw gw"><div data-draw="jug2"></div><div class="gbtns"><button type="button" class="gwbtn chill">Cool the jug to 20 °C</button></div><div class="sum hid"><p><b>How many grams came back as solid?</b></p></div><div class="ans"></div><div class="msg"></div><div class="after hid"><div class="gold">when it cools, the extra comes back as solid</div><p>That is because warm water can hold more dissolved sugar. So when it cools, the extra comes back as solid.</p></div></div>
+<section class="screen" id="s5" data-pg="L2-5">
+<h2>Why Is That Part So Steep?</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Look at the two sloping parts. One leans gently. One goes up like a cliff path. Why?</p><p class="hid">Let's compare them fairly. Give both the same time: 2 minutes.</p><p class="hid">When he was walking, 2 minutes took him 100 metres. That is a small step up.</p><p class="hid">When he was running, 2 minutes took him 300 metres. That is a tall step up.</p><p class="hid">More metres in the same time means faster. So a faster part is a steeper part.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Make Bo's next 2 minutes. Choose how many metres he goes, from 0 to 400, and watch the stair grow.</p><div class="w"></div>
+<p class="say notyet hid">Try 50 metres, then 400 metres. Look at how the slope changes.</p><p class="say right hid">A bigger distance in the same 2 minutes makes a taller stair and a steeper line. You can see speed!</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of climbing for one minute. On a gentle hill you end up a little higher. On a steep ladder you end up much higher. Steep means a lot of up in a little time.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s6" data-lock="game" data-label="the light meter">
-<h2>The Light Meter</h2><div class="job">Put each sheet between the light and the picture.</div><div class="lightw gw"><div class="box" data-draw="sheet"></div><div class="sheets gbtns"></div><div class="msg"></div><div class="after hid"><div class="gold">translucent means some light gets through</div><p>Clear lets nearly all through. Translucent means some light gets through, with a blur. Opaque lets none through.</p></div></div>
+<section class="screen" id="s6" data-pg="L2-6">
+<h2>Bo Against Mali</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Mali lives nearer to school, so she starts 200 metres ahead. Her line starts higher.</p><p class="hid">Is Mali faster? Many people say yes, because her line is on top.</p><p class="hid">Let's count what each one really did in 2 minutes.</p><p class="hid">Mali went from 200 to 300. That is 100 metres.</p><p class="hid">Bo went from 0 to 200. That is 200 metres.</p><p class="hid">Bo went further in the same time, so Bo is faster, even though his line is lower.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">On Monday Mali goes from 200 to 250 and Bo goes from 0 to 150, both in 2 minutes. Work out how far each one went, then tap the faster one.</p><div class="w"></div>
+<p class="say notyet hid">Don't look at who is on top. Take the start away from the end for each of them.</p><p class="say right hid">Mali went 50 metres and Bo went 150 metres. Bo is faster. High tells you where someone is. Steep tells you how fast they are going.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of saving money. Your friend starts with 200 baht and you start with 0. Today she saves 10 and you save 50. She has more, but you are saving faster.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s7" data-lock="game" data-label="the raincoats">
-<h2>Two Columns</h2><div class="job">Which raincoat is light AND keeps you dry? Tap it.</div><div class="coatw gw"><table class="rt"><tr><th>Coat</th><th>Keeps you dry?</th><th>Weight</th></tr><tr><td><button type="button" class="rowb" data-ok="0">Coat A</button></td><td>yes</td><td>heavy</td></tr><tr><td><button type="button" class="rowb" data-ok="0">Coat B</button></td><td>no</td><td>light</td></tr><tr><td><button type="button" class="rowb" data-ok="1">Coat C</button></td><td>yes</td><td>light</td></tr><tr><td><button type="button" class="rowb" data-ok="0">Coat D</button></td><td>no</td><td>heavy</td></tr></table><div class="msg"></div><div class="after hid"><div class="gold">check every column</div><p>One good column is not enough.</p></div></div>
+<section class="screen" id="s7" data-pg="L2-7">
+<h2>Where the Line Stops</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">The line stops at 6 minutes. Where is Bo at 20 minutes?</p><p class="hid">Maybe he is in class. Maybe he felt ill and went home. Maybe he is in the playground.</p><p class="hid">If we just make the line longer, it says he is more than 2 kilometres past his school. That's silly!</p><p class="hid">Nobody measured after 6 minutes. So the honest answer is: the graph can't tell us.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Three people talk about Bo's walk. Tap the one who says more than the graph shows. Ann: 'He stood still for 2 minutes.' Ton: 'He goes to school this way every day.' Nat: 'He was at school after 6 minutes.'</p><div class="w"></div>
+<p class="say notyet hid">Put your finger on the graph and look for that person's words. Can you see it on the line?</p><p class="say right hid">Ton. The graph shows one walk on one day. It can't tell us about every day.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a photo of your classroom on Monday. It can't show you who will be there on Friday.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s8" data-lock="game" data-label="the fog">
-<h2>Where the Line Stops</h2><div class="job">This chick was weighed for 6 weeks. Draw what you think happens in the fog, then lift it.</div><div class="fogw gw"><div class="box" data-draw="fog"></div><div class="heights gbtns"></div><div class="gbtns"><button type="button" class="gwbtn lift">Lift the fog</button></div><div class="msg"></div><div class="after hid"><div class="gold">only as far as the graph goes</div><p><b>Keep these:</b> Go up to the line, then across. Steeper means faster. A flat line means no change. Warm water can hold more dissolved sugar. When it cools, the extra comes back as solid. Translucent means some light gets through. Check every column. Only as far as the graph goes.</p></div></div>
+<section class="screen" id="s8" data-pg="L2-8">
+<h2>Tell the Whole Story</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Here is Mali's trip to the shop. You can read all of it now.</p></div>
+<div class="turn"><p class="yt">Put the three story cards in order under the line. Cards: She walks to the shop. She stays in the shop. She runs home.</p><div class="w"></div>
+<p class="say notyet hid">Look at each part of the line. Is it going up, flat or down?</p><p class="say right hid">You turned a line into a story. The way home is the steepest part, so that is where she was fastest. Now try the five quick questions.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Cover the graph with your hand. Move your hand slowly to the right, and say what is happening as each part appears.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s9" data-lock="self" data-label="the check">
-<h2>Check Yourself</h2><p>Five questions. Get them all right to reach the test.</p><div class="selfbox" data-routes='[["s2","walk the line"],["s1","up, then across"]]'></div><details class="stuck"><summary>&#129300; I am stuck</summary><p class="q">Put your finger on the line. Which way is it going?</p><p>Climbing means changing. Flat means no change. Steep means fast.</p></details><p style="text-align:center;font-weight:800;margin-top:16px">Best plan: take the test tomorrow. See what your brain kept!</p>
+<section class="screen" id="s9">
+<h2>Check Yourself</h2>
+<div class="selfbox"></div>
+<p class="best">Best plan: do the next part tomorrow.</p>
 </section>
 
   <div class="nav">
@@ -436,11 +524,12 @@
   "body": "A line on a distance graph goes flat for 3 minutes. What happened?",
   "options": [
    "It moved faster for 3 minutes",
-   "It went back towards the start",
-   "Nothing moved for 3 minutes",
+   "It went back to the start",
+   "It stood still for 3 minutes",
    "It fell for 3 minutes"
   ],
-  "ans": 3
+  "ans": 3,
+  "page": 4
  },
  {
   "n": 2,
@@ -451,40 +540,44 @@
    "The careful runner",
    "The taller runner"
   ],
-  "ans": 1
+  "ans": 1,
+  "page": 5
  },
  {
   "n": 3,
-  "body": "Hot water is full of dissolved sugar. It cools down. What happens to some of the sugar?",
+  "body": "The line on Bo's distance graph comes down. What is Bo doing?",
   "options": [
-   "It turns into gas",
-   "It turns into water",
-   "It dissolves faster",
-   "It comes back as solid"
+   "He is walking more slowly",
+   "He is sitting down",
+   "He is running much faster",
+   "He is coming back to his home"
   ],
-  "ans": 4
+  "ans": 4,
+  "page": 4
  },
  {
   "n": 4,
-  "body": "A sheet lets some light through, but the view is blurred. Which word fits?",
+  "body": "At 4 minutes Mali is at 200 m. At 6 minutes she is at 300 m. She walks steadily. Where is she at 5 minutes?",
   "options": [
-   "Transparent",
-   "Translucent",
-   "Opaque",
-   "Shiny"
+   "At 200 m",
+   "At 250 m",
+   "At 300 m",
+   "At 500 m"
   ],
-  "ans": 2
+  "ans": 2,
+  "page": 3
  },
  {
   "n": 5,
   "body": "A graph shows a kitten's mass for 8 weeks. What does it tell us about week 50?",
   "options": [
    "It weighs the same as before",
-   "It weighs fifty times as much",
+   "It weighs fifty times as much now",
    "Nothing certain about week 50",
    "It has stopped growing by then"
   ],
-  "ans": 3
+  "ans": 3,
+  "page": 7
  }
 ];</script>
 <script src="sci_lesson_engine.js"></script>

@@ -2,11 +2,11 @@
 <html lang="en">
 <!-- ============================================================
      Unit_71_Test_Graphs.html - Unit 71 Test, ASMOPSS unit 3: Graphs and data.
-     Built from BUILD_PLAN_SCI_U71_Graphs.md (v1.0) on the U70 engine.
+     Built from BUILD_PLAN_SCI_U71_Graphs.md (v2.1) on the U70 engine.
      Part 1 = 20 MCQ {A:2, B:6, C:12}, pass 16/20. Part 2 = Q21 written, 2 marks, scored separately.
-     Q10, Q14, Q19 are predict-first (with "Not sure yet"); Q1,2,5,8,10,11,13,15,16 carry figures (pinned SVGs).
+     Q10, Q16, Q19 are predict-first (with "Not sure yet"); Q1,2,5,8,10,11,13,15,16 carry figures (pinned SVGs).
      Pace v2.1: answers he changed himself are left off the quick review; over 6 eligible, the fastest are shown.
-     Results include the warm-up and lesson progress records.
+     Results include the lesson page records (and any first-version records).
      ============================================================ -->
 <head>
 <meta charset="UTF-8">
@@ -146,6 +146,7 @@
   #autosave-line.no{background:#fff0ec;color:#8a2f1a;border-color:#d9573a}
   #rescue-bar{text-align:center;background:#fff0ec;border:2px solid #d9573a;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:700}
   #rescue-bar .btn{margin-top:6px}
+  @media (max-width:480px){#submit-bar{position:static}}
 </style>
 </head>
 <body>
@@ -186,6 +187,7 @@
       <div class="prov" id="prov">
         <div class="row"><span>Did anyone help you with this test?</span><span><label><input type="radio" name="helped" value="yes"> Yes</label><label><input type="radio" name="helped" value="no"> No</label></span></div>
         <div class="row"><span>Did you look at notes or the lessons?</span><span><label><input type="radio" name="notes" value="yes"> Yes</label><label><input type="radio" name="notes" value="no"> No</label></span></div>
+        <div class="row"><span>Have you seen this test before?</span><span><label><input type="radio" name="seen" value="yes"> Yes</label><label><input type="radio" name="seen" value="no"> No</label></span></div>
       </div>
       <button class="btn submit" id="btn-submit" disabled>Answer all 21 to submit</button>
       <button class="btn save" id="btn-save" style="display:none" onclick="saveResults()">&#128190; Save Results for Luikishi</button>
@@ -294,16 +296,17 @@ const Q = [
   "section": "B",
   "tier": "Intermediate",
   "strand": "Phys",
-  "body": "Kan blows a long whistle and a short whistle equally hard. Which one makes the lower note, and why?",
+  "body": "Kan is skating. Look at the dot marked P. What does it tell you?",
   "options": [
-   "The short one, because its air vibrates more quickly",
-   "The long one, because its air vibrates more quickly",
-   "The long one, because its air vibrates more slowly",
-   "The short one, because its air vibrates more slowly"
+   "After 4 minutes she had gone 300 m",
+   "After 3 minutes she had gone 500 m",
+   "After 3 minutes she had gone 400 m",
+   "After 4 minutes she had gone 400 m"
   ],
   "ans": 3,
   "marks": 1,
-  "why": "Long air column, slow vibrations, low note.",
+  "why": "Go straight down from P to 3 minutes. Go straight across from P to 400 m.",
+  "fig": "<svg viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"Line graph of distance skated against time with one dot marked P\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"250\" fill=\"#fff\"/><path d=\"M62 196H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"201\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">0</text><path d=\"M62 160H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"165\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">100</text><path d=\"M62 124H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"129\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">200</text><path d=\"M62 88H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"93\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">300</text><path d=\"M62 52H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"57\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">400</text><path d=\"M62 16H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"21\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">500</text><path d=\"M70 16V196\" stroke=\"#e3e8ed\"/><text x=\"70\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">0</text><path d=\"M149.5 16V196\" stroke=\"#e3e8ed\"/><text x=\"149.5\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">1</text><path d=\"M229 16V196\" stroke=\"#e3e8ed\"/><text x=\"229\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">2</text><path d=\"M308.5 16V196\" stroke=\"#e3e8ed\"/><text x=\"308.5\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">3</text><path d=\"M388 16V196\" stroke=\"#e3e8ed\"/><text x=\"388\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">4</text><polyline fill=\"none\" stroke=\"#0b4f9c\" stroke-width=\"3\" points=\"70,196 149.5,124 229,88 308.5,52 388,16\"/><circle cx=\"70\" cy=\"196\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"149.5\" cy=\"124\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"229\" cy=\"88\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"308.5\" cy=\"52\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"388\" cy=\"16\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"308.5\" cy=\"52\" r=\"8\" fill=\"none\" stroke=\"#b5380f\" stroke-width=\"3\"/><text x=\"292.5\" y=\"42\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b5380f\" font-weight=\"700\">P</text><path d=\"M62 16V196H404\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"233\" y=\"240\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\">Time (minutes)</text><text x=\"16\" y=\"106\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" transform=\"rotate(-90 16 106)\">Distance skated (m)</text></svg>",
   "star": 1
  },
  {
@@ -480,19 +483,17 @@ const Q = [
   "type": "mcq",
   "section": "C",
   "tier": "Applied",
-  "strand": "Chem",
-  "body": "100 g of water at 50 °C can hold 85 g of a crystal. At 10 °C it can hold only 20 g. Fah dissolves 85 g at 50 °C, then lets the water cool to 10 °C. How much turns back into solid?",
+  "strand": "Phys",
+  "body": "A lift goes up from the ground floor, waits with its doors open, then comes back down. Anan draws a graph of its height against time. What does his line do?",
   "options": [
-   "85 g",
-   "20 g",
-   "105 g",
-   "65 g"
+   "It climbs, then falls, then stays flat",
+   "It stays flat, then climbs, then falls",
+   "It falls, then stays flat, then climbs",
+   "It climbs, then stays flat, then falls"
   ],
   "ans": 4,
   "marks": 1,
-  "why": "Only 20 g can stay dissolved at 10 °C. The other 85 − 20 = 65 g comes back as solid.",
-  "predict": true,
-  "predictPrompt": "What will happen to the crystal as the water cools? Type a few words.",
+  "why": "Going up makes the line climb. Waiting keeps the height the same, so the line is flat. Coming down makes it fall.",
   "star": 2
  },
  {
@@ -531,6 +532,8 @@ const Q = [
   "marks": 1,
   "why": "In 6 minutes tap A adds 24 cm and tap B adds only 12 cm. Tank B just had water in it already.",
   "fig": "<svg viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"Line graph of water depth in two tanks against time\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"250\" fill=\"#fff\"/><path d=\"M62 196H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"201\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">0</text><path d=\"M62 170.286H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"175.286\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">4</text><path d=\"M62 144.571H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"149.571\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">8</text><path d=\"M62 118.857H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"123.857\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">12</text><path d=\"M62 93.1429H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"98.1429\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">16</text><path d=\"M62 67.4286H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"72.4286\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">20</text><path d=\"M62 41.7143H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"46.7143\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">24</text><path d=\"M62 16H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"21\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">28</text><path d=\"M70 16V196\" stroke=\"#e3e8ed\"/><text x=\"70\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">0</text><path d=\"M176 16V196\" stroke=\"#e3e8ed\"/><text x=\"176\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">2</text><path d=\"M282 16V196\" stroke=\"#e3e8ed\"/><text x=\"282\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">4</text><path d=\"M388 16V196\" stroke=\"#e3e8ed\"/><text x=\"388\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">6</text><polyline fill=\"none\" stroke=\"#0b4f9c\" stroke-width=\"3\" points=\"70,196 176,144.571 282,93.1429 388,41.7143\"/><circle cx=\"70\" cy=\"196\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"176\" cy=\"144.571\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"282\" cy=\"93.1429\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"388\" cy=\"41.7143\" r=\"4.5\" fill=\"#0b4f9c\"/><text x=\"202\" y=\"158.571\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0b4f9c\" font-weight=\"700\">tap A</text><polyline fill=\"none\" stroke=\"#b5380f\" stroke-width=\"3\" stroke-dasharray=\"8 5\" points=\"70,118.857 176,93.1429 282,67.4286 388,41.7143\"/><circle cx=\"70\" cy=\"118.857\" r=\"4.5\" fill=\"#b5380f\"/><circle cx=\"176\" cy=\"93.1429\" r=\"4.5\" fill=\"#b5380f\"/><circle cx=\"282\" cy=\"67.4286\" r=\"4.5\" fill=\"#b5380f\"/><circle cx=\"388\" cy=\"41.7143\" r=\"4.5\" fill=\"#b5380f\"/><text x=\"162\" y=\"81.1429\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b5380f\" font-weight=\"700\">tap B</text><path d=\"M62 16V196H404\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"233\" y=\"240\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\">Time (minutes)</text><text x=\"16\" y=\"106\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" transform=\"rotate(-90 16 106)\">Depth of water (cm)</text></svg>",
+  "predict": true,
+  "predictPrompt": "How much water did each tap add? Type a few words.",
   "star": 2
  },
  {
@@ -575,18 +578,19 @@ const Q = [
   "section": "C",
   "tier": "Applied",
   "strand": "Phys",
-  "body": "Anan stands 100 metres from a man hammering a post. Mek stands 400 metres away. They both watch the same hammer blow. What is different for Mek?",
+  "body": "Fah and Pun both go from school to the library, 500 metres away. Which sentence matches the graph?",
   "options": [
-   "He sees it and hears it together with Anan",
-   "He hears it later, but sees it together with Anan",
-   "He sees it later, and he also hears it later",
-   "He sees it later, but hears it together with Anan"
+   "Fah left later but got there first",
+   "Pun left later but got there first",
+   "Fah left first and got there first",
+   "Pun left first and got there first"
   ],
   "ans": 2,
   "marks": 1,
-  "why": "Light covers 400 metres almost at once, so both see it together. Sound is much slower, so Mek hears it later.",
+  "why": "Fah's line starts at 0 minutes and Pun's starts at 4. Pun reaches 500 m at 8 minutes, and Fah reaches it at 10.",
+  "fig": "<svg viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"Line graph of two walks from school to the library\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"250\" fill=\"#fff\"/><path d=\"M62 196H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"201\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">0</text><path d=\"M62 160H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"165\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">100</text><path d=\"M62 124H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"129\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">200</text><path d=\"M62 88H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"93\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">300</text><path d=\"M62 52H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"57\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">400</text><path d=\"M62 16H404\" stroke=\"#ccd3da\"/><text x=\"55\" y=\"21\" text-anchor=\"end\" font-size=\"14\" fill=\"#111\">500</text><path d=\"M70 16V196\" stroke=\"#e3e8ed\"/><text x=\"70\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">0</text><path d=\"M133.6 16V196\" stroke=\"#e3e8ed\"/><text x=\"133.6\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">2</text><path d=\"M197.2 16V196\" stroke=\"#e3e8ed\"/><text x=\"197.2\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">4</text><path d=\"M260.8 16V196\" stroke=\"#e3e8ed\"/><text x=\"260.8\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">6</text><path d=\"M324.4 16V196\" stroke=\"#e3e8ed\"/><text x=\"324.4\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">8</text><path d=\"M388 16V196\" stroke=\"#e3e8ed\"/><text x=\"388\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#111\">10</text><polyline fill=\"none\" stroke=\"#0b4f9c\" stroke-width=\"3\" points=\"70,196 388,16\"/><circle cx=\"70\" cy=\"196\" r=\"4.5\" fill=\"#0b4f9c\"/><circle cx=\"388\" cy=\"16\" r=\"4.5\" fill=\"#0b4f9c\"/><text x=\"207\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0b4f9c\" font-weight=\"700\">Fah</text><polyline fill=\"none\" stroke=\"#b5380f\" stroke-width=\"3\" stroke-dasharray=\"8 5\" points=\"197.2,196 324.4,16\"/><circle cx=\"197.2\" cy=\"196\" r=\"4.5\" fill=\"#b5380f\"/><circle cx=\"324.4\" cy=\"16\" r=\"4.5\" fill=\"#b5380f\"/><text x=\"253\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b5380f\" font-weight=\"700\">Pun</text><path d=\"M62 16V196H404\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"233\" y=\"240\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\">Time (minutes)</text><text x=\"16\" y=\"106\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" transform=\"rotate(-90 16 106)\">Distance from school (m)</text></svg>",
   "predict": true,
-  "predictPrompt": "Who sees the hammer hit first? Who hears it first? Type a few words.",
+  "predictPrompt": "Who left first? Who got there first? Type a few words.",
   "star": 2
  },
  {
@@ -661,7 +665,7 @@ const secsPrev = {};          // seconds since his previous answer click (or sin
 const predictions = {};       // { qn: text he typed }
 const openedAt = new Date(nowMs());
 let lastClick = nowMs();
-function prov(){ const g=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}; return {helped:g('helped'), usedNotes:g('notes')}; }
+function prov(){ const g=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}; return {helped:g('helped'), usedNotes:g('notes'), seenBefore:g('seen')}; }
 document.querySelectorAll('#prov input').forEach(e=>e.addEventListener('change',()=>updateProgress()));
 let submitted = false, reviewing = false;
 let resultsSaved = false;
@@ -744,19 +748,19 @@ function updateProgress(){
   document.getElementById('progress-label').textContent = `${n} / ${TOTAL_ITEMS} answered`;
   document.getElementById('progress-fill').style.width = (n/TOTAL_ITEMS*100) + '%';
   const btn = document.getElementById('btn-submit');
-  const pv = prov(), pvDone = pv.helped && pv.usedNotes;
+  const pv = prov(), pvDone = pv.helped && pv.usedNotes && pv.seenBefore;
   if (n === TOTAL_ITEMS && pvDone){
     btn.disabled = false;
     btn.textContent = 'Submit, ' + Math.round((nowMs()-openedAt.getTime())/6000)/10 + ' min so far';
     btn.onclick = askConfirmSubmit;
   } else {
     btn.disabled = true;
-    btn.textContent = n < TOTAL_ITEMS ? `Answer all ${TOTAL_ITEMS} to submit (${TOTAL_ITEMS-n} left)` : 'Answer the two questions above to submit';
+    btn.textContent = n < TOTAL_ITEMS ? `Answer all ${TOTAL_ITEMS} to submit (${TOTAL_ITEMS-n} left)` : 'Answer the three questions above to submit';
   }
 }
 
 function askConfirmSubmit(){
-  if (!allAnswered() || !(prov().helped && prov().usedNotes)) return;
+  if (!allAnswered() || !(prov().helped && prov().usedNotes && prov().seenBefore)) return;
   document.getElementById('confirm-overlay').classList.add('show');
 }
 function closeConfirm(){ document.getElementById('confirm-overlay').classList.remove('show'); }
@@ -856,7 +860,7 @@ function selfMarkChanged(){
   autoSave();
 }
 /* ---------- auto-save (from U67) ---------- */
-const LAST_KEY = 'sciU071LastFinish', SAVED_KEY = 'sciU071LastFinishSaved';
+const LAST_KEY = 'sciU071v2LastFinish', SAVED_KEY = 'sciU071v2LastFinishSaved';
 let browserCopy = false;
 function setSaveLine(){
   const el = document.getElementById('autosave-line'); if (!el) return; el.style.display = 'block';
@@ -989,9 +993,11 @@ function doSubmit(){
     student: "Prem",
     unit: UNIT_NUM,
     paceVersion: '2.1',
-    warmUp: (() => { try { return JSON.parse(localStorage.getItem('sciU071Warm') || 'null'); } catch(e){ return null; } })(),
+    testVersion: '2.1',
+    retest: prov().seenBefore === 'yes',
     kind: 'unit 71 (ASMOPSS unit 3: graphs and data)',
-    lessons: { L1: readRec('sciU071L1'), L2: readRec('sciU071L2') },
+    lessons: { L1: readRec('sciU071v2L1'), L2: readRec('sciU071v2L2') },
+    lessonsV1: (() => { const v = { warmUp: readRec('sciU071Warm'), L1: readRec('sciU071L1'), L2: readRec('sciU071L2') }; return (v.warmUp || v.L1 || v.L2) ? v : null; })(),
     title: MILESTONE_TITLE,
     dateTaken: new Date().toISOString().slice(0,10),
     openedAt: openedAt.toISOString(),

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 1 — Change and Measure (Unit 71)</title>
+<title>Lesson 1 — Bo's Juice Stand (Unit 71)</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 
@@ -390,37 +390,125 @@
   table.rt .colb,table.rt .rowb{margin:0;padding:6px 4px;width:100%;font-size:.86rem}
   table.rt tr.on td{background:#ffe3c2}table.rt td.cov{background:#2a3650;color:#e8790a}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:800;text-align:center}
+
+  /* v2: one story per lesson */
+  .pic svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;touch-action:manipulation}
+  .pic{border:1.5px solid #cfd6e4;border-radius:12px;background:#fff;padding:4px;margin:4px 0 10px}
+  .thoughts p{margin:6px 0;padding:8px 11px;border-radius:12px;background:#e9edf5;font-size:1.02rem;line-height:1.45}
+  .thoughts p.now{background:#fff1e2;box-shadow:inset 4px 0 0 #e8790a}
+  .thoughts p.hid,.hid{display:none!important}
+  .trow2{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+  .lnk,.tbtn,.awbtn,.kb{border:2px solid #2b3f66;background:#2b3f66;color:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}
+  .lnk{background:#17243f;border-color:#17243f;font-size:.85rem;text-decoration:underline}
+  .tbtn:disabled{background:#5b6680;border-color:#5b6680;color:#fff}
+  .turn{border:2.5px solid #e8790a;border-radius:12px;padding:10px;margin:12px 0}
+  .turn>p.yt{margin:0 0 8px;font-weight:800}
+  .finger{margin:6px 0;font-size:.9rem;color:#2a3650;text-align:center}
+  .say{margin:8px 0 0;padding:9px 11px;border-radius:10px;font-weight:700}
+  .say.right{background:#e6f4ea;color:#14532d}.say.notyet{background:#fff1e2;color:#7a3300}
+  .aw{margin:8px 0;padding:10px 12px;border-radius:12px;background:#eef1f7;border:1.5px dashed #2b3f66}
+  .awbtn{display:block;margin:8px auto 0}
+  .kbs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+  .kb.sel{outline:4px solid #e8790a;outline-offset:1px}
+  .kb.good{background:#1d5c14;border-color:#1d5c14}.kb.bad{background:#8e1f1f;border-color:#8e1f1f}
+  .kb.used{opacity:.45}
+  .dz{display:inline-block;min-width:96px;min-height:40px;border:2px dashed #2b3f66;background:#fff;color:#17243f;border-radius:10px;padding:8px;font:inherit;font-weight:800;cursor:pointer;margin:3px;vertical-align:middle}
+  .dz.glow{box-shadow:0 0 0 4px #ffcf99;border-color:#e8790a}
+  .dz.done{border-style:solid;background:#e6f4ea;border-color:#1d5c14}
+  .pairline{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:4px 0;font-weight:700;flex-wrap:wrap}
+  .lit{animation:none}
+  .drag-ghost{position:fixed;pointer-events:none;z-index:99;opacity:.9}
+  .sq{border:1.5px dashed #2b3f66;border-radius:12px;padding:10px;margin:10px 0}
+  .best{text-align:center;font-weight:800;margin-top:14px}
 </style>
 </head>
 <body data-page="l1" data-next-href="Graphs_Lesson_ReadTheLine.html" data-last-label="Start Lesson 2 &rarr;">
 <div class="wrap">
-  <div class="topbar"><b>&#128640; Lesson 1 &middot; Change and Measure</b><span class="pill">Unit 71</span></div>
-<section class="screen active" id="s1" data-lock="game" data-label="the rocket">
-<h2>Launch the Rocket</h2><div class="job">Scientists, cooks and coaches all ask: if I change this, what happens to that? A graph answers it.</div><div class="rocketw gw"><div class="box" data-draw="track"></div><div class="pumps gbtns"></div><div class="gbtns"><button type="button" class="gwbtn launch">&#128640; Launch</button></div><p class="need">Try three different pumps.</p><div class="msg"></div><div class="after hid"><div class="gold">You picked the pumps. The rocket gave the distance.</div></div></div>
+  <div class="topbar"><b>&#127818; Lesson 1 &middot; Bo's Juice Stand</b><span class="pill">Unit 71</span></div>
+<section class="screen active" id="s1" data-pg="L1-1">
+<h2>Bo's Juice Stand</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Bo wants to sell orange juice.</p><p class="hid">He needs to know one thing. How much juice will his oranges give?</p><p class="hid">He can't guess. So he tries it.</p><p class="hid">He squeezes 2 oranges. He looks at the jug. It says 100 ml.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Your turn. Give Bo 4 oranges, then 6 oranges. Read the jug each time.</p><div class="w"></div>
+<p class="say notyet hid">Tap an orange to put it in the squeezer. Then look at the jug.</p><p class="say right hid">4 oranges gave 200 ml. 6 oranges gave 300 ml. Bo has done an experiment! He did one thing, and then he looked to see what happened.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a light and its button. You press the button. Then you look to see what the light does. Bo does the same: he does something, then he looks.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s2" data-lock="game" data-label="the rocket graph">
-<h2>The Graph Draws Itself</h2><div class="job">Each launch drops one dot. You put both numbers on the graph.</div><div class="dotw gw"><div class="box" data-draw="dots"></div><p class="ask"></p><div class="nums gbtns"></div><div class="msg"></div><div class="after hid"><div class="fact">what you choose goes along the bottom</div><div class="fact">what you measure goes up the side</div></div></div>
+<section class="screen" id="s2" data-pg="L1-2">
+<h2>Two Numbers, Two Jobs</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Look at Bo's notebook. It has two numbers: 4 oranges and 200 ml.</p><p class="hid">Who decided on 4 oranges? Bo did. He could have picked 5 or 10.</p><p class="hid">Who decided on 200 ml? Nobody did. Bo had to squeeze first and then look.</p><p class="hid">So here is a question that always works: could I write this number down before I start?</p><p class="hid">If yes, it is the thing you change. If no, it is the thing you measure.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Bo wants to try 8 oranges next. Tap the number he can write down now, before he squeezes. The page shows: 8 oranges, and ? ml.</p><div class="w"></div>
+<p class="say notyet hid">Try the question again: could Bo write that number before he squeezes? The jug is still empty.</p><p class="say right hid">Yes, 8 oranges. He can write that today. The juice has to wait until he has squeezed them. So oranges are what he changes, and juice is what he measures.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a basketball match. Before it starts, you can write down how many players you will use. You can't write down the final score. The players are what you choose. The score is what you find out.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s3" data-lock="game" data-label="the two slots">
-<h2>I Choose, I Find</h2><div class="job">Two slots hold every experiment. Fill them for the rocket.</div><div class="slotsw gw"><div class="tiles gbtns"></div><div class="two"><div>I choose<br><button type="button" class="slot" data-s="choose">tap here</button></div><div>I find<br><button type="button" class="slot" data-s="find">tap here</button></div></div><div class="msg"></div><div class="after hid"><p>Scientists call the thing you choose the <b>variable</b> you changed on purpose.</p><p class="rulebar">what you choose goes along the bottom</p><p class="rulebar">what you measure goes up the side</p></div></div>
+<section class="screen" id="s3" data-pg="L1-3">
+<h2>Try It on Three Tests</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Let's use the question on a new test. Mali gives her plant 50 ml of water a day. After two weeks she measures its height.</p><p class="hid">Could she write '50 ml' before she starts? Yes. So the water is what she changes.</p><p class="hid">Could she write the height before she starts? No. The plant has to grow first. So the height is what she measures.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Now you do two. Drag 'change' and 'measure' onto the right parts. Test 2: hours of sleep, and words remembered. Test 3: height of the drop, and depth of the dent.</p><div class="w"></div>
+<p class="say notyet hid">Put your finger on that part and ask: could I write this number down before I start?</p><p class="say right hid">Right. You can plan the sleep and the drop. You have to wait for the words and the dent.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Make it a story with 'I will' and 'I wonder'. I will drop the ball from 50 cm. I wonder how deep the dent will be. 'I will' goes with change. 'I wonder' goes with measure.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s4" data-lock="game" data-label="the porridge">
-<h2>What About Time?</h2><div class="job">A bowl of hot porridge is cooling. Tap when you want to look at the thermometer.</div><div class="porridgew gw"><div class="box" data-draw="cool"></div><div class="times gbtns"></div><p class="need">Look at four different times.</p><div class="msg"></div><div class="after hid"><div class="gold">you choose when to look</div><p>You picked the minute. You could not pick the reading. So time goes along the bottom, because you choose when to look.</p></div></div>
+<section class="screen" id="s4" data-pg="L1-4">
+<h2>Bo Draws a Graph</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Bo wants to show his numbers in a picture. That picture is a graph.</p><p class="hid">Scientists all over the world agreed on one rule, so that everyone can read each other's graphs.</p><p class="hid">What you change goes along the bottom. What you measure goes up the side.</p><p class="hid">Bo changed the oranges, so the oranges go along the bottom.</p><p class="hid">He measured the juice, so the juice goes up the side, just like juice rising in a jug.</p><p class="hid">Now the first dot. Walk along the bottom to 2 oranges. Climb up until you are level with 100 ml. Put a dot there.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Your turn. Put in the dots for 4 oranges and 6 oranges. Walk along first, then climb.</p><div class="w"></div>
+<p class="say notyet hid">Start at the corner. First walk along to the oranges. Then climb up to the juice.</p><p class="say right hid">Each dot tells a little story: 'with 4 oranges, I got 200 ml'. One dot holds both numbers.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of finding a friend's flat. First you walk along the street to the right building. Then you go up to the right floor. Along first, then up.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s5" data-lock="game" data-label="the question tiles">
-<h2>Finish the Question</h2><div class="job">A stranger drew this graph and forgot the title. Read the axes before the line.</div><div class="askw gw"><div class="box" data-draw="stranger"></div><div class="tiles gbtns"></div><p style="text-align:center;font-weight:800">Does <button type="button" class="slot">___</button> change <button type="button" class="slot">___</button>?</p><div class="msg"></div><div class="after hid"><div class="fact">read the axes before the line</div><p>The bottom axis shows what was chosen. The side axis shows what was found.</p></div></div>
+<section class="screen" id="s5" data-pg="L1-5">
+<h2>What If the Test Uses Time?</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Bo's tea is too hot to drink. He wants to know how quickly it cools.</p><p class="hid">Before he starts, he writes a plan: look at 0, 5, 10 and 15 minutes.</p><p class="hid">Look! He wrote the minutes before he started. So time passes our test. Time is his 'change'.</p><p class="hid">Could he write the temperatures before he started? No. He has to wait and look.</p><p class="hid">That is why time goes along the bottom here, and temperature goes up the side.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Move the clock to each time in Bo's plan. Watch the empty row fill in. Then drag 'minutes' and 'temperature' to the two axes.</p><div class="w"></div>
+<p class="say notyet hid">Look at the notebook. Which row was already full before Bo started?</p><p class="say right hid">Bo chose when to look. He didn't choose what he saw. So the minutes go along the bottom.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of taking a photo of yourself on every birthday. You choose the day of the photo. You don't choose how tall you are in it.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s6" data-lock="game" data-label="the three dials">
-<h2>Keep the Rest the Same</h2><div class="job">Now the rocket has three dials. Launch, move some dials, and launch again.</div><div class="dialsw gw"><div class="box" data-draw="track2"></div><div class="item"><p>Pumps</p><div data-dial="pumps"></div></div><div class="item"><p>Balloon size</p><div data-dial="size"></div></div><div class="item"><p>String slope</p><div data-dial="slope"></div></div><div class="gbtns"><button type="button" class="gwbtn launch">&#128640; Launch</button></div><div class="msg"></div><div class="after hid"><div class="gold">if two things change, you cannot tell which one did it</div><div class="fact">change one thing and keep the rest the same</div></div></div>
+<section class="screen" id="s6" data-pg="L1-6">
+<h2>Read a Graph Backwards</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Mali found a graph on the floor. It has no title. What was the test about?</p><p class="hid">She doesn't look at the line yet. She reads the words on the two axes.</p><p class="hid">The bottom says 'Height of the drop'. The bottom is what they changed.</p><p class="hid">The side says 'Depth of the dent'. The side is what they measured.</p><p class="hid">So the test asked: does the height of the drop change the depth of the dent?</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Here is another lost graph. Bottom: 'Amount of sun (hours)'. Side: 'Height of the plant'. Build its question: Does ___ change ___?</p><div class="w"></div>
+<p class="say notyet hid">Read your question aloud. 'Does the height of the plant change the amount of sun?' Can a plant make the sun shine for longer? Start with the bottom axis.</p><p class="say right hid">Does the amount of sun change the height of the plant? You found the question just from the two axes.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a question and its answer. The bottom axis is what they tried. The side axis is what happened. Say it like this: they tried different ___, and they looked at ___.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s7" data-lock="game" data-label="the rocket table">
-<h2>Pick the Pair</h2><div class="job">Six rockets have already flown. Find two that make a fair test.</div><div class="pairw gw"><p class="ask"></p><div class="tbl"></div><div class="msg"></div><div class="after hid"><div class="gold">change one thing and keep the rest the same</div><p>Cover, then match. If two things change, you cannot tell which one did it.</p></div></div>
+<section class="screen" id="s7" data-pg="L1-7">
+<h2>Bo and Mali Argue</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Bo and Mali both squeeze 4 oranges. Bo gets 300 ml. Mali gets only 200 ml.</p><p class="hid">Bo says, 'It's because my oranges are big!'</p><p class="hid">Mali says, 'No! It's because you squeezed by hand!'</p><p class="hid">Who is right? Look at what was different. The size was different, and the way of squeezing was different too.</p><p class="hid">Either one could be the reason. So nobody can tell. That is what an unfair test means.</p><p class="hid">It doesn't mean Bo is wrong. It means we don't know yet.</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Help them make a fair test to find out if size matters. You have two jugs. Set the oranges and the squeezing for each one, then squeeze.</p><div class="w"></div>
+<p class="say notyet hid">Two things are still different, so they will argue again. Keep the size different and make the squeezing the same.</p><p class="say right hid">Big and small oranges, both squeezed the same way. Now only the size is different, so only the size can be the reason. That is what makes a test fair.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Think of a race where one runner has better shoes and also starts nearer the finish. He wins. Was it the shoes or the start? You can't tell. Give both the same start, and then the race tells you about the shoes.</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s8" data-lock="game" data-label="the two tests">
-<h2>Unfair Is Not "No"</h2><div class="job">Read each test. Pick the tile that is true.</div><div class="unfairw gw"><div class="item"><p>Glider A has long wings and was thrown hard. Glider B has short wings and was thrown softly. A flew further.</p><div class="tiles"></div><div class="ifb"></div></div><div class="item"><p>Kite A had a long tail on a windy day. Kite B had no tail on a calm day. A stayed up longer.</p><div class="tiles"></div><div class="ifb"></div></div><div class="after hid"><p class="rulebar">if two things change, you cannot tell which one did it</p><p><b>Keep these:</b> What you choose goes along the bottom. What you measure goes up the side. You choose when to look. Change one thing and keep the rest the same. Read the axes before the line.</p></div></div>
+<section class="screen" id="s8" data-pg="L1-8">
+<h2>Tell Bo What You Know</h2>
+<div class="pic"></div>
+<div class="thoughts"><p class="now">Bo is writing three notes so that he won't forget.</p><p class="hid">He does the first one. 'If I can write the number down before I start, it is the thing I change.'</p><p class="hid">Two notes still need an ending. Can you help him?</p></div><div class="trow2"><button type="button" class="tbtn">Next thought</button><button type="button" class="lnk">Show all</button></div>
+<div class="turn"><p class="yt">Tap an ending, then tap the note it belongs to. Note 2: On a graph, the thing I measure ... Note 3: If two things are different, ... Endings: goes up the side. / I can't tell which one was the reason.</p><div class="w"></div>
+<p class="say notyet hid">Read the whole note with that ending. Does it make sense?</p><p class="say right hid">Bo says thank you! Now try the five quick questions.</p></div>
+<button type="button" class="awbtn">Show me another way</button>
+<p class="aw hid">Go back to the juice stand picture. Which number did Bo pick? Which number did the jug show?</p>
+<button type="button" class="kb backq hid" style="display:block;margin:8px auto">Back to the question</button>
 </section>
-<section class="screen" id="s9" data-lock="self" data-label="the check">
-<h2>Check Yourself</h2><p>Five questions. Get them all right to move on.</p><div class="selfbox" data-routes='[["s5","the question tiles"],["s1","the rocket"]]'></div><details class="stuck"><summary>&#129300; I am stuck</summary><p class="q">Which number did <b>you</b> pick?</p><p>That one goes along the bottom. The number that came back goes up the side. In a fair pair, only the thing you are testing is different.</p></details>
+<section class="screen" id="s9">
+<h2>Check Yourself</h2>
+<div class="selfbox"></div>
+<p class="best">Best plan: do the next part tomorrow.</p>
 </section>
 
   <div class="nav">
@@ -440,7 +528,8 @@
    "The room size",
    "The heater colour"
   ],
-  "ans": 2
+  "ans": 2,
+  "page": 2
  },
  {
   "n": 2,
@@ -451,7 +540,8 @@
    "The heater colour",
    "The room temperature"
   ],
-  "ans": 4
+  "ans": 4,
+  "page": 4
  },
  {
   "n": 3,
@@ -462,7 +552,8 @@
    "It is the longer word",
    "It is the bigger number"
   ],
-  "ans": 1
+  "ans": 1,
+  "page": 5
  },
  {
   "n": 4,
@@ -473,7 +564,8 @@
    "Same size, different mass, same height",
    "Same size, different mass, different height"
   ],
-  "ans": 3
+  "ans": 3,
+  "page": 7
  },
  {
   "n": 5,
@@ -484,7 +576,8 @@
    "The sun helped, not the water",
    "Neither the water nor sun helped"
   ],
-  "ans": 2
+  "ans": 2,
+  "page": 7
  }
 ];</script>
 <script src="sci_lesson_engine.js"></script>

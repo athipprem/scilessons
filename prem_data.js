@@ -13,7 +13,7 @@ var PREM_DATA = {
   goal:           'GOLD medal - ASMOPSS 2027 Science (2026 OFFICIAL result: BRONZE medal, 60/100, T-score 62.43, 87.85th percentile, national rank 404/3,722 - announced 16 Sep 2026)',
   goalShort:      'Gold',
 
-    currentUnit: { n:71, topic:'Physics: ASMOPSS unit 3: Graphs and data', status:'&#127381; Built and ready (24 Dec 2026), from `BUILD_PLAN_SCI_U71_Graphs.md` v1.0: a 2-card warm-up, two lessons (change and measure; read the line), then a 20-question test (pass 16) plus one written question scored on its own. Deciding item: Q10 (which question a graph was testing). Prem: warm-up and lessons first, then the test.' },
+    currentUnit: { n:71, topic:'Physics: ASMOPSS unit 3: Graphs and data', status:'&#127381; Rebuilt and ready (28 Dec 2026), from `BUILD_PLAN_SCI_U71_Graphs.md` v2.1: Lesson 1 Bo\'s Juice Stand, Lesson 2 Bo Walks to School, then a 20-question test (pass 16) plus one written question scored on its own. No warm-up. Deciding item: Q10 (which question a graph was testing). Best on three days: Lesson 1, Lesson 2, test.' },
 
   lastUnit: {
     n:70, score:16, outOf:20, pct:80, passBar:16, delta:-1, prevScore:17, passed:true, minutesSpent:8.7, minutesUnit:70, minutesNote:'one sitting', firstPassScore:14,
