@@ -5,7 +5,7 @@
 */
 var PREM_DATA = {
   // Meta
-  updated:        '24 Dec 2026',
+  updated:        '29 Dec 2026',
   coachStartDate: '2026-06-28',
   asmopssDate:    '2026-08-09',
   coach:          'Luikishi',
@@ -13,15 +13,15 @@ var PREM_DATA = {
   goal:           'GOLD medal - ASMOPSS 2027 Science (2026 OFFICIAL result: BRONZE medal, 60/100, T-score 62.43, 87.85th percentile, national rank 404/3,722 - announced 16 Sep 2026)',
   goalShort:      'Gold',
 
-    currentUnit: { n:71, topic:'Physics: ASMOPSS unit 3: Graphs and data', status:'&#127381; Rebuilt and ready (28 Dec 2026), from `BUILD_PLAN_SCI_U71_Graphs.md` v2.1: Lesson 1 Bo\'s Juice Stand, Lesson 2 Bo Walks to School, then a 20-question test (pass 16) plus one written question scored on its own. No warm-up. Deciding item: Q10 (which question a graph was testing). Best on three days: Lesson 1, Lesson 2, test.' },
+    currentUnit: { n:72, topic:'Physics: ASMOPSS unit 4: Light', status:'&#127381; Ready (29 Dec 2026), from `BUILD_PLAN_SCI_U72_Light.md`, in the classic lesson style: Lesson 1 When Light Hits Things, Lesson 2 Shadows and a Race, then a 20-question test (pass 16) plus one written question scored on its own. No warm-up. Deciding item: Q10. Best on three days: Lesson 1, Lesson 2, test.' },
 
   lastUnit: {
-    n:70, score:16, outOf:20, pct:80, passBar:16, delta:-1, prevScore:17, passed:true, minutesSpent:8.7, minutesUnit:70, minutesNote:'one sitting', firstPassScore:14,
-    patternLabel: 'Unit 70 result - sound and pitch (ASMOPSS unit 2)',
-    patternInsight: '<strong>16/20 (80%), PASS</strong> (exactly on the bar), written Q21 0/2 (provisional). Section A 2/2, B 5/6, C 9/12. Sat Thu 24 Dec, straight after the lessons, alone, no notes (self-reported). First clicks 14 right.',
-    analysisLabel: 'Misses: Q5, Q9, Q14, Q16',
-    analysisInsight: '<strong>Facts only:</strong> Q5 lowest panpipe note (chose the shortest tube), Q9 string pressed halfway (chose quieter, same note), Q14 smoke and horn (chose sees later and hears later), Q16 fair test (changed from the right answer). Full record: `Memory Backup\\TEST_RECORD_SCI_U070.md`.',
-    qSummary: '<strong>16 / 20 - PASS.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_U070.md`.',
+    n:71, score:16, outOf:20, pct:80, passBar:16, delta:0, prevScore:16, passed:true, minutesSpent:12.9, minutesUnit:71, minutesNote:'one sitting', firstPassScore:14,
+    patternLabel: 'Unit 71 result - graphs and data (ASMOPSS unit 3)',
+    patternInsight: '<strong>16/20 (80%), PASS</strong> (exactly on the bar), written Q21 1/2 (provisional). Section A 2/2, B 6/6, C 8/12. Sat Tue 29 Dec, straight after the lessons, alone, no notes (self-reported). First clicks 14 right.',
+    analysisLabel: 'Misses: Q9, Q13, Q14, Q17',
+    analysisInsight: '<strong>Facts only:</strong> Q9 why time goes along the bottom, Q13 sugar and salt dissolving graph, Q14 shape of the lift line, Q17 bean plant on day 100 (chose 200 cm). Deciding Q10 correct. Full record: `Memory Backup\\TEST_RECORD_SCI_U071.md`.',
+    qSummary: '<strong>16 / 20 - PASS.</strong> Full record: `Memory Backup\\TEST_RECORD_SCI_U071.md`.',
     qBreakdown: []
   },
 
@@ -118,11 +118,24 @@ var PREM_DATA = {
     { unit:'AD1', topic:'ASMOPSS Diagnostic 1 - practice paper, no pass mark', score:33, outOf:40, marks:78.75, marksOutOf:100, pct:79, passBar:0, firstPassMarks:53.75, minutes:13.6, date:'2026-12-06' },
     { unit:69, topic:'Physics: ASMOPSS unit 1 - Magnets and compasses', score:17, outOf:20, pct:85, passBar:16, date:'2026-12-23', firstPassScore:16, minutesSpent:10.6, part2:'Q21 2/2 (marker, provisional; scored separately)' },
     { unit:70, topic:'Physics: ASMOPSS unit 2 - Sound and pitch', score:16, outOf:20, pct:80, passBar:16, date:'2026-12-24', firstPassScore:14, minutesSpent:8.7, part2:'Q21 0/2 (marker, provisional; scored separately)' },
+    { unit:71, topic:'Physics: ASMOPSS unit 3 - Graphs and data', score:16, outOf:20, pct:80, passBar:16, date:'2026-12-29', firstPassScore:14, minutesSpent:12.9, part2:'Q21 1/2 (marker, provisional)' },
   ],
   baseline: { label:'2025 G4 paper', score:28, outOf:40, marks:72.5, marksOutOf:100, pct:72.5,
               g3:{ label:'2025 G3 (official)', marks:55.5, marksOutOf:100, pct:55.5, percentile:88.66 } },
 
   unitLog: [
+    {
+      n: 71, badge: 'linear-gradient(135deg,#2b3f66,#8a1c1c)',
+      title: 'Physics: ASMOPSS unit 3 &mdash; Graphs and data',
+      tags: [
+        { t:'&#9989; 16/20 (80%) PASS', s:'background:#e6f4ea;color:#1b6e2e;font-weight:700' },
+        { t:'First click 14/20', c:'tgreen' },
+        { t:'12.9 minutes', c:'torange' },
+        { t:'Self-reported: no help, no notes', c:'tblue' }
+      ],
+      note: 'Built from `BUILD_PLAN_SCI_U71_Graphs.md` v2.1. <strong>Taken Tue 29 Dec 2026: 16/20 (80%), PASS</strong>, written Q21 1/2 (provisional). Missed Q9, Q13, Q14, Q17. Record: `Memory Backup\\TEST_RECORD_SCI_U071.md`.',
+      status: 'done'
+    },
     {
       n: 70, badge: 'linear-gradient(135deg,#43185a,#8a1c1c)',
       title: 'Physics: ASMOPSS unit 2 &mdash; Sound and pitch',

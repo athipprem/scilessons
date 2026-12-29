@@ -1,0 +1,960 @@
+{
+  "student": "Prem",
+  "unit": 71,
+  "paceVersion": "2.1",
+  "testVersion": "2.1",
+  "retest": false,
+  "kind": "unit 71 (ASMOPSS unit 3: graphs and data)",
+  "lessons": {
+    "L1": {
+      "startedAt": "2026-12-29T07:57:18.472Z",
+      "finishedAt": null,
+      "pages": {
+        "1": {
+          "seconds": 49,
+          "thoughtsOpened": 4,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 2,
+          "wrong": [
+            "6 oranges, wanted 4",
+            "0 oranges, wanted 4"
+          ]
+        },
+        "2": {
+          "seconds": 13,
+          "thoughtsOpened": 5,
+          "showAll": false,
+          "anotherWay": true,
+          "tries": 1,
+          "wrong": []
+        },
+        "3": {
+          "seconds": 30,
+          "thoughtsOpened": 3,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 0,
+          "wrong": []
+        },
+        "4": {
+          "seconds": 13,
+          "thoughtsOpened": 6,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 0,
+          "wrong": []
+        },
+        "5": {
+          "seconds": 20,
+          "thoughtsOpened": 5,
+          "showAll": true,
+          "anotherWay": false,
+          "tries": 3,
+          "wrong": [
+            "Side of the graph = minutes",
+            "Bottom of the graph = temperature"
+          ]
+        },
+        "6": {
+          "seconds": 20,
+          "thoughtsOpened": 1,
+          "showAll": false,
+          "anotherWay": true,
+          "tries": 1,
+          "wrong": []
+        },
+        "7": {
+          "seconds": 59,
+          "thoughtsOpened": 6,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 2,
+          "wrong": [
+            "small/machine vs small/hand"
+          ]
+        },
+        "8": {
+          "seconds": 13,
+          "thoughtsOpened": 3,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 1,
+          "wrong": []
+        }
+      },
+      "selfCheck": [
+        {
+          "q": 1,
+          "chose": 1,
+          "ok": false,
+          "at": "2026-12-29T08:00:44.574Z"
+        }
+      ]
+    },
+    "L2": {
+      "startedAt": "2026-12-29T08:01:07.721Z",
+      "finishedAt": null,
+      "pages": {
+        "1": {
+          "seconds": 155,
+          "thoughtsOpened": 3,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 2,
+          "wrong": [
+            "drag reached 96 m",
+            "drag reached 165 m"
+          ]
+        },
+        "2": {
+          "seconds": 32,
+          "thoughtsOpened": 4,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 6,
+          "wrong": [
+            "4 min, 300 m",
+            "2 min, 100 m",
+            "2 min, 100 m",
+            "2 min, 100 m",
+            "2 min, 100 m"
+          ]
+        },
+        "3": {
+          "seconds": 9,
+          "thoughtsOpened": 4,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 3,
+          "wrong": [
+            "100 m",
+            "200 m"
+          ]
+        },
+        "4": {
+          "seconds": 104,
+          "thoughtsOpened": 5,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 14,
+          "wrong": [
+            "stopped at 400 m",
+            "stopped at 400 m",
+            "stopped at 236 m",
+            "stopped at 400 m",
+            "stopped at 400 m",
+            "stopped at 23 m",
+            "stopped at 36 m",
+            "stopped at 67 m",
+            "stopped at 160 m",
+            "stopped at 195 m",
+            "stopped at 209 m",
+            "stopped at 400 m",
+            "stopped at 400 m",
+            "stopped at 400 m"
+          ]
+        },
+        "5": {
+          "seconds": 6,
+          "thoughtsOpened": 1,
+          "showAll": false,
+          "anotherWay": false,
+          "tries": 1,
+          "wrong": []
+        },
+        "6": {
+          "seconds": 13,
+          "thoughtsOpened": 6,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 2,
+          "wrong": [
+            "faster: Mali"
+          ]
+        },
+        "7": {
+          "seconds": 9,
+          "thoughtsOpened": 4,
+          "showAll": true,
+          "anotherWay": true,
+          "tries": 2,
+          "wrong": [
+            "Ann"
+          ]
+        },
+        "8": {
+          "seconds": 9,
+          "thoughtsOpened": 1,
+          "showAll": false,
+          "anotherWay": true,
+          "tries": 1,
+          "wrong": []
+        }
+      },
+      "selfCheck": [
+        {
+          "q": 1,
+          "chose": 1,
+          "ok": false,
+          "at": "2026-12-29T08:06:50.514Z"
+        }
+      ]
+    }
+  },
+  "lessonsV1": {
+    "warmUp": {
+      "page": "warm",
+      "startedAt": "2026-12-28T09:39:49.772Z",
+      "finishedAt": null,
+      "screensSeen": [
+        "s1"
+      ],
+      "selfCheck": [],
+      "widgets": {
+        "straw": [
+          {
+            "length": 2,
+            "at": "2026-12-28T09:39:52.378Z"
+          },
+          {
+            "length": 3,
+            "at": "2026-12-28T09:39:53.368Z"
+          },
+          {
+            "length": 4,
+            "at": "2026-12-28T09:39:54.180Z"
+          },
+          {
+            "length": 5,
+            "at": "2026-12-28T09:39:54.765Z"
+          },
+          {
+            "length": 5,
+            "at": "2026-12-28T09:39:55.281Z"
+          },
+          {
+            "length": 5,
+            "at": "2026-12-28T09:39:55.759Z"
+          },
+          {
+            "length": 4,
+            "at": "2026-12-28T09:39:56.264Z"
+          },
+          {
+            "length": 3,
+            "at": "2026-12-28T09:39:56.682Z"
+          },
+          {
+            "length": 2,
+            "at": "2026-12-28T09:39:57.883Z"
+          },
+          {
+            "length": 1,
+            "at": "2026-12-28T09:39:58.232Z"
+          },
+          {
+            "length": 1,
+            "at": "2026-12-28T09:39:58.733Z"
+          }
+        ],
+        "chains": [
+          {
+            "chain1": "slow > low > fast",
+            "chain2": "fast > fast > fast",
+            "ok": false,
+            "at": "2026-12-28T09:40:11.607Z"
+          },
+          {
+            "chain1": "long > fast > low",
+            "chain2": "short >  > high",
+            "ok": false,
+            "at": "2026-12-28T09:40:27.216Z"
+          },
+          {
+            "chain1": " >  > ",
+            "chain2": " >  > ",
+            "ok": false,
+            "at": "2026-12-28T09:40:28.305Z"
+          },
+          {
+            "chain1": "high > fast > low",
+            "chain2": " >  > ",
+            "ok": false,
+            "at": "2026-12-28T09:40:41.547Z"
+          },
+          {
+            "chain1": "long > fast > low",
+            "chain2": "short > slow > high",
+            "ok": false,
+            "at": "2026-12-28T09:41:07.069Z"
+          },
+          {
+            "chain1": " >  > ",
+            "chain2": " >  > ",
+            "ok": false,
+            "at": "2026-12-28T09:41:07.739Z"
+          },
+          {
+            "chain1": " >  > ",
+            "chain2": " >  > ",
+            "ok": false,
+            "at": "2026-12-28T09:41:07.958Z"
+          }
+        ]
+      },
+      "savedAt": "2026-12-28T09:41:07.958Z"
+    },
+    "L1": null,
+    "L2": null
+  },
+  "title": "Unit 71 - ASMOPSS unit 3: Graphs and data",
+  "dateTaken": "2026-12-29",
+  "openedAt": "2026-12-29T08:06:54.136Z",
+  "submittedAt": "2026-12-29T08:19:48.565Z",
+  "minutesSpent": 12.9,
+  "lastTestMinutes": 8.7,
+  "provenance": {
+    "helped": "no",
+    "usedNotes": "no",
+    "seenBefore": "no"
+  },
+  "numCorrect": 16,
+  "outOfQuestions": 20,
+  "marksEarned": 16,
+  "outOfMarks": 20,
+  "pct": 80,
+  "passMarks": 16,
+  "passed": true,
+  "firstPassMarks": 14,
+  "firstPassCorrect": 14,
+  "preReviewMarks": 16,
+  "preReviewCorrect": 16,
+  "reviewSecs": {
+    "AB": 15,
+    "C": 20,
+    "max": 6
+  },
+  "selfChanged": {
+    "changed": 3,
+    "wrongToRight": 2,
+    "rightToWrong": 0,
+    "wrongToWrong": 1
+  },
+  "checkingSwing": {
+    "changed": 3,
+    "wrongToRight": 2,
+    "rightToWrong": 0,
+    "wrongToWrong": 1
+  },
+  "firstOptionCounts": {
+    "opt1": 6,
+    "opt2": 4,
+    "opt3": 5,
+    "opt4": 5
+  },
+  "firstOptionIs1": 6,
+  "predictions": {
+    "10": "Boiling salt.",
+    "16": "A.",
+    "19": "Pun is faster."
+  },
+  "predictShown": [
+    10,
+    16,
+    19
+  ],
+  "reviewEligible": [
+    1,
+    4,
+    5,
+    12,
+    15,
+    20
+  ],
+  "reviewedQs": [
+    1,
+    5,
+    12,
+    15,
+    20
+  ],
+  "changes": [],
+  "changedOnReview": [],
+  "provisionalWrittenMarks": 1,
+  "written": {
+    "q": 21,
+    "section": "W",
+    "tier": "Intermediate",
+    "strand": "Phys",
+    "maxMarks": 2,
+    "typed": "The test is not fair because time was not the same.",
+    "typedStarter": true,
+    "provisionalMarks": 1,
+    "ideas": [
+      {
+        "label": "the size of the sheets or the time in the water is different",
+        "autoFound": true,
+        "marks": 1
+      },
+      {
+        "label": "she should use the same size and the same time (change only the kind of paper)",
+        "autoFound": false,
+        "marks": 1
+      }
+    ],
+    "answeredWhyTick": false,
+    "selfMarked": null,
+    "secsSincePrev": 67.6,
+    "firstTouchAt": "2026-12-29T08:19:35.035Z"
+  },
+  "reviewSkippedSelfChanged": [
+    4
+  ],
+  "reviewSwing": {
+    "eligible": 6,
+    "reviewed": 5,
+    "changed": 0,
+    "wrongToRight": 0,
+    "rightToWrong": 0,
+    "wrongToWrong": 0
+  },
+  "sections": [
+    {
+      "name": "A",
+      "correct": 2,
+      "outOf": 2,
+      "marks": 2,
+      "marksOutOf": 2
+    },
+    {
+      "name": "B",
+      "correct": 6,
+      "outOf": 6,
+      "marks": 6,
+      "marksOutOf": 6
+    },
+    {
+      "name": "C",
+      "correct": 8,
+      "outOf": 12,
+      "marks": 8,
+      "marksOutOf": 12
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Basic",
+      "correct": 2,
+      "outOf": 2,
+      "marks": 2,
+      "marksOutOf": 2
+    },
+    {
+      "name": "Intermediate",
+      "correct": 6,
+      "outOf": 6,
+      "marks": 6,
+      "marksOutOf": 6
+    },
+    {
+      "name": "Applied",
+      "correct": 8,
+      "outOf": 12,
+      "marks": 8,
+      "marksOutOf": 12
+    }
+  ],
+  "strands": [
+    {
+      "name": "Bio",
+      "correct": 2,
+      "outOf": 3,
+      "marks": 2,
+      "marksOutOf": 3
+    },
+    {
+      "name": "Phys",
+      "correct": 12,
+      "outOf": 14,
+      "marks": 12,
+      "marksOutOf": 14
+    },
+    {
+      "name": "Chem",
+      "correct": 2,
+      "outOf": 3,
+      "marks": 2,
+      "marksOutOf": 3
+    },
+    {
+      "name": "E&S",
+      "correct": 0,
+      "outOf": 0,
+      "marks": 0,
+      "marksOutOf": 0
+    }
+  ],
+  "answers": [
+    {
+      "q": 1,
+      "section": "A",
+      "tier": "Basic",
+      "strand": "Phys",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 4,
+      "firstOption": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "secsSincePrev": 11.7,
+      "firstClickAt": "2026-12-29T08:07:05.857Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 2,
+      "section": "A",
+      "tier": "Basic",
+      "strand": "Phys",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 4,
+      "firstOption": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "secsSincePrev": 17,
+      "firstClickAt": "2026-12-29T08:07:22.834Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 3,
+      "section": "B",
+      "tier": "Intermediate",
+      "strand": "Chem",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 2,
+      "firstOption": 2,
+      "firstCorrect": true,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "secsSincePrev": 58.7,
+      "firstClickAt": "2026-12-29T08:08:21.515Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 4,
+      "section": "B",
+      "tier": "Intermediate",
+      "strand": "Phys",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 2,
+      "firstOption": 2,
+      "firstCorrect": false,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "secsSincePrev": 14.9,
+      "firstClickAt": "2026-12-29T08:08:36.454Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": false,
+      "changedBeforeReview": true,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 5,
+      "section": "B",
+      "tier": "Intermediate",
+      "strand": "Phys",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 4,
+      "firstOption": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "secsSincePrev": 12,
+      "firstClickAt": "2026-12-29T08:08:49.873Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 6,
+      "section": "B",
+      "tier": "Intermediate",
+      "strand": "Phys",
+      "chosen": 4,
+      "correct": 4,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 4,
+      "firstOption": 4,
+      "firstCorrect": true,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "secsSincePrev": 18.3,
+      "firstClickAt": "2026-12-29T08:09:08.215Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 7,
+      "section": "B",
+      "tier": "Intermediate",
+      "strand": "Phys",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 2,
+      "firstOption": 2,
+      "firstCorrect": true,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "secsSincePrev": 75.9,
+      "firstClickAt": "2026-12-29T08:10:24.160Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 8,
+      "section": "B",
+      "tier": "Intermediate",
+      "strand": "Phys",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 1,
+      "firstOption": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "secsSincePrev": 15.4,
+      "firstClickAt": "2026-12-29T08:10:39.605Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 9,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 3,
+      "correct": 2,
+      "isCorrect": false,
+      "marks": 1,
+      "firstChoice": 3,
+      "firstOption": 3,
+      "firstCorrect": false,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "secsSincePrev": 22.2,
+      "firstClickAt": "2026-12-29T08:11:12.961Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 10,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Chem",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 1,
+      "firstOption": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "secsSincePrev": 91.6,
+      "firstClickAt": "2026-12-29T08:12:44.608Z",
+      "prediction": "Boiling salt.",
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 11,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 3,
+      "firstOption": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "secsSincePrev": 24,
+      "firstClickAt": "2026-12-29T08:13:21.983Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 12,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Bio",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 1,
+      "firstOption": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "secsSincePrev": 18.7,
+      "firstClickAt": "2026-12-29T08:13:40.679Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 13,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Chem",
+      "chosen": 1,
+      "correct": 3,
+      "isCorrect": false,
+      "marks": 1,
+      "firstChoice": 1,
+      "firstOption": 1,
+      "firstCorrect": false,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "secsSincePrev": 82.1,
+      "firstClickAt": "2026-12-29T08:15:02.802Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 14,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 2,
+      "correct": 4,
+      "isCorrect": false,
+      "marks": 1,
+      "firstChoice": 3,
+      "firstOption": 3,
+      "firstCorrect": false,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "secsSincePrev": 62.1,
+      "firstClickAt": "2026-12-29T08:16:04.865Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": true,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 15,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 3,
+      "firstOption": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "secsSincePrev": 18.8,
+      "firstClickAt": "2026-12-29T08:16:24.142Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 16,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 3,
+      "correct": 3,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 3,
+      "firstOption": 3,
+      "firstCorrect": true,
+      "preReviewChoice": 3,
+      "finalChoice": 3,
+      "secsSincePrev": 43.4,
+      "firstClickAt": "2026-12-29T08:17:07.563Z",
+      "prediction": "A.",
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 17,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Bio",
+      "chosen": 4,
+      "correct": 1,
+      "isCorrect": false,
+      "marks": 1,
+      "firstChoice": 4,
+      "firstOption": 4,
+      "firstCorrect": false,
+      "preReviewChoice": 4,
+      "finalChoice": 4,
+      "secsSincePrev": 20.1,
+      "firstClickAt": "2026-12-29T08:17:27.641Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 18,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 2,
+      "firstOption": 2,
+      "firstCorrect": true,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "secsSincePrev": 21.9,
+      "firstClickAt": "2026-12-29T08:17:49.497Z",
+      "prediction": null,
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 19,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Phys",
+      "chosen": 2,
+      "correct": 2,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 1,
+      "firstOption": 1,
+      "firstCorrect": false,
+      "preReviewChoice": 2,
+      "finalChoice": 2,
+      "secsSincePrev": 25.4,
+      "firstClickAt": "2026-12-29T08:18:14.907Z",
+      "prediction": "Pun is faster.",
+      "reviewEligible": false,
+      "reviewed": false,
+      "changedBeforeReview": true,
+      "changedOnReview": false,
+      "reviewDirection": null
+    },
+    {
+      "q": 20,
+      "section": "C",
+      "tier": "Applied",
+      "strand": "Bio",
+      "chosen": 1,
+      "correct": 1,
+      "isCorrect": true,
+      "marks": 1,
+      "firstChoice": 1,
+      "firstOption": 1,
+      "firstCorrect": true,
+      "preReviewChoice": 1,
+      "finalChoice": 1,
+      "secsSincePrev": 10.6,
+      "firstClickAt": "2026-12-29T08:18:27.404Z",
+      "prediction": null,
+      "reviewEligible": true,
+      "reviewed": true,
+      "changedBeforeReview": false,
+      "changedOnReview": false,
+      "reviewDirection": null
+    }
+  ]
+}
